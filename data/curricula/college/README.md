@@ -1,0 +1,1 @@
+# College\n\nCollege curriculum data will be organized by qualification, degree/course, branch and semester.\n
