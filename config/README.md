@@ -1,0 +1,1 @@
+# Configuration\nApplication configuration belongs here. Keep secrets in environment variables, never in committed files.\n
