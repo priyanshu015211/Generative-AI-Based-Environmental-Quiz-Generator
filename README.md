@@ -51,3 +51,13 @@ pytest -q
 ## Important limitation
 
 The project title mentions Generative AI, but this early version does **not yet call an LLM**. The current quiz is based on prepared sample data so the user interface and scoring can be demonstrated reliably. Do not present LLM-based question generation or adaptive learning as completed features at this review.
+
+## Expansion roadmap
+
+The repository now includes an initial modular structure and architecture/data-model notes for the planned multi-board and college learning platform. These folders are scaffolding only; the features are not implemented yet.
+
+See:
+- `docs/PHASE_1_ARCHITECTURE.md`
+- `docs/DATA_MODEL.md`
+
+The existing Streamlit quiz remains the working baseline while modules are introduced incrementally.
