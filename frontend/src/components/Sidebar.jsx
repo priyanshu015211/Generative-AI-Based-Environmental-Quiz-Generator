@@ -1,0 +1,66 @@
+import { BookOpen, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, ArrowUpRight, X } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'curriculum', label: 'My curriculum', icon: BookOpen },
+  { id: 'quiz', label: 'Quiz studio', icon: ClipboardCheck },
+];
+
+function Sidebar({ view, mobileNavOpen, onViewChange, onClose, profile, apiReady, loading }) {
+  return (
+    <>
+      <aside className={`sidebar ${mobileNavOpen ? 'sidebar-open' : ''}`}>
+        <div className="brand-lockup">
+          <div className="brand-symbol"><Leaf size={20} strokeWidth={2.4} /></div>
+          <div>
+            <div className="brand-title">ecoquiz<span>AI</span></div>
+            <div className="brand-subtitle">LEARNING STUDIO</div>
+          </div>
+          <button className="icon-button sidebar-close" onClick={onClose} aria-label="Close navigation"><X size={18} /></button>
+        </div>
+
+        <div className="sidebar-label">WORKSPACE</div>
+        <nav className="side-nav" aria-label="Main navigation">
+          {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
+            <button key={id} className={`nav-item ${view === id ? 'active' : ''}`} onClick={() => onViewChange(id)}>
+              <Icon size={18} strokeWidth={1.9} />
+              <span>{label}</span>
+              {view === id && <span className="nav-active-dot" />}
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar-divider" />
+        <div className="sidebar-label">YOUR LEARNING PATH</div>
+        <div className="path-card">
+          <div className="path-card-icon"><GraduationCap size={17} /></div>
+          {profile ? (
+            <>
+              <div className="path-card-title">{profile.semester_label}</div>
+              <div className="path-card-copy">{profile.program_name}</div>
+              <button className="path-card-action" onClick={() => onViewChange('curriculum')}>View courses <ArrowUpRight size={13} /></button>
+            </>
+          ) : (
+            <>
+              <div className="path-card-title">Not set up yet</div>
+              <div className="path-card-copy">Add your academic details to see your curriculum.</div>
+              <button className="path-card-action" onClick={() => onViewChange('curriculum')}>Set up profile <ArrowUpRight size={13} /></button>
+            </>
+          )}
+        </div>
+
+        <div className="sidebar-bottom">
+          <div className={`api-status ${apiReady ? 'online' : 'offline'}`}>
+            <span className="status-dot" />
+            {apiReady ? 'API connected' : loading ? 'Connecting to API' : 'API unavailable'}
+          </div>
+          <div className="sidebar-footnote">A greener mind starts with one good question.</div>
+          <div className="version-line">ECOQUIZ AI <span>·</span> FOUNDATION BUILD</div>
+        </div>
+      </aside>
+      {mobileNavOpen && <button className="mobile-scrim" onClick={onClose} aria-label="Close navigation overlay" />}
+    </>
+  );
+}
+
+export default Sidebar;
