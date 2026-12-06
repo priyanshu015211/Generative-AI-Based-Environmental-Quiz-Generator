@@ -1,1 +1,1 @@
-"""EcoQuiz AI module."""
+"""Curriculum catalogue and validation utilities."""
