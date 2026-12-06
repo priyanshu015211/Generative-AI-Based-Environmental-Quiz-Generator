@@ -54,10 +54,13 @@ The project title mentions Generative AI, but this early version does **not yet 
 
 ## Expansion roadmap
 
-The repository now includes an initial modular structure and architecture/data-model notes for the planned multi-board and college learning platform. These folders are scaffolding only; the features are not implemented yet.
+The repository now includes an initial modular structure and architecture/data-model notes for the planned multi-board and college learning platform. The first verified course-level catalogue seed is for VTU B.E. Artificial Intelligence and Machine Learning (2025 scheme), semesters III–VIII. A structural validator and a MySQL migration for elective slots/options have also been added. These additions do not yet provide a database importer, detailed subject topics, AI tutoring, or personalized recommendations.
 
 See:
 - `docs/PHASE_1_ARCHITECTURE.md`
 - `docs/DATA_MODEL.md`
+- `docs/PHASE_1_1_ACADEMIC_DATA_MODEL.md`
+- `docs/PHASE_1_2_VTU_AIML_CATALOG.md`
+- `data/curricula/college/vtu/be_aiml_2025.json`
 
-The existing Streamlit quiz remains the working baseline while modules are introduced incrementally.
+The existing Streamlit quiz remains the working baseline while modules are introduced incrementally. The MySQL migration is prepared but must be reviewed and run against a development database before database-backed catalogue import can begin.
