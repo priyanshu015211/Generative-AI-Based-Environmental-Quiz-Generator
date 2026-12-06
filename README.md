@@ -54,7 +54,9 @@ The project title mentions Generative AI, but this early version does **not yet 
 
 ## Expansion roadmap
 
-The repository now includes an initial modular structure and architecture/data-model notes for the planned multi-board and college learning platform. The first verified course-level catalogue seed is for VTU B.E. Artificial Intelligence and Machine Learning (2025 scheme), semesters III–VIII. A structural validator and a MySQL migration for elective slots/options have also been added. These additions do not yet provide a database importer, detailed subject topics, AI tutoring, or personalized recommendations.
+The repository includes an initial modular structure and architecture/data-model notes for the planned multi-board and college learning platform. The first verified course-level catalogue seed is for VTU B.E. Artificial Intelligence and Machine Learning (2025 scheme), semesters III–VIII. A Student Academic Profile page now lets students select a supported semester and, for semesters VII–VIII, Scheme A or Scheme B. It previews the corresponding catalogue courses and keeps the profile in Streamlit session state.
+
+The profile module does not currently support other universities, branches, school boards, semesters I–II, detailed subject topics, elective choice entry, or database-backed persistence. The prepared SQL schema and migration remain future work and have not been executed.
 
 See:
 - `docs/PHASE_1_ARCHITECTURE.md`
@@ -62,5 +64,6 @@ See:
 - `docs/PHASE_1_1_ACADEMIC_DATA_MODEL.md`
 - `docs/PHASE_1_2_VTU_AIML_CATALOG.md`
 - `data/curricula/college/vtu/be_aiml_2025.json`
+- `docs/PHASE_2_STUDENT_ACADEMIC_PROFILE.md`
 
-The existing Streamlit quiz remains the working baseline while modules are introduced incrementally. The MySQL migration is prepared but must be reviewed and run against a development database before database-backed catalogue import can begin.
+The existing Streamlit quiz remains the working baseline while modules are introduced incrementally. SQL/MySQL integration is intentionally deferred until a later persistence and account-management phase.
