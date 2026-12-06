@@ -1,8 +1,9 @@
 """JSON-backed academic profile operations.
 
 The service intentionally has no database dependency. It reads verified
-curriculum catalogue JSON and builds a profile object that the Streamlit UI
-can keep in session state until persistent storage is introduced later.
+curriculum catalogue JSON and builds a normalized profile object for the
+application layer. The current React client stores the profile locally in
+the browser until persistent storage is introduced later.
 """
 
 from __future__ import annotations

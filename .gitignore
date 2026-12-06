@@ -1,8 +1,27 @@
+# Python
 .venv/
 venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
 .env
-.streamlit/secrets.toml
+.env.*
+!.env.example
+
+# Node / Vite
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Editors / OS
 .DS_Store
+.vscode/
+.idea/
+
+# Legacy Streamlit
+.streamlit/secrets.toml
