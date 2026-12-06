@@ -1,0 +1,1544 @@
+{
+  "catalog_schema_version": "1.0",
+  "source": {
+    "authority": "Visvesvaraya Technological University (VTU), Belagavi",
+    "source_title": "Scheme of Teaching and Examinations 2025 — B.E. in Artificial Intelligence and Machine Learning",
+    "source_url": "https://vtu.ac.in/pdf/2025syll3to8/34aimlsch.pdf",
+    "catalogue_url": "https://vtu.ac.in/en/b-e-scheme-syllabus/",
+    "update_circular_title": "Circular 3076 — Availability of Scheme and Syllabus for all engineering programmes for III Semester 2025 scheme",
+    "update_circular_date": "2026-09-09",
+    "update_circular_url": "https://vtu.ac.in/pdf/2025syll3to8/3076.pdf",
+    "retrieved_on": "2026-12-07",
+    "verification_status": "VERIFIED",
+    "verification_notes": "The scheme PDF is linked from VTU's official UG Scheme & Syllabus catalogue. The PDF identifies the 2025 scheme as effective from academic year 2025-26 and is marked V4. VTU circular 3076 dated 2026-09-09 states that the updated III-semester scheme and syllabus were uploaded after stakeholder feedback. Scheme A and Scheme B are represented separately for semesters VII and VIII.",
+    "scope": "Course/scheme metadata for semesters III–VIII only. First-year semesters I–II and detailed unit/topic syllabi are not included in this seed."
+  },
+  "program": {
+    "program_code": "VTU-BE-AIML",
+    "program_name": "B.E. in Artificial Intelligence and Machine Learning",
+    "program_type": "UNDERGRADUATE",
+    "qualification_code": "BE",
+    "degree_name": "Bachelor of Engineering",
+    "branch_name": "Artificial Intelligence and Machine Learning",
+    "institution_code": "VTU"
+  },
+  "curriculum": {
+    "curriculum_code": "VTU-BE-AIML-2025",
+    "curriculum_name": "VTU B.E. Artificial Intelligence and Machine Learning — 2025 Scheme",
+    "scheme_code": "2025",
+    "scheme_name": "VTU UG Engineering 2025 Scheme",
+    "academic_year": "2025-26",
+    "verification_status": "VERIFIED",
+    "effective_from": null,
+    "effective_to": null
+  },
+  "academic_levels": [
+    {
+      "level_type": "SEMESTER",
+      "level_number": 3,
+      "level_label": "Semester 3",
+      "display_order": 3
+    },
+    {
+      "level_type": "SEMESTER",
+      "level_number": 4,
+      "level_label": "Semester 4",
+      "display_order": 4
+    },
+    {
+      "level_type": "SEMESTER",
+      "level_number": 5,
+      "level_label": "Semester 5",
+      "display_order": 5
+    },
+    {
+      "level_type": "SEMESTER",
+      "level_number": 6,
+      "level_label": "Semester 6",
+      "display_order": 6
+    },
+    {
+      "level_type": "SEMESTER",
+      "level_number": 7,
+      "level_label": "Semester 7",
+      "display_order": 7
+    },
+    {
+      "level_type": "SEMESTER",
+      "level_number": 8,
+      "level_label": "Semester 8",
+      "display_order": 8
+    }
+  ],
+  "pathways": [
+    {
+      "pathway_code": "A",
+      "pathway_name": "Scheme A — VII and VIII semesters are swappable; VIII semester internship is 15 weeks / 90 working days."
+    },
+    {
+      "pathway_code": "B",
+      "pathway_name": "Scheme B — two-semester internship spanning VII and VIII semesters; the scheme specifies a minimum of 180 working days / 30 weeks."
+    },
+    {
+      "pathway_code": "COMMON",
+      "pathway_name": "Common courses before the Scheme A / Scheme B final-year pathway selection."
+    }
+  ],
+  "courses": [
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": "1BMATCS301",
+      "course_category": "ASC",
+      "course_title": "Probability, Distributions and Statistics",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 2,
+      "slot_identifier": "1BMATCS301",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": "1BCS302",
+      "course_category": "IPCC",
+      "course_title": "Object Oriented Programming with Java",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 2,
+      "slot_identifier": "1BCS302",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": "1BCS303",
+      "course_category": "PCC",
+      "course_title": "Digital Design and Computer Organization",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 2,
+      "slot_identifier": "1BCS303",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": "1BCS304",
+      "course_category": "PCC",
+      "course_title": "Operating Systems",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 2,
+      "slot_identifier": "1BCS304",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": "1BCS305",
+      "course_category": "PCC",
+      "course_title": "Data Structures and Applications",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 2,
+      "slot_identifier": "1BCS305",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": "1BCSL306",
+      "course_category": "PCCL",
+      "course_title": "Data Structures Laboratory",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 2,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 1,
+      "credit_label": null,
+      "source_pdf_page": 2,
+      "slot_identifier": "1BCSL306",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": "1BXXL307x",
+      "course_category": "AEC",
+      "course_title": "Ability Enhancement Course",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 2,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 1,
+      "credit_label": null,
+      "source_pdf_page": 2,
+      "slot_identifier": "1BXXL307x",
+      "elective_group_code": "SEM3-AEC",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": "1BCP308",
+      "course_category": "SDC",
+      "course_title": "Community Project (Project-Based Learning) / Societal Project",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 2,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 1,
+      "credit_label": null,
+      "source_pdf_page": 2,
+      "slot_identifier": "1BCP308",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": null,
+      "course_category": "NCMC",
+      "course_title": "National Service Scheme / Physical Education / Yoga / Music",
+      "is_selection_slot": true,
+      "assessment_duration_hours": null,
+      "cie_marks": 100,
+      "see_marks": null,
+      "total_marks": 100,
+      "credit_points": null,
+      "credit_label": "PP",
+      "source_pdf_page": 2,
+      "notes": "The scheme lists four alternatives under the same NCMC requirement; choose one.",
+      "slot_identifier": "SEM3-NCMC",
+      "elective_group_code": "SEM3-NCMC",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "course_code": "1BMATDIP310",
+      "course_category": "NCMC",
+      "course_title": "Mathematics course for Lateral Entry Students",
+      "is_selection_slot": false,
+      "assessment_duration_hours": null,
+      "cie_marks": 100,
+      "see_marks": null,
+      "total_marks": 100,
+      "credit_points": null,
+      "credit_label": "PP",
+      "source_pdf_page": 3,
+      "notes": "Lateral-entry students only; not a standard choice for every student.",
+      "slot_identifier": "1BMATDIP310",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI401",
+      "course_category": "ASC",
+      "course_title": "Discrete Mathematics and Optimization Techniques",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 4,
+      "slot_identifier": "1BAI401",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI402",
+      "course_category": "IPCC",
+      "course_title": "Design and Analysis of Algorithms",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 4,
+      "slot_identifier": "1BAI402",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI403",
+      "course_category": "PCC",
+      "course_title": "Database Management Systems",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 4,
+      "slot_identifier": "1BAI403",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI404",
+      "course_category": "PCC",
+      "course_title": "Machine Learning",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 4,
+      "slot_identifier": "1BAI404",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": "1BAIL405",
+      "course_category": "PCCL",
+      "course_title": "Machine Learning Laboratory",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 2,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 1,
+      "credit_label": null,
+      "source_pdf_page": 4,
+      "slot_identifier": "1BAIL405",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": "1BXXL406x",
+      "course_category": "AEC",
+      "course_title": "Ability Enhancement Course",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 2,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 1,
+      "credit_label": null,
+      "source_pdf_page": 4,
+      "slot_identifier": "1BXXL406x",
+      "elective_group_code": "SEM4-AEC",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": "1BCS407",
+      "course_category": "BSC",
+      "course_title": "Biology for Computer Engineers",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 2,
+      "credit_label": null,
+      "source_pdf_page": 4,
+      "slot_identifier": "1BCS407",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": "1BEP408",
+      "course_category": "SDC",
+      "course_title": "Environmental Science Project",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 1,
+      "credit_label": null,
+      "source_pdf_page": 4,
+      "notes": "The scheme lists this as a project course; detailed unit/topic content is not inferred from this title.",
+      "slot_identifier": "1BEP408",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": null,
+      "course_category": "NCMC",
+      "course_title": "National Service Scheme / Physical Education / Yoga / Music",
+      "is_selection_slot": true,
+      "assessment_duration_hours": null,
+      "cie_marks": 100,
+      "see_marks": null,
+      "total_marks": 100,
+      "credit_points": null,
+      "credit_label": "PP",
+      "source_pdf_page": 4,
+      "notes": "The scheme lists four alternatives under the same NCMC requirement; choose one.",
+      "slot_identifier": "SEM4-NCMC",
+      "elective_group_code": "SEM4-NCMC",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_code": "1BMATDIP410",
+      "course_category": "NCMC",
+      "course_title": "Mathematics course for Lateral Entry Students",
+      "is_selection_slot": false,
+      "assessment_duration_hours": null,
+      "cie_marks": 100,
+      "see_marks": null,
+      "total_marks": 100,
+      "credit_points": null,
+      "credit_label": "PP",
+      "source_pdf_page": 4,
+      "notes": "Lateral-entry students only; not a standard choice for every student.",
+      "slot_identifier": "1BMATDIP410",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "course_code": "1BCS501",
+      "course_category": "HSMC",
+      "course_title": "Software Engineering and Project Management",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 5,
+      "slot_identifier": "1BCS501",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI502",
+      "course_category": "IPCC",
+      "course_title": "Artificial Intelligence",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 5,
+      "slot_identifier": "1BAI502",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "course_code": "1BCS503",
+      "course_category": "PCC",
+      "course_title": "Theory of Computation",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 5,
+      "slot_identifier": "1BCS503",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI504",
+      "course_category": "PCC",
+      "course_title": "Computer Networks",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 5,
+      "slot_identifier": "1BAI504",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "course_code": "1BXX505x",
+      "course_category": "PEC",
+      "course_title": "Professional Elective Course-I",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 5,
+      "slot_identifier": "1BXX505x",
+      "elective_group_code": "SEM5-PEC-I",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "course_code": "1BRM506",
+      "course_category": "BSC",
+      "course_title": "Research Methodology and IPR",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 2,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 2,
+      "credit_label": null,
+      "source_pdf_page": 5,
+      "slot_identifier": "1BRM506",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "course_code": "1BAIL507",
+      "course_category": "PCCL",
+      "course_title": "Data Visualization Laboratory",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 2,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 1,
+      "credit_label": null,
+      "source_pdf_page": 5,
+      "slot_identifier": "1BAIL507",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI508",
+      "course_category": "SDC",
+      "course_title": "Hackathon-Based Project",
+      "is_selection_slot": false,
+      "assessment_duration_hours": null,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 2,
+      "credit_label": null,
+      "source_pdf_page": 5,
+      "slot_identifier": "1BAI508",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "course_code": "1BCS601",
+      "course_category": "IPCC",
+      "course_title": "Advanced Java Programming",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 7,
+      "slot_identifier": "1BCS601",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "course_code": "1BIS602",
+      "course_category": "PCC",
+      "course_title": "Information and Network Security",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 7,
+      "slot_identifier": "1BIS602",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI603",
+      "course_category": "PCC",
+      "course_title": "Deep Learning",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 7,
+      "slot_identifier": "1BAI603",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI604",
+      "course_category": "PCC",
+      "course_title": "Natural Language Processing",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 7,
+      "slot_identifier": "1BAI604",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "course_code": "1BXX605x",
+      "course_category": "PEC",
+      "course_title": "Professional Elective Courses-II",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 7,
+      "slot_identifier": "1BXX605x",
+      "elective_group_code": "SEM6-PEC-II",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "course_code": "1BAIL606",
+      "course_category": "PCCL",
+      "course_title": "Deep Learning Laboratory",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 2,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 1,
+      "credit_label": null,
+      "source_pdf_page": 7,
+      "slot_identifier": "1BAIL606",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "course_code": "1BXXL607x",
+      "course_category": "AEC",
+      "course_title": "Ability Enhancement Course Laboratory",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 2,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 1,
+      "credit_label": null,
+      "source_pdf_page": 7,
+      "slot_identifier": "1BXXL607x",
+      "elective_group_code": "SEM6-AEC-LAB",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "course_code": "1BAI608",
+      "course_category": "SDC",
+      "course_title": "Capstone Project - Phase I",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 100,
+      "see_marks": null,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 7,
+      "slot_identifier": "1BAI608",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "course_code": "1BXX609",
+      "course_category": "NCMC",
+      "course_title": "Universal Human Value (VTU Online Course)",
+      "is_selection_slot": false,
+      "assessment_duration_hours": null,
+      "cie_marks": 100,
+      "see_marks": null,
+      "total_marks": 100,
+      "credit_points": null,
+      "credit_label": "PP",
+      "source_pdf_page": 7,
+      "slot_identifier": "1BXX609",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 7,
+      "pathway_code": "A",
+      "course_code": "1BAD701",
+      "course_category": "IPCC",
+      "course_title": "High Performance Computing in Artificial Intelligence",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 8,
+      "slot_identifier": "1BAD701",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 7,
+      "pathway_code": "A",
+      "course_code": "1BXX702x",
+      "course_category": "PEC",
+      "course_title": "Professional Elective Course-III",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 8,
+      "slot_identifier": "1BXX702x",
+      "elective_group_code": "SEM7A-PEC-III",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 7,
+      "pathway_code": "A",
+      "course_code": "1BXX703x",
+      "course_category": "PEC",
+      "course_title": "Professional Elective Course-IV",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 8,
+      "slot_identifier": "1BXX703x",
+      "elective_group_code": "SEM7A-PEC-IV",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 7,
+      "pathway_code": "A",
+      "course_code": "1BXX704x",
+      "course_category": "OEC",
+      "course_title": "Open Elective Course-I",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 8,
+      "slot_identifier": "1BXX704x",
+      "elective_group_code": "SEM7A-OEC-I",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 7,
+      "pathway_code": "A",
+      "course_code": "1BAI705",
+      "course_category": "SDC",
+      "course_title": "Capstone Project - Phase-II",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 100,
+      "see_marks": 100,
+      "total_marks": 200,
+      "credit_points": 7,
+      "credit_label": null,
+      "source_pdf_page": 8,
+      "slot_identifier": "1BAI705",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 7,
+      "pathway_code": "A",
+      "course_code": "1BIKS706",
+      "course_category": "NCMC",
+      "course_title": "Indian Knowledge System (VTU Online Course)",
+      "is_selection_slot": false,
+      "assessment_duration_hours": null,
+      "cie_marks": 100,
+      "see_marks": null,
+      "total_marks": 100,
+      "credit_points": null,
+      "credit_label": "PP",
+      "source_pdf_page": 8,
+      "slot_identifier": "1BIKS706",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 7,
+      "pathway_code": "B",
+      "course_code": "1BAD701",
+      "course_category": "IPCC",
+      "course_title": "High Performance Computing in Artificial Intelligence",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 4,
+      "credit_label": null,
+      "source_pdf_page": 12,
+      "notes": "Scheme B indicates this course is completed in the Summer Semester after semester VI.",
+      "slot_identifier": "1BAD701",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 7,
+      "pathway_code": "B",
+      "course_code": "1BXX702x",
+      "course_category": "PEC",
+      "course_title": "Professional Elective Course-III (NPTEL/VTU Online Course)",
+      "is_selection_slot": true,
+      "assessment_duration_hours": null,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 12,
+      "slot_identifier": "1BXX702x",
+      "elective_group_code": "SEM7B-PEC-III",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 7,
+      "pathway_code": "B",
+      "course_code": "1BXX703x",
+      "course_category": "PEC",
+      "course_title": "Professional Elective Course-IV (NPTEL/VTU Online Course)",
+      "is_selection_slot": true,
+      "assessment_duration_hours": null,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 12,
+      "slot_identifier": "1BXX703x",
+      "elective_group_code": "SEM7B-PEC-IV",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 7,
+      "pathway_code": "B",
+      "course_code": "1BXX704x",
+      "course_category": "OEC",
+      "course_title": "Open Elective Course-I (NPTEL/VTU Online Course)",
+      "is_selection_slot": true,
+      "assessment_duration_hours": null,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 12,
+      "slot_identifier": "1BXX704x",
+      "elective_group_code": "SEM7B-OEC-I",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 7,
+      "pathway_code": "B",
+      "course_code": "1BAI705",
+      "course_category": "SDC",
+      "course_title": "Capstone Project - Phase-II",
+      "is_selection_slot": false,
+      "assessment_duration_hours": 3,
+      "cie_marks": 100,
+      "see_marks": 100,
+      "total_marks": 200,
+      "credit_points": 7,
+      "credit_label": null,
+      "source_pdf_page": 12,
+      "slot_identifier": "1BAI705",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 7,
+      "pathway_code": "B",
+      "course_code": "1BIKS706",
+      "course_category": "NCMC",
+      "course_title": "Indian Knowledge System (VTU Online Course)",
+      "is_selection_slot": false,
+      "assessment_duration_hours": null,
+      "cie_marks": 100,
+      "see_marks": null,
+      "total_marks": 100,
+      "credit_points": null,
+      "credit_label": "PP",
+      "source_pdf_page": 12,
+      "slot_identifier": "1BIKS706",
+      "elective_group_code": null,
+      "selection_rule": null
+    },
+    {
+      "semester": 8,
+      "pathway_code": "A",
+      "course_code": "1BXX801x",
+      "course_category": "PEC",
+      "course_title": "Professional Elective-V (NPTEL/VTU Online Course)",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 10,
+      "slot_identifier": "1BXX801x",
+      "elective_group_code": "SEM8A-PEC-V",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 8,
+      "pathway_code": "A",
+      "course_code": "1BXX802x",
+      "course_category": "OEC",
+      "course_title": "Open Elective-II (NPTEL/VTU Online Course)",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 3,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 10,
+      "slot_identifier": "1BXX802x",
+      "elective_group_code": "SEM8A-OEC-II",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 8,
+      "pathway_code": "A",
+      "course_code": "1BXX803x",
+      "course_category": "SDC",
+      "course_title": "Internship (15 weeks or 90 working days)",
+      "is_selection_slot": true,
+      "assessment_duration_hours": 3,
+      "cie_marks": 100,
+      "see_marks": 100,
+      "total_marks": 200,
+      "credit_points": 9,
+      "credit_label": null,
+      "source_pdf_page": 10,
+      "slot_identifier": "1BXX803x",
+      "elective_group_code": "SEM8A-INTERNSHIP",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 8,
+      "pathway_code": "B",
+      "course_code": "1BXX801x",
+      "course_category": "PEC",
+      "course_title": "Professional Elective-V (NPTEL/VTU Online Course)",
+      "is_selection_slot": true,
+      "assessment_duration_hours": null,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 12,
+      "slot_identifier": "1BXX801x",
+      "elective_group_code": "SEM8B-PEC-V",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 8,
+      "pathway_code": "B",
+      "course_code": "1BXX802x",
+      "course_category": "OEC",
+      "course_title": "Open Elective-II (NPTEL/VTU Online Course)",
+      "is_selection_slot": true,
+      "assessment_duration_hours": null,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 3,
+      "credit_label": null,
+      "source_pdf_page": 12,
+      "slot_identifier": "1BXX802x",
+      "elective_group_code": "SEM8B-OEC-II",
+      "selection_rule": "SELECT_ONE"
+    },
+    {
+      "semester": 8,
+      "pathway_code": "B",
+      "course_code": "1BXX803x",
+      "course_category": "SDC",
+      "course_title": "Two-semester internship (minimum 180 working days / 30 weeks)",
+      "is_selection_slot": true,
+      "assessment_duration_hours": null,
+      "cie_marks": 50,
+      "see_marks": 50,
+      "total_marks": 100,
+      "credit_points": 9,
+      "credit_label": null,
+      "source_pdf_page": 12,
+      "slot_identifier": "1BXX803x",
+      "elective_group_code": "SEM8B-INTERNSHIP",
+      "selection_rule": "SELECT_ONE"
+    }
+  ],
+  "elective_groups": [
+    {
+      "group_code": "SEM3-AEC",
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "slot_course_code": "1BXXL307x",
+      "slot_title": "Ability Enhancement Course",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 3,
+      "options_note": "The scheme lists these options for the laboratory course.",
+      "options": [
+        {
+          "course_code": "1BAIL307A",
+          "course_title": "Exploratory Data Analysis"
+        },
+        {
+          "course_code": "1BCSL307A",
+          "course_title": "Project Management (with Git)"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM3-NCMC",
+      "semester": 3,
+      "pathway_code": "COMMON",
+      "slot_course_code": null,
+      "slot_title": "Non-credit mandatory course option",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 2,
+      "options_note": "The source groups these four alternatives under the NCMC row.",
+      "options": [
+        {
+          "course_code": "1BNSS309",
+          "course_title": "National Service Scheme (NSS)"
+        },
+        {
+          "course_code": "1BPE309",
+          "course_title": "Physical Education (PE) (Sports and Athletics)"
+        },
+        {
+          "course_code": "1BYOG309",
+          "course_title": "Yoga"
+        },
+        {
+          "course_code": "1BMUK309",
+          "course_title": "Music"
+        }
+      ],
+      "slot_identifier": "SEM3-NCMC"
+    },
+    {
+      "group_code": "SEM4-AEC",
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "slot_course_code": "1BXXL406x",
+      "slot_title": "Ability Enhancement Course",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 4,
+      "options_note": "Options are transcribed as listed in the scheme.",
+      "options": [
+        {
+          "course_code": "1BCDL406B",
+          "course_title": "Julia"
+        },
+        {
+          "course_code": "1BCAL406A",
+          "course_title": "R Programming"
+        },
+        {
+          "course_code": "1BCGL406B",
+          "course_title": "UI/UX"
+        },
+        {
+          "course_code": "1BCDL406C",
+          "course_title": "MERN"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM4-NCMC",
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "slot_course_code": null,
+      "slot_title": "Non-credit mandatory course option",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 4,
+      "options_note": "The source groups these four alternatives under the NCMC row.",
+      "options": [
+        {
+          "course_code": "1BNSK409",
+          "course_title": "National Service Scheme (NSS)"
+        },
+        {
+          "course_code": "1BPEK409",
+          "course_title": "Physical Education (PE) (Sports and Athletics)"
+        },
+        {
+          "course_code": "1BYOK409",
+          "course_title": "Yoga"
+        },
+        {
+          "course_code": "1BMUS409",
+          "course_title": "Music"
+        }
+      ],
+      "slot_identifier": "SEM4-NCMC"
+    },
+    {
+      "group_code": "SEM5-PEC-I",
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "slot_course_code": "1BXX505x",
+      "slot_title": "Professional Elective Course-I",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 5,
+      "options_note": null,
+      "options": [
+        {
+          "course_code": "1BCE505B",
+          "course_title": "Cloud Computing"
+        },
+        {
+          "course_code": "1BAI505A",
+          "course_title": "Prompt Engineering"
+        },
+        {
+          "course_code": "1BAI505B",
+          "course_title": "Image and Video Processing"
+        },
+        {
+          "course_code": "1BCA505C",
+          "course_title": "Human Centered AI"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM6-PEC-II",
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "slot_course_code": "1BXX605x",
+      "slot_title": "Professional Elective Course-II",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 7,
+      "options_note": null,
+      "options": [
+        {
+          "course_code": "1BAD605C",
+          "course_title": "Internet of Things"
+        },
+        {
+          "course_code": "1BCD605D",
+          "course_title": "Time Series Analysis"
+        },
+        {
+          "course_code": "1BAI605B",
+          "course_title": "Explainable Learning"
+        },
+        {
+          "course_code": "1BAI605A",
+          "course_title": "Artificial Superintelligence"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM6-AEC-LAB",
+      "semester": 6,
+      "pathway_code": "COMMON",
+      "slot_course_code": "1BXXL607x",
+      "slot_title": "Ability Enhancement Course Laboratory",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 7,
+      "options_note": "The scheme notes that this laboratory may be a single compulsory course or offered as multiple elective options.",
+      "options": [
+        {
+          "course_code": "1BAIL607B",
+          "course_title": "Generative AI"
+        },
+        {
+          "course_code": "1BCAL607C",
+          "course_title": "MongoDB"
+        },
+        {
+          "course_code": "1BCSL607C",
+          "course_title": "DevOps"
+        },
+        {
+          "course_code": "1BADL607C",
+          "course_title": "Front End Web Development using REACT-JS"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM7A-PEC-III",
+      "semester": 7,
+      "pathway_code": "A",
+      "slot_course_code": "1BXX702x",
+      "slot_title": "Professional Elective Course-III",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 8,
+      "options_note": null,
+      "options": [
+        {
+          "course_code": "1BAI702B",
+          "course_title": "Artificial Intelligence in Business"
+        },
+        {
+          "course_code": "1BAI702A",
+          "course_title": "Reinforcement Learning"
+        },
+        {
+          "course_code": "1BAD702C",
+          "course_title": "Edge AI & Federated Learning"
+        },
+        {
+          "course_code": "1BCI702A",
+          "course_title": "Data Engineering & MLOps"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM7A-PEC-IV",
+      "semester": 7,
+      "pathway_code": "A",
+      "slot_course_code": "1BXX703x",
+      "slot_title": "Professional Elective Course-IV",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 8,
+      "options_note": null,
+      "options": [
+        {
+          "course_code": "1BCS703A",
+          "course_title": "Agentic Artificial Intelligence"
+        },
+        {
+          "course_code": "1BCD703A",
+          "course_title": "Statistical Machine Learning for Data Science"
+        },
+        {
+          "course_code": "1BCN703A",
+          "course_title": "Quantum Computing"
+        },
+        {
+          "course_code": "1BDS703B",
+          "course_title": "Social Network Analysis"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM7A-OEC-I",
+      "semester": 7,
+      "pathway_code": "A",
+      "slot_course_code": "1BXX704x",
+      "slot_title": "Open Elective Course-I",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 8,
+      "options_note": null,
+      "options": [
+        {
+          "course_code": "1BAI704A",
+          "course_title": "Explainable AI"
+        },
+        {
+          "course_code": "1BAD704C",
+          "course_title": "Exploratory Data Analysis with Python"
+        },
+        {
+          "course_code": "1BAI704B",
+          "course_title": "Introduction to Cloud Computing"
+        },
+        {
+          "course_code": "1BXX704D",
+          "course_title": "Foreign Language (NPTEL/SWAYAM/online VTU)"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM7B-PEC-III",
+      "semester": 7,
+      "pathway_code": "B",
+      "slot_course_code": "1BXX702x",
+      "slot_title": "Professional Elective Course-III",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 12,
+      "options_note": "The scheme identifies online-course slots; individual course titles are selected from the VTU/NPTEL catalogue rather than enumerated in this scheme.",
+      "options": []
+    },
+    {
+      "group_code": "SEM7B-PEC-IV",
+      "semester": 7,
+      "pathway_code": "B",
+      "slot_course_code": "1BXX703x",
+      "slot_title": "Professional Elective Course-IV",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 12,
+      "options_note": "The scheme identifies online-course slots; individual course titles are selected from the VTU/NPTEL catalogue rather than enumerated in this scheme.",
+      "options": []
+    },
+    {
+      "group_code": "SEM7B-OEC-I",
+      "semester": 7,
+      "pathway_code": "B",
+      "slot_course_code": "1BXX704x",
+      "slot_title": "Open Elective Course-I",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 12,
+      "options_note": "The scheme identifies online-course slots; individual course titles are selected from the VTU/NPTEL catalogue rather than enumerated in this scheme.",
+      "options": []
+    },
+    {
+      "group_code": "SEM8A-PEC-V",
+      "semester": 8,
+      "pathway_code": "A",
+      "slot_course_code": "1BXX801x",
+      "slot_title": "Professional Elective-V",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 10,
+      "options_note": null,
+      "options": [
+        {
+          "course_code": "1BXX801A",
+          "course_title": "NPTEL/VTU Online Course"
+        },
+        {
+          "course_code": "1BXX801B",
+          "course_title": "NPTEL/VTU Online Course"
+        },
+        {
+          "course_code": "1BXX801C",
+          "course_title": "NPTEL/VTU Online Course"
+        },
+        {
+          "course_code": "1BXX801D",
+          "course_title": "NPTEL/VTU Online Course"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM8A-OEC-II",
+      "semester": 8,
+      "pathway_code": "A",
+      "slot_course_code": "1BXX802x",
+      "slot_title": "Open Elective-II",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 10,
+      "options_note": null,
+      "options": [
+        {
+          "course_code": "1BXX802A",
+          "course_title": "NPTEL/VTU Online Course"
+        },
+        {
+          "course_code": "1BXX802B",
+          "course_title": "NPTEL/VTU Online Course"
+        },
+        {
+          "course_code": "1BXX802C",
+          "course_title": "NPTEL/VTU Online Course"
+        },
+        {
+          "course_code": "1BXX802D",
+          "course_title": "Foreign Language (NPTEL/SWAYAM/online VTU)"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM8A-INTERNSHIP",
+      "semester": 8,
+      "pathway_code": "A",
+      "slot_course_code": "1BXX803x",
+      "slot_title": "Internship type",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 10,
+      "options_note": "The scheme describes six internship types; descriptions are included in the source document.",
+      "options": [
+        {
+          "course_code": "1BXX803A",
+          "course_title": "Industry Internship"
+        },
+        {
+          "course_code": "1BXX803B",
+          "course_title": "Research Internship"
+        },
+        {
+          "course_code": "1BXX803C",
+          "course_title": "Post-Placement Internship"
+        },
+        {
+          "course_code": "1BXX803D",
+          "course_title": "Societal Internship"
+        },
+        {
+          "course_code": "1BXX803E",
+          "course_title": "Online Internship"
+        },
+        {
+          "course_code": "1BXX803F",
+          "course_title": "Skill Enhancement Internship"
+        }
+      ]
+    },
+    {
+      "group_code": "SEM8B-PEC-V",
+      "semester": 8,
+      "pathway_code": "B",
+      "slot_course_code": "1BXX801x",
+      "slot_title": "Professional Elective-V",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 12,
+      "options_note": "The scheme specifies online-course options; selected titles depend on the VTU/NPTEL catalogue.",
+      "options": []
+    },
+    {
+      "group_code": "SEM8B-OEC-II",
+      "semester": 8,
+      "pathway_code": "B",
+      "slot_course_code": "1BXX802x",
+      "slot_title": "Open Elective-II",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 12,
+      "options_note": "The scheme specifies online-course options; selected titles depend on the VTU/NPTEL catalogue.",
+      "options": []
+    },
+    {
+      "group_code": "SEM8B-INTERNSHIP",
+      "semester": 8,
+      "pathway_code": "B",
+      "slot_course_code": "1BXX803x",
+      "slot_title": "Two-semester internship type",
+      "selection_rule": "SELECT_ONE",
+      "source_pdf_page": 12,
+      "options_note": "Internship types are described in the scheme; Scheme B spans semesters VII and VIII.",
+      "options": [
+        {
+          "course_code": "1BXX803A",
+          "course_title": "Industry Internship"
+        },
+        {
+          "course_code": "1BXX803B",
+          "course_title": "Research Internship"
+        },
+        {
+          "course_code": "1BXX803C",
+          "course_title": "Post-Placement Internship"
+        },
+        {
+          "course_code": "1BXX803D",
+          "course_title": "Societal Internship"
+        },
+        {
+          "course_code": "1BXX803E",
+          "course_title": "Online Internship"
+        },
+        {
+          "course_code": "1BXX803F",
+          "course_title": "Skill Enhancement Internship"
+        }
+      ]
+    }
+  ]
+}
