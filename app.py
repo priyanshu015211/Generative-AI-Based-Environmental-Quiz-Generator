@@ -205,6 +205,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# Link to the academic profile without changing the existing quiz workflow.
+st.page_link("pages/1_Student_Academic_Profile.py", label="Set up your student academic profile →")
+
 # Keep application state simple and explicit.
 if "questions" not in st.session_state:
     st.session_state.questions = []
