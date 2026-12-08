@@ -15,6 +15,12 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.question_bank import get_quiz, load_questions
+from src.curriculum.syllabus_service import (
+    annotate_courses_with_syllabus,
+    get_course_syllabus,
+    get_withheld_course_reason,
+    load_syllabus_catalog,
+)
 from src.student_profile import (
     build_student_profile,
     get_available_semesters,
@@ -30,10 +36,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CATALOG_PATH = (
     PROJECT_ROOT / "data" / "curricula" / "college" / "vtu" / "be_aiml_2025.json"
 )
+SYLLABUS_PATH = (
+    PROJECT_ROOT / "data" / "syllabi" / "college" / "vtu" / "be_aiml_2025_semester_4.json"
+)
 
 app = FastAPI(
     title="EcoQuiz AI API",
-    version="0.3.0",
+    version="0.4.0",
     description="API for curriculum discovery, student profiles, and environmental quizzes.",
 )
 
@@ -55,6 +64,7 @@ app.add_middleware(
 
 # Read-only content is loaded from the versioned project JSON files.
 CATALOG: dict[str, Any] = load_curriculum_catalog(CATALOG_PATH)
+SYLLABUS_CATALOG: dict[str, Any] = load_syllabus_catalog(SYLLABUS_PATH)
 RAW_QUESTIONS = load_questions()
 VALID_QUESTIONS, QUESTION_VALIDATION_ISSUES = validate_questions(
     [question.copy() for question in RAW_QUESTIONS]
@@ -96,9 +106,38 @@ def get_curriculum() -> dict[str, Any]:
         "curriculum": CATALOG.get("curriculum", {}),
         "source": CATALOG.get("source", {}),
         "semesters": semesters,
+        "detailed_syllabus_coverage": {
+            "available_semesters": sorted(
+                {
+                    int(course["semester"])
+                    for course in SYLLABUS_CATALOG.get("courses", [])
+                    if isinstance(course, dict)
+                    and course.get("verification_status") == "VERIFIED"
+                    and isinstance(course.get("modules"), list)
+                    and len(course.get("modules", [])) > 0
+                    and isinstance(course.get("semester"), int)
+                }
+            ),
+            "available_course_codes": [
+                course.get("course_code")
+                for course in SYLLABUS_CATALOG.get("courses", [])
+                if isinstance(course, dict)
+                and course.get("verification_status") == "VERIFIED"
+                and isinstance(course.get("modules"), list)
+                and len(course.get("modules", [])) > 0
+                and course.get("course_code")
+            ],
+            "withheld_course_codes": [
+                course.get("course_code")
+                for course in SYLLABUS_CATALOG.get("withheld_course_records", [])
+                if isinstance(course, dict) and course.get("course_code")
+            ],
+            "coverage_notes": SYLLABUS_CATALOG.get("coverage_notes", {}),
+        },
         "coverage_note": (
-            "Course-level scheme data for semesters III–VIII only. "
-            "First-year semesters and detailed unit/topic syllabi are not included."
+            "Course-level scheme data is available for semesters III–VIII. "
+            "Detailed module topics are currently available only for selected verified "
+            "Semester IV courses. First-year semesters are not included."
         ),
     }
 
@@ -123,11 +162,70 @@ def get_semester_courses(semester: int, pathway_code: str = "COMMON") -> dict[st
         )
 
     courses = get_courses_for_profile(CATALOG, semester, pathway_code)
+    courses_with_syllabus = annotate_courses_with_syllabus(courses, SYLLABUS_CATALOG)
     return {
         "semester": semester,
         "pathway_code": pathway_code,
-        "course_count": len(courses),
-        "courses": courses,
+        "course_count": len(courses_with_syllabus),
+        "courses": courses_with_syllabus,
+    }
+
+
+@app.get("/api/curriculum/semesters/{semester}/courses/{course_code}/syllabus")
+def get_course_syllabus_endpoint(
+    semester: int, course_code: str, pathway_code: str = "COMMON"
+) -> dict[str, Any]:
+    """Return verified module topics only when the course belongs to the selection."""
+    available = get_available_semesters(CATALOG)
+    if semester not in available:
+        raise HTTPException(status_code=404, detail="That semester is not included in the loaded curriculum catalogue.")
+
+    pathway_codes = {
+        item["pathway_code"]
+        for item in get_pathway_options_for_semester(CATALOG, semester)
+    }
+    if pathway_code not in pathway_codes:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Pathway {pathway_code!r} is not available for Semester {semester}.",
+        )
+
+    selected_courses = get_courses_for_profile(CATALOG, semester, pathway_code)
+    selected_course = next(
+        (item for item in selected_courses if item.get("course_code") == course_code),
+        None,
+    )
+    if selected_course is None:
+        raise HTTPException(
+            status_code=404,
+            detail="That course is not part of the selected semester and pathway.",
+        )
+
+    syllabus = get_course_syllabus(SYLLABUS_CATALOG, course_code)
+    if syllabus is None:
+        reason = get_withheld_course_reason(SYLLABUS_CATALOG, course_code)
+        raise HTTPException(
+            status_code=409 if reason else 404,
+            detail=reason or "Detailed syllabus modules have not been imported for this course yet.",
+        )
+
+    # Cross-check the syllabus metadata against the course-level scheme record.
+    if (
+        syllabus.get("semester") != semester
+        or syllabus.get("pathway_code") != pathway_code
+        or syllabus.get("course_title") != selected_course.get("course_title")
+    ):
+        raise HTTPException(
+            status_code=409,
+            detail="The detailed syllabus metadata does not match the selected scheme course record.",
+        )
+
+    return {
+        "semester": semester,
+        "pathway_code": pathway_code,
+        "course": selected_course,
+        "syllabus": syllabus,
+        "source": SYLLABUS_CATALOG.get("source", {}),
     }
 
 
@@ -146,6 +244,7 @@ def create_student_profile(payload: StudentProfileRequest) -> dict[str, Any]:
     courses = get_courses_for_profile(
         CATALOG, payload.semester, profile["pathway_code"]
     )
+    courses = annotate_courses_with_syllabus(courses, SYLLABUS_CATALOG)
     return {"profile": profile, "courses": courses}
 
 
