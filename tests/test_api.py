@@ -238,3 +238,97 @@ def test_syllabus_endpoint_does_not_offer_unimported_semester_three_details(clie
 
     assert response.status_code == 404
     assert "not been imported" in response.json()["detail"]
+
+
+def test_curriculum_question_bank_options_endpoint_reports_verified_coverage(client):
+    response = client.get("/api/question-bank/options")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["question_count"] == 60
+    assert payload["course_count"] == 4
+    assert payload["semester"] == 4
+    assert payload["editorial_review_required"] is True
+    assert {course["course_code"] for course in payload["courses"]} == {
+        "1BAI402", "1BAI403", "1BAI404", "1BCS407"
+    }
+
+
+def test_create_curriculum_quiz_hides_answers_and_explanations(client):
+    response = client.post(
+        "/api/quiz/curriculum",
+        json={"course_code": "1BAI403", "difficulty": "Medium", "count": 5},
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["mode"] == "CURRICULUM"
+    assert payload["course_code"] == "1BAI403"
+    assert payload["semester"] == 4
+    assert payload["question_count"] == 5
+    assert all("answer" not in item and "explanation" not in item for item in payload["questions"])
+    assert all(item["course_code"] == "1BAI403" for item in payload["questions"])
+
+
+def test_create_module_quiz_returns_only_selected_module(client):
+    response = client.post(
+        "/api/quiz/curriculum",
+        json={"course_code": "1BAI404", "module_number": 2, "difficulty": "Easy", "count": 3},
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["module_number"] == 2
+    assert payload["question_count"] == 3
+    assert all(item["module_number"] == 2 for item in payload["questions"])
+    assert len({item["type"] for item in payload["questions"]}) == 3
+
+
+def test_create_curriculum_quiz_rejects_course_without_question_bank_coverage(client):
+    response = client.post(
+        "/api/quiz/curriculum",
+        json={"course_code": "1BAI401", "difficulty": "Easy", "count": 3},
+    )
+
+    assert response.status_code == 404
+
+
+def test_create_curriculum_quiz_rejects_unknown_module(client):
+    response = client.post(
+        "/api/quiz/curriculum",
+        json={"course_code": "1BAI402", "module_number": 12, "difficulty": "Easy", "count": 3},
+    )
+
+    assert response.status_code == 404
+
+
+def test_module_quiz_rejects_count_above_available_module_questions(client):
+    response = client.post(
+        "/api/quiz/curriculum",
+        json={"course_code": "1BAI402", "module_number": 1, "difficulty": "Easy", "count": 4},
+    )
+
+    assert response.status_code == 422
+
+
+def test_curriculum_quiz_submission_returns_mapping_metadata_for_review(client):
+    created = client.post(
+        "/api/quiz/curriculum",
+        json={"course_code": "1BCS407", "module_number": 5, "difficulty": "Hard", "count": 3},
+    ).json()
+    stored = QUIZ_SESSIONS[created["quiz_id"]]["questions"]
+    answers = {question["question_id"]: question["answer"] for question in stored}
+
+    response = client.post(
+        f"/api/quiz/{created['quiz_id']}/submit",
+        json={"answers": answers},
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["mode"] == "CURRICULUM"
+    assert payload["course_code"] == "1BCS407"
+    assert payload["module_number"] == 5
+    assert payload["score"] == 3
+    assert all(item["concept"] for item in payload["results"])
+    assert all(item["module_number"] == 5 for item in payload["results"])
