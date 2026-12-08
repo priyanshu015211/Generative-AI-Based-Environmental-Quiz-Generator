@@ -172,3 +172,69 @@ def test_create_quiz_rejects_unsupported_count(client):
 def test_quiz_unknown_id_returns_not_found(client):
     response = client.post("/api/quiz/not-a-real-quiz/submit", json={"answers": {}})
     assert response.status_code == 404
+
+
+def test_curriculum_endpoint_reports_detailed_syllabus_coverage(client):
+    response = client.get("/api/curriculum")
+
+    assert response.status_code == 200
+    coverage = response.json()["detailed_syllabus_coverage"]
+    assert coverage["available_semesters"] == [4]
+    assert set(coverage["available_course_codes"]) == {
+        "1BAI402",
+        "1BAI403",
+        "1BAI404",
+        "1BCS407",
+    }
+    assert set(coverage["withheld_course_codes"]) == {"1BAI401", "1BAIL405"}
+
+
+def test_course_endpoint_includes_detailed_syllabus_statuses(client):
+    response = client.get("/api/curriculum/semesters/4/courses?pathway_code=COMMON")
+
+    assert response.status_code == 200
+    by_code = {course.get("course_code"): course for course in response.json()["courses"]}
+    assert by_code["1BAI402"]["syllabus_status"] == "AVAILABLE"
+    assert by_code["1BAI402"]["syllabus_module_count"] == 5
+    assert by_code["1BAI401"]["syllabus_status"] == "PENDING_REVIEW"
+    assert by_code["1BAIL405"]["syllabus_status"] == "PENDING_REVIEW"
+
+
+@pytest.mark.parametrize("course_code", ["1BAI402", "1BAI403", "1BAI404", "1BCS407"])
+def test_verified_course_syllabus_endpoint_returns_modules_and_source(client, course_code):
+    response = client.get(
+        f"/api/curriculum/semesters/4/courses/{course_code}/syllabus?pathway_code=COMMON"
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["syllabus"]["course_code"] == course_code
+    assert len(payload["syllabus"]["modules"]) == 5
+    assert payload["source"]["source_url"].endswith("4aimlsyll.pdf")
+
+
+def test_syllabus_endpoint_withholds_course_with_semester_mismatch(client):
+    response = client.get(
+        "/api/curriculum/semesters/4/courses/1BAI401/syllabus?pathway_code=COMMON"
+    )
+
+    assert response.status_code == 409
+    assert "Semester 3" in response.json()["detail"]
+
+
+def test_syllabus_endpoint_returns_not_found_for_course_not_in_semester(client):
+    response = client.get(
+        "/api/curriculum/semesters/4/courses/1BCS302/syllabus?pathway_code=COMMON"
+    )
+
+    assert response.status_code == 404
+    assert "not part" in response.json()["detail"]
+
+
+def test_syllabus_endpoint_does_not_offer_unimported_semester_three_details(client):
+    response = client.get(
+        "/api/curriculum/semesters/3/courses/1BCS302/syllabus?pathway_code=COMMON"
+    )
+
+    assert response.status_code == 404
+    assert "not been imported" in response.json()["detail"]
