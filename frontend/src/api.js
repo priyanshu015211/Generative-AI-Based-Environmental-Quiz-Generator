@@ -37,6 +37,9 @@ export const api = {
   saveProfile: (profile) =>
     request('/api/profile', { method: 'POST', body: JSON.stringify(profile) }),
   quizOptions: () => request('/api/quiz/options'),
+  curriculumQuestionBankOptions: () => request('/api/question-bank/options'),
+  createCurriculumQuiz: (configuration) =>
+    request('/api/quiz/curriculum', { method: 'POST', body: JSON.stringify(configuration) }),
   createQuiz: (configuration) =>
     request('/api/quiz', { method: 'POST', body: JSON.stringify(configuration) }),
   submitQuiz: (quizId, answers) =>

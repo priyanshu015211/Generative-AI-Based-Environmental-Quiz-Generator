@@ -6,9 +6,10 @@ import ApiUnavailable from './components/ApiUnavailable.jsx';
 import Overview from './pages/Overview.jsx';
 import CurriculumView from './pages/CurriculumView.jsx';
 import QuizStudio from './pages/QuizStudio.jsx';
+import QuestionBank from './pages/QuestionBank.jsx';
 
 const PROFILE_STORAGE_KEY = 'ecoquiz.student-profile.v1';
-const PAGE_LABELS = { overview: 'Overview', curriculum: 'My curriculum', quiz: 'Quiz studio' };
+const PAGE_LABELS = { overview: 'Overview', curriculum: 'My curriculum', 'question-bank': 'Question bank', quiz: 'Quiz studio' };
 
 function readSavedProfile() {
   try {
@@ -24,6 +25,7 @@ function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [curriculum, setCurriculum] = useState(null);
   const [quizOptions, setQuizOptions] = useState(null);
+  const [questionBankOptions, setQuestionBankOptions] = useState(null);
   const [profile, setProfile] = useState(readSavedProfile);
   const [profileCourses, setProfileCourses] = useState([]);
   const [apiReady, setApiReady] = useState(false);
@@ -34,10 +36,13 @@ function App() {
     let active = true;
     async function initialise() {
       try {
-        const [catalogue, options] = await Promise.all([api.curriculum(), api.quizOptions()]);
+        const [catalogue, options, questionBank] = await Promise.all([
+          api.curriculum(), api.quizOptions(), api.curriculumQuestionBankOptions(),
+        ]);
         if (!active) return;
         setCurriculum(catalogue);
         setQuizOptions(options);
+        setQuestionBankOptions(questionBank);
         setApiReady(true);
         const saved = readSavedProfile();
         if (saved?.semester && saved?.pathway_code) {
@@ -113,6 +118,8 @@ function App() {
             <Overview profile={profile} profileCourses={profileCourses} curriculum={curriculum} quizOptions={quizOptions} onNavigate={changeView} />
           ) : view === 'curriculum' ? (
             <CurriculumView curriculum={curriculum} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} />
+          ) : view === 'question-bank' ? (
+            <QuestionBank options={questionBankOptions} profile={profile} onNavigate={changeView} />
           ) : (
             <QuizStudio options={quizOptions} />
           )}

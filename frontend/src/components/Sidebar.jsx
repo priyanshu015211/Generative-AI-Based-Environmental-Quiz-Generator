@@ -1,8 +1,9 @@
-import { BookOpen, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, ArrowUpRight, X } from 'lucide-react';
+import { BookOpen, BookMarked, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, ArrowUpRight, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'curriculum', label: 'My curriculum', icon: BookOpen },
+  { id: 'question-bank', label: 'Question bank', icon: BookMarked },
   { id: 'quiz', label: 'Quiz studio', icon: ClipboardCheck },
 ];
 
