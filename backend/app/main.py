@@ -15,6 +15,12 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.question_bank import get_quiz, load_questions
+from src.curriculum.question_bank_service import (
+    get_question_bank_options,
+    load_curriculum_question_bank,
+    select_curriculum_questions,
+    validate_curriculum_question_bank,
+)
 from src.curriculum.syllabus_service import (
     annotate_courses_with_syllabus,
     get_course_syllabus,
@@ -30,7 +36,12 @@ from src.student_profile import (
 )
 from src.validator import validate_questions
 
-from .schemas import CreateQuizRequest, QuizSubmission, StudentProfileRequest
+from .schemas import (
+    CreateCurriculumQuizRequest,
+    CreateQuizRequest,
+    QuizSubmission,
+    StudentProfileRequest,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CATALOG_PATH = (
@@ -39,11 +50,14 @@ CATALOG_PATH = (
 SYLLABUS_PATH = (
     PROJECT_ROOT / "data" / "syllabi" / "college" / "vtu" / "be_aiml_2025_semester_4.json"
 )
+CURRICULUM_QUESTION_BANK_PATH = (
+    PROJECT_ROOT / "data" / "question_banks" / "vtu_be_aiml_2025_sem4.json"
+)
 
 app = FastAPI(
     title="EcoQuiz AI API",
-    version="0.4.0",
-    description="API for curriculum discovery, student profiles, and environmental quizzes.",
+    version="0.5.0",
+    description="API for curriculum discovery, mapped practice questions, student profiles, and quizzes.",
 )
 
 allowed_origins = [
@@ -65,6 +79,12 @@ app.add_middleware(
 # Read-only content is loaded from the versioned project JSON files.
 CATALOG: dict[str, Any] = load_curriculum_catalog(CATALOG_PATH)
 SYLLABUS_CATALOG: dict[str, Any] = load_syllabus_catalog(SYLLABUS_PATH)
+CURRICULUM_QUESTION_BANK: dict[str, Any] = load_curriculum_question_bank(
+    CURRICULUM_QUESTION_BANK_PATH
+)
+CURRICULUM_VALID_QUESTIONS, CURRICULUM_QUESTION_BANK_ISSUES = validate_curriculum_question_bank(
+    CURRICULUM_QUESTION_BANK, SYLLABUS_CATALOG, CATALOG
+)
 RAW_QUESTIONS = load_questions()
 VALID_QUESTIONS, QUESTION_VALIDATION_ISSUES = validate_questions(
     [question.copy() for question in RAW_QUESTIONS]
@@ -278,6 +298,111 @@ def get_quiz_options() -> dict[str, Any]:
     }
 
 
+@app.get("/api/question-bank/options")
+def get_curriculum_question_bank_options() -> dict[str, Any]:
+    """Return courses and modules that have validated curriculum-linked questions."""
+    return {
+        **get_question_bank_options(CURRICULUM_VALID_QUESTIONS, CURRICULUM_QUESTION_BANK),
+        "validation_issues_filtered": len(CURRICULUM_QUESTION_BANK_ISSUES),
+    }
+
+
+@app.post("/api/quiz/curriculum")
+def create_curriculum_quiz(payload: CreateCurriculumQuizRequest) -> dict[str, Any]:
+    """Create a mixed-format quiz from syllabus-mapped practice questions."""
+    options = get_question_bank_options(CURRICULUM_VALID_QUESTIONS, CURRICULUM_QUESTION_BANK)
+    selected_course = next(
+        (course for course in options["courses"] if course["course_code"] == payload.course_code),
+        None,
+    )
+    if selected_course is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No validated curriculum questions are available for that course.",
+        )
+
+    if payload.module_number is not None:
+        selected_module = next(
+            (module for module in selected_course["modules"] if module["module_number"] == payload.module_number),
+            None,
+        )
+        if selected_module is None:
+            raise HTTPException(status_code=404, detail="That module has no validated mapped questions.")
+        if payload.count not in selected_module["available_counts"]:
+            raise HTTPException(
+                status_code=422,
+                detail="A module-specific quiz currently supports exactly 3 questions.",
+            )
+    elif payload.count not in selected_course["available_counts"]:
+        raise HTTPException(status_code=422, detail="That question count is not available for this course.")
+
+    try:
+        selected = select_curriculum_questions(
+            CURRICULUM_VALID_QUESTIONS,
+            course_code=payload.course_code,
+            module_number=payload.module_number,
+            preferred_difficulty=payload.difficulty,
+            count=payload.count,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    quiz_id = str(uuid.uuid4())
+    session_questions: list[dict[str, Any]] = []
+    public_questions: list[dict[str, Any]] = []
+    for question in selected:
+        question_id = str(uuid.uuid4())
+        stored = {**question, "question_id": question_id}
+        session_questions.append(stored)
+        public_questions.append(
+            {
+                "question_id": question_id,
+                "question": question["question"],
+                "type": question["type"],
+                "difficulty": question["difficulty"],
+                "options": question.get("options") or ["True", "False"],
+                "course_code": question["course_code"],
+                "module_number": question["module_number"],
+                "module_title": question["module_title"],
+                "concept": question["concept"],
+            }
+        )
+
+    module_title = None
+    if payload.module_number is not None:
+        module_title = next(
+            item["module_title"]
+            for item in selected_course["modules"]
+            if item["module_number"] == payload.module_number
+        )
+
+    session_metadata = {
+        "mode": "CURRICULUM",
+        "topic": selected_course["course_title"],
+        "course_code": selected_course["course_code"],
+        "course_title": selected_course["course_title"],
+        "semester": selected_course["semester"],
+        "pathway_code": selected_course["pathway_code"],
+        "module_number": payload.module_number,
+        "module_title": module_title,
+        "difficulty": payload.difficulty,
+        "question_type": "Mixed formats",
+        "content_notice": CURRICULUM_QUESTION_BANK.get("content_notice"),
+    }
+    QUIZ_SESSIONS[quiz_id] = {
+        **session_metadata,
+        "questions": session_questions,
+        "result": None,
+    }
+
+    return {
+        "quiz_id": quiz_id,
+        **session_metadata,
+        "question_count": len(public_questions),
+        "questions": public_questions,
+    }
+
+
 @app.post("/api/quiz")
 def create_quiz(payload: CreateQuizRequest) -> dict[str, Any]:
     valid_topics = {question["topic"] for question in VALID_QUESTIONS}
@@ -363,6 +488,10 @@ def submit_quiz(quiz_id: str, payload: QuizSubmission) -> dict[str, Any]:
                 "correct_answer": question["answer"],
                 "is_correct": is_correct,
                 "explanation": question.get("explanation", "No explanation supplied."),
+                "course_code": question.get("course_code"),
+                "module_number": question.get("module_number"),
+                "module_title": question.get("module_title"),
+                "concept": question.get("concept"),
             }
         )
 
@@ -372,6 +501,14 @@ def submit_quiz(quiz_id: str, payload: QuizSubmission) -> dict[str, Any]:
         "topic": session["topic"],
         "difficulty": session["difficulty"],
         "question_type": session["question_type"],
+        "mode": session.get("mode", "GENERAL"),
+        "course_code": session.get("course_code"),
+        "course_title": session.get("course_title"),
+        "semester": session.get("semester"),
+        "pathway_code": session.get("pathway_code"),
+        "module_number": session.get("module_number"),
+        "module_title": session.get("module_title"),
+        "content_notice": session.get("content_notice"),
         "score": score,
         "total": total,
         "accuracy": round(score / total, 4) if total else 0,

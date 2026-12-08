@@ -30,3 +30,19 @@ class CreateQuizRequest(BaseModel):
 
 class QuizSubmission(BaseModel):
     answers: dict[str, str | None] = Field(default_factory=dict)
+
+
+class CreateCurriculumQuizRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    course_code: str = Field(min_length=3, max_length=30)
+    module_number: int | None = Field(default=None, ge=1, le=20)
+    difficulty: Literal["Easy", "Medium", "Hard"] = "Easy"
+    count: int = Field(default=3, ge=3, le=5)
+
+    @field_validator("count")
+    @classmethod
+    def validate_count(cls, value: int) -> int:
+        if value not in {3, 4, 5}:
+            raise ValueError("Question count must be 3, 4, or 5.")
+        return value
