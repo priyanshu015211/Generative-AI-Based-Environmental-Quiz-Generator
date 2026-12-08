@@ -32,6 +32,8 @@ export const api = {
   curriculum: () => request('/api/curriculum'),
   courses: (semester, pathway) =>
     request(`/api/curriculum/semesters/${semester}/courses?pathway_code=${encodeURIComponent(pathway)}`),
+  courseSyllabus: (semester, pathway, courseCode) =>
+    request(`/api/curriculum/semesters/${semester}/courses/${encodeURIComponent(courseCode)}/syllabus?pathway_code=${encodeURIComponent(pathway)}`),
   saveProfile: (profile) =>
     request('/api/profile', { method: 'POST', body: JSON.stringify(profile) }),
   quizOptions: () => request('/api/quiz/options'),
