@@ -19,7 +19,8 @@ EcoQuiz AI now uses a JavaScript React frontend and a Python FastAPI backend. St
 |---|---|---|
 | GET | `/api/health` | API health check |
 | GET | `/api/curriculum` | Programme, scheme, source, available semesters and pathways |
-| GET | `/api/curriculum/semesters/{semester}/courses` | Courses for a semester and pathway |
+| GET | `/api/curriculum/semesters/{semester}/courses` | Courses for a semester and pathway, with detailed-syllabus availability |
+| GET | `/api/curriculum/semesters/{semester}/courses/{course_code}/syllabus` | Verified detailed syllabus modules for a selected course |
 | POST | `/api/profile` | Validate and build a student academic profile |
 | GET | `/api/quiz/options` | Available topics, formats, difficulties and counts |
 | POST | `/api/quiz` | Create a quiz without revealing correct answers |
@@ -75,13 +76,13 @@ npm run build
 - Active quiz attempts are held in FastAPI process memory. Restarting the backend clears active quiz attempts.
 - Correct answers and explanations are not sent to the browser when a quiz is created; they are returned after submission.
 - The environmental question bank is not yet mapped to VTU AIML course codes, semesters, subjects, or topics.
-- The current VTU catalogue covers course-level scheme data for Semesters III–VIII only. First-year semesters and detailed unit/topic syllabi are not represented.
+- The VTU catalogue covers course-level scheme data for Semesters III–VIII. Detailed module summaries are currently loaded for four verified Semester IV courses; see the Phase 4 subject/module explorer documentation for coverage boundaries and withheld records.
 - AI question generation, AI tutoring, YouTube recommendations, long-term progress tracking, authentication, and SQL/MySQL are not part of this migration yet.
 
 ## Follow-up work
 
-1. Add subject/chapter-level curriculum data from verified sources.
-2. Map approved questions to curriculum concepts.
+1. Map approved questions to verified subjects and modules.
+2. Expand detailed syllabus coverage after source review.
 3. Add quiz attempt history and concept-level performance.
 4. Integrate an AI tutor and grounded question generation.
 5. Introduce accounts and a persistence layer only after the workflows stabilise.
