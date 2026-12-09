@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, ChevronRight, House, Menu, X } from 'lucide-react';
 import { api } from './api.js';
 import Sidebar from './components/Sidebar.jsx';
@@ -61,6 +61,23 @@ function App() {
   const [apiReady, setApiReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [globalError, setGlobalError] = useState('');
+  const [accountTokenAction, setAccountTokenAction] = useState(null);
+  const clearAccountTokenAction = useCallback(() => setAccountTokenAction(null), []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const hashParams = new URLSearchParams(url.hash.replace(/^#/, ''));
+    const verificationToken = hashParams.get('verify_email');
+    const resetToken = hashParams.get('reset_password');
+    if (!verificationToken && !resetToken) return;
+    hashParams.delete('verify_email');
+    hashParams.delete('reset_password');
+    window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+    setAccountTokenAction(verificationToken
+      ? { type: 'verify-email', token: verificationToken }
+      : { type: 'reset-password', token: resetToken });
+    setView('accounts');
+  }, []);
 
   useEffect(() => {
     clearLegacyLearnerIdentifiers();
@@ -200,7 +217,7 @@ function App() {
           {loading ? <div className="loading-screen"><span className="loading-spinner" /><span>Preparing your learning space…</span></div> : !apiReady ? <ApiUnavailable onRetry={() => window.location.reload()} /> : (
             <>
               {view === 'overview' && <Overview profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} onNavigate={changeView} />}
-              {view === 'accounts' && <Accounts account={account} onAccountChanged={handleAccountChanged} onNavigate={changeView} />}
+              {view === 'accounts' && <Accounts account={account} onAccountChanged={handleAccountChanged} onNavigate={changeView} tokenAction={accountTokenAction} onTokenActionConsumed={clearAccountTokenAction} />}
               {view === 'curriculum' && <CurriculumView section="curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} />}
               {view === 'school-curriculum' && <CurriculumView section="school-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}
               {view === 'college-curriculum' && <CurriculumView section="college-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}

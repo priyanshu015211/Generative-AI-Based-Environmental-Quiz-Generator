@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
 import { ShieldCheck, Users, School, GraduationCap, LogIn, UserPlus, LogOut, Plus, Copy, CheckCircle2, AlertTriangle, Eye, Trash2 } from 'lucide-react';
 
@@ -13,11 +13,14 @@ const GRADE_OPTIONS = [
   { value: 'PUC_II', label: 'PUC II' },
 ];
 
-export default function Accounts({ account, onAccountChanged, onNavigate }) {
+export default function Accounts({ account, onAccountChanged, onNavigate, tokenAction, onTokenActionConsumed }) {
   const [mode, setMode] = useState('login');
   const [role, setRole] = useState('PARENT');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [resetToken, setResetToken] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [profileSystem, setProfileSystem] = useState('SCHOOL');
   const [childName, setChildName] = useState('');
@@ -44,6 +47,8 @@ export default function Accounts({ account, onAccountChanged, onNavigate }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [canResendVerification, setCanResendVerification] = useState(false);
+  const handledTokenRef = useRef('');
 
   async function refreshAccount() {
     const data = await api.authMe();
@@ -67,17 +72,67 @@ export default function Accounts({ account, onAccountChanged, onNavigate }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    if (!tokenAction?.token || handledTokenRef.current === tokenAction.token) return;
+    handledTokenRef.current = tokenAction.token;
+    if (tokenAction.type === 'reset-password') {
+      setMode('reset');
+      setResetToken(tokenAction.token);
+      setNotice('Choose a new password. Your old sessions will be signed out.');
+      onTokenActionConsumed?.();
+      return;
+    }
+    if (tokenAction.type === 'verify-email') {
+      setBusy(true); setError('');
+      api.authVerifyEmail({ token: tokenAction.token })
+        .then((result) => { setNotice(result.message || 'Email verified. You can sign in.'); setMode('login'); setCanResendVerification(false); })
+        .catch((requestError) => { setError(requestError.message || 'This verification link is invalid or expired.'); setCanResendVerification(true); })
+        .finally(() => { setBusy(false); onTokenActionConsumed?.(); });
+    }
+  }, [tokenAction, onTokenActionConsumed]);
+
   async function handleAuthSubmit(event) {
     event.preventDefault(); setBusy(true); setError(''); setNotice('');
     try {
+      if (mode === 'forgot') {
+        const result = await api.authRequestPasswordReset({ email });
+        setNotice(result.message || 'Check your email for a password-reset link.');
+        setMode('login');
+        return;
+      }
+      if (mode === 'reset') {
+        if (newPassword !== confirmPassword) throw new Error('The passwords do not match.');
+        const result = await api.authConfirmPasswordReset({ token: resetToken, new_password: newPassword });
+        setNotice(result.message || 'Password updated. Sign in again.');
+        setMode('login'); setResetToken(''); setNewPassword(''); setConfirmPassword('');
+        return;
+      }
       if (mode === 'register') {
-        await api.authRegister({ email, password, display_name: displayName, role });
+        const result = await api.authRegister({ email, password, display_name: displayName, role });
+        if (result.requires_email_verification) {
+          setNotice(result.message || 'Check your email to verify your account before signing in.');
+          setCanResendVerification(true);
+          setMode('login'); setPassword('');
+          return;
+        }
       }
       await api.authLogin({ email, password });
       await refreshAccount();
       setNotice(mode === 'register' ? 'Account created and signed in.' : 'Signed in successfully.');
-      setPassword('');
-    } catch (requestError) { setError(requestError.message || 'Could not authenticate this account.'); }
+      setPassword(''); setCanResendVerification(false);
+    } catch (requestError) {
+      setError(requestError.message || 'Could not authenticate this account.');
+      if (mode === 'login' && /verification required/i.test(requestError.message || '')) setCanResendVerification(true);
+    }
+    finally { setBusy(false); }
+  }
+
+  async function resendVerification() {
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const result = await api.authResendVerification({ email });
+      setNotice(result.message || 'If the account needs verification, a link has been sent.');
+    } catch (requestError) { setError(requestError.message || 'Could not send the verification email.'); }
     finally { setBusy(false); }
   }
 
@@ -182,15 +237,17 @@ export default function Accounts({ account, onAccountChanged, onNavigate }) {
       <>
         <section className="page-heading-row"><div><div className="eyebrow">ACCOUNT AND FAMILY ACCESS</div><h1>Accounts & learning access</h1><p className="page-lede">Parents manage learner profiles; educators see progress only after a parent explicitly shares it.</p></div><div className="catalogue-seal"><ShieldCheck size={18}/><span>ROLE-BASED<br/>ACCESS</span></div></section>
         <section className="panel account-auth-panel">
-          <div className="panel-heading"><div><div className="eyebrow">{mode === 'login' ? 'WELCOME BACK' : 'CREATE AN ADULT ACCOUNT'}</div><h3>{mode === 'login' ? 'Sign in to EcoQuiz AI' : 'Register as a parent or educator'}</h3></div><span className="panel-index">PARENT / EDUCATOR</span></div>
+          <div className="panel-heading"><div><div className="eyebrow">{mode === 'login' ? 'WELCOME BACK' : mode === 'register' ? 'CREATE AN ADULT ACCOUNT' : mode === 'forgot' ? 'ACCOUNT RECOVERY' : 'PASSWORD RESET'}</div><h3>{mode === 'login' ? 'Sign in to EcoQuiz AI' : mode === 'register' ? 'Register as a parent or educator' : mode === 'forgot' ? 'Request a password-reset link' : 'Choose a new password'}</h3></div><span className="panel-index">PARENT / EDUCATOR</span></div>
           <p className="panel-copy">Children do not create direct login accounts in this version. A parent or guardian creates and manages a learner profile.</p>
           <form onSubmit={handleAuthSubmit} className="account-form">
             {mode === 'register' && <><label className="field"><span>Your name</span><input value={displayName} onChange={(event) => setDisplayName(event.target.value)} required maxLength={100}/></label><label className="field"><span>Account type</span><select value={role} onChange={(event) => setRole(event.target.value)}><option value="PARENT">Parent / Guardian</option><option value="EDUCATOR">Educator</option></select></label></>}
-            <label className="field"><span>Email address</span><input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={254}/></label>
-            <label className="field"><span>Password {mode === 'register' && <small>MINIMUM 12 CHARACTERS</small>}</span><input type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={mode === 'register' ? 12 : 1} maxLength={128}/></label>
-            <button className="button button-primary" type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? <><LogIn size={15}/> Sign in</> : <><UserPlus size={15}/> Create account</>}</button>
+            {mode !== 'reset' && <label className="field"><span>Email address</span><input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={254}/></label>}
+            {(mode === 'login' || mode === 'register') && <label className="field"><span>Password {mode === 'register' && <small>MINIMUM 12 CHARACTERS</small>}</span><input type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={mode === 'register' ? 12 : 1} maxLength={128}/></label>}
+            {mode === 'reset' && <><label className="field"><span>New password <small>MINIMUM 12 CHARACTERS</small></span><input type="password" autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required minLength={12} maxLength={128}/></label><label className="field"><span>Confirm new password</span><input type="password" autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required minLength={12} maxLength={128}/></label></>}
+            <button className="button button-primary" type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? <><LogIn size={15}/> Sign in</> : mode === 'register' ? <><UserPlus size={15}/> Create account</> : mode === 'forgot' ? 'Send reset link' : 'Update password'}</button>
           </form>
-          <button className="text-button account-mode-switch" type="button" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); setNotice(''); }}>{mode === 'login' ? 'New here? Create a parent or educator account' : 'Already registered? Sign in'}</button>
+          {mode === 'login' && <div className="account-inline-actions"><button className="text-button" type="button" onClick={() => { setMode('forgot'); setError(''); setNotice(''); }}>Forgot password?</button>{canResendVerification && <button className="text-button" type="button" disabled={busy} onClick={resendVerification}>Resend verification email</button>}</div>}
+          <button className="text-button account-mode-switch" type="button" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); setNotice(''); }}>{mode === 'login' ? 'New here? Create a parent or educator account' : 'Back to sign in'}</button>
         </section>
         <div className="coverage-note"><AlertTriangle size={16}/><span>Development preview: local parent attestation is not verifiable parental consent. Do not use real children's personal information until the approved consent-verification flow and production privacy review are in place.</span></div>
         {error && <div className="alert alert-error">{error}</div>}{notice && <div className="alert alert-success">{notice}</div>}
