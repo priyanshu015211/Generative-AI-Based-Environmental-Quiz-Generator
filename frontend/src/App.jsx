@@ -7,9 +7,22 @@ import Overview from './pages/Overview.jsx';
 import CurriculumView from './pages/CurriculumView.jsx';
 import QuizStudio from './pages/QuizStudio.jsx';
 import QuestionBank from './pages/QuestionBank.jsx';
+import Performance from './pages/Performance.jsx';
 
 const PROFILE_STORAGE_KEY = 'ecoquiz.student-profile.v1';
-const PAGE_LABELS = { overview: 'Overview', curriculum: 'My curriculum', 'question-bank': 'Question bank', quiz: 'Quiz studio' };
+const PAGE_LABELS = { overview: 'Overview', curriculum: 'My curriculum', 'question-bank': 'Question bank', quiz: 'Quiz studio', performance: 'Performance' };
+
+function getOrCreateLearnerId() {
+  try {
+    const existing = localStorage.getItem('ecoquiz.learner-id.v1');
+    if (existing && /^[A-Za-z0-9._:-]{3,80}$/.test(existing)) return existing;
+    const generated = globalThis.crypto?.randomUUID?.() || `browser-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    localStorage.setItem('ecoquiz.learner-id.v1', generated);
+    return generated;
+  } catch {
+    return 'anonymous-browser';
+  }
+}
 
 function readSavedProfile() {
   try {
@@ -22,6 +35,7 @@ function readSavedProfile() {
 
 function App() {
   const [view, setView] = useState('overview');
+  const [learnerId] = useState(getOrCreateLearnerId);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [curriculum, setCurriculum] = useState(null);
   const [quizOptions, setQuizOptions] = useState(null);
@@ -119,9 +133,11 @@ function App() {
           ) : view === 'curriculum' ? (
             <CurriculumView curriculum={curriculum} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} />
           ) : view === 'question-bank' ? (
-            <QuestionBank options={questionBankOptions} profile={profile} onNavigate={changeView} />
+            <QuestionBank options={questionBankOptions} profile={profile} learnerId={learnerId} onNavigate={changeView} />
+          ) : view === 'performance' ? (
+            <Performance learnerId={learnerId} onNavigate={changeView} />
           ) : (
-            <QuizStudio options={quizOptions} />
+            <QuizStudio options={quizOptions} learnerId={learnerId} onNavigate={changeView} />
           )}
         </div>
       </main>

@@ -42,6 +42,8 @@ export const api = {
     request('/api/quiz/curriculum', { method: 'POST', body: JSON.stringify(configuration) }),
   createQuiz: (configuration) =>
     request('/api/quiz', { method: 'POST', body: JSON.stringify(configuration) }),
+  analyticsSummary: (learnerId) =>
+    request(`/api/analytics/summary?learner_id=${encodeURIComponent(learnerId)}`),
   submitQuiz: (quizId, answers) =>
     request(`/api/quiz/${quizId}/submit`, {
       method: 'POST',
