@@ -25,7 +25,7 @@ No `YOUTUBE_API_KEY` is required. Keep `GEMINI_API_KEY` on the backend only. Nev
 
 ## Rate limits
 
-The application limits video-search phrase generation to eight requests per signed browser session, 20 per client IP and 80 per API process per UTC day. These are in-memory prototype limits; a multi-instance production deployment needs a shared limiter.
+The application limits video-search phrase generation to eight requests per signed browser session, 20 per client IP and 80 globally per UTC day. With `REDIS_URL`, Phase 18 enforces these counters atomically in a shared Redis store; development without Redis uses an in-memory fallback. A real Redis concurrency/failover test is still required before production traffic.
 
 ## Child-safety limitations
 

@@ -89,6 +89,11 @@ EcoQuiz-AI/
 │   ├── database/                 # SQLAlchemy account store and MySQL migrations
 │   └── video_recommendation/     # Gemini search-phrase generation + YouTube links
 ├── backend/app/migrate.py        # Idempotent account-schema bootstrap
+├── deploy/                       # Nginx reverse-proxy configuration
+├── scripts/                      # MySQL backup/restore helpers
+├── compose.production.yaml       # Single-host Docker Compose reference stack
+├── backend.Dockerfile            # Non-root FastAPI image
+├── frontend.Dockerfile           # Vite build + Nginx static image
 ├── tests/
 ├── docs/                         # Phase 9–17 implementation notes
 └── legacy/                       # Retired non-EVS material, not served by active APIs
@@ -98,7 +103,8 @@ EcoQuiz-AI/
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /api/health` | Backend health check |
+| `GET /api/health` / `GET /api/health/live` | API liveness probe |
+| `GET /api/health/ready` | Database and rate-limit dependency readiness probe |
 | `POST /api/auth/register` | Register a parent/guardian or educator account |
 | `POST /api/auth/login` / `POST /api/auth/logout` | Start/revoke opaque HttpOnly account sessions |
 | `GET /api/auth/me` | Return the signed-in account and selected learner context |
@@ -199,14 +205,22 @@ The backend optionally asks Gemini to create one concise, age-aware search phras
 
 The learning plan is deterministic and rule-based, not a trained AI prediction model. It uses completed EVS attempts to summarise topic and concept accuracy, highlight focus topics, show a recent trend and suggest one allowed difficulty step. A topic needs at least five answers before difficulty can move; 85%+ suggests one step higher and below 55% suggests one step lower. The learner-stage policy always constrains the available difficulties. Active days are counted on UTC calendar days.
 
+## Phase 18 operations and deployment
+
+Phase 18 adds Redis-backed atomic daily limits, SMTP email verification/password recovery, one-use account tokens, dependency-aware readiness checks, request-size and host protection, stricter production database validation, Docker images, an Nginx edge configuration, CI, and encrypted MySQL backup/restore scripts. See [`docs/PHASE_18_PRODUCTION_READINESS.md`](docs/PHASE_18_PRODUCTION_READINESS.md) for the deployment runbook and remaining release gates, and [`docs/PHASE_18_HANDOFF.md`](docs/PHASE_18_HANDOFF.md) for grouped Git commits and staging steps.
+
+Production startup requires MySQL, Redis, Gemini, SMTP account-email delivery, a stable session secret and exact HTTPS CORS/host allowlists. The Compose example binds the web service to loopback so a TLS ingress/reverse proxy must sit in front of it. Do not expose the Compose MySQL or Redis services publicly.
+
+**Child-facing public launch is still blocked.** Email verification and password recovery are implemented with expiring, one-use tokens delivered via SMTP; tokens are placed in URL fragments so they are not sent in HTTP requests or ordinary access logs. A real SMTP provider/domain still must be configured and tested. Educator/institution verification is not implemented; child-profile creation and learner workflows remain disabled in production pending a verifiable parental-consent process, educator verification and legal/privacy review.
+
 ## Accounts, database setup and privacy limitations
 
 ### Database configuration
 
 - Local development defaults to a file-backed SQLite database at `data/ecoquiz_dev.db` when `DATABASE_URL` is blank.
 - For MySQL 8+, create the database and a least-privilege application user, then set `DATABASE_URL`, for example: `mysql+pymysql://ecoquiz_app:URL_ENCODED_PASSWORD@127.0.0.1:3306/ecoquiz_ai?charset=utf8mb4`.
-- Run `python -m backend.app.migrate` to create the Phase 17 account tables. The SQL reference migration is `src/database/migrations/003_phase17_accounts_and_persistence.sql`.
-- Production startup requires `APP_ENV=production`, a stable 48+ character `ECOQUIZ_SESSION_SECRET`, an exact `ECOQUIZ_CORS_ORIGINS` allowlist and a reachable database with the required tables already created. Production does not auto-create tables.
+- Run `python -m backend.app.migrate` to create/update the SQLAlchemy account tables, including Phase 18 action-token storage. The checked-in MySQL reference migrations are `src/database/migrations/003_phase17_accounts_and_persistence.sql` and `src/database/migrations/004_account_action_tokens.sql`.
+- Production startup requires `APP_ENV=production`, a stable 48+ character `ECOQUIZ_SESSION_SECRET`, exact `ECOQUIZ_CORS_ORIGINS` and `ECOQUIZ_ALLOWED_HOSTS` allowlists and a reachable database with the required tables already created. Production does not auto-create tables.
 - The migration helper uses SQLAlchemy metadata `create_all` for initial bootstrap; it is not a full schema-versioning system. Review/back up before migrations and use versioned migrations for future schema changes.
 
 ### Account and learner model
@@ -220,15 +234,15 @@ The learning plan is deterministic and rule-based, not a trained AI prediction m
 ### Child privacy and consent gate
 
 - Local development supports an explicit `DEVELOPMENT_ATTESTATION` solely for testing. Every such learner profile is marked `DEV_ATTESTED_NOT_VERIFIED`; this is **not** verifiable parental consent and must not be represented as legally sufficient.
-- Child-profile creation is blocked when `APP_ENV=production` because no verifiable parental-consent identity provider has been integrated. Production account login also remains disabled until an email-verification provider is integrated.
+- Child-profile creation is blocked when `APP_ENV=production` because no verifiable parental-consent identity provider has been integrated. Production sign-in rejects accounts until their email address has been verified through the Phase 18 email-token flow.
 - India's DPDP Act/Rules include a verifiable parental-consent framework for processing children's personal data, but commencement is phased. The Gazette notification G.S.R. 846(E) dated 13 November 2025 schedules Rules 3, 5–16, 22 and 23 eighteen months after publication; Rule 10 (verifiable parental consent) is within that group and is therefore scheduled for 13 May 2027 on the printed Gazette date, subject to later official changes. The Act has a separate phased commencement notification. This application blocks production child-profile creation as a precaution until an appropriate verifier and legal review are completed. See the official [MeitY/PIB summary](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&lang=1&reg=3) and [Gazette notification](https://egazette.gov.in/WriteReadData/2025/267650.pdf).
 - This phase is a development implementation, not a certification of DPDP compliance. No real child data should be entered into local development profiles.
 
 ### Persistence scope and remaining limitations
 
 - Account credentials, auth sessions, parent-managed learner profiles, consent/share audit entries and completed quiz analytics for an active parent-selected learner are persisted in the configured database.
-- Anonymous visitor analytics remain in API memory. Active quiz sessions, AI usage counters, Gemini tutor conversation history and video query limits remain process-local. AI generated question drafts remain in a local JSON file (but are purged when the parent deletes that learner profile).
-- Email verification delivery, password reset, MFA, institutional educator verification, external verifiable parental-consent provider integration, shared rate-limit storage, full tutor-chat persistence, backups/restore automation, encryption-key management and security monitoring are not yet complete.
+- Anonymous visitor analytics, active quiz sessions and Gemini tutor conversation history remain process-local. AI usage and YouTube query limits use the shared Redis limiter when `REDIS_URL` is configured (production requires it); development falls back to process-local counters. AI-generated question drafts remain in a local JSON file on the mounted `ai_drafts` volume (and are purged when the parent deletes that learner profile). The reference container therefore runs one API worker. Do not scale API workers or replicas until active quiz/tutor state and draft storage are moved to shared durable services.
+- Real SMTP provider validation/delivery monitoring, MFA, institutional educator verification, external verifiable parental-consent provider integration, full tutor-chat persistence, active quiz-session persistence, backups/restore scheduling, encryption-key management and centralized security monitoring are not yet complete. Redis-backed AI usage quotas are implemented, but real Redis multi-worker/concurrency/failover testing is still required.
 - MySQL must be configured with private network access, TLS where available, least-privilege credentials, backups and restricted access. Never commit `DATABASE_URL` or `.env`.
 - All school/college question content remains original EcoQuiz practice material requiring educator review; it is not official board/university exam content.
 - Vite source syntax has been checked, but run `npm install` and `npm run build` locally to verify the full frontend production build.

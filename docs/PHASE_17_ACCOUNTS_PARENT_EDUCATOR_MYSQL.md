@@ -60,8 +60,9 @@ The SQLAlchemy models and MySQL reference DDL cover:
 | `educator_student_access` | Parent-granted, revocable educator access to a learner profile |
 | `quiz_attempts` | Minimal completed EVS quiz results and topic-level result data |
 | `consent_audit` | Development attestation and educator-sharing grant/revoke audit events |
+| `account_action_tokens` | Hashed one-use email-verification and password-reset tokens with expiry/consumption state (Phase 18) |
 
-The ORM definitions live in `src/database/account_store.py`. The reference MySQL 8+ DDL is `src/database/migrations/003_phase17_accounts_and_persistence.sql`.
+The ORM definitions live in `src/database/account_store.py`. The reference MySQL 8+ DDL files are `src/database/migrations/003_phase17_accounts_and_persistence.sql` and Phase 18 `src/database/migrations/004_account_action_tokens.sql`.
 
 ## Local development setup — SQLite
 
@@ -135,7 +136,7 @@ The application startup checks the database connection and required tables. Prod
 
 ### Migration warning
 
-`python -m backend.app.migrate` uses SQLAlchemy metadata `create_all()` as an initial bootstrap helper. It creates missing tables but is not a complete schema-versioning or upgrade/downgrade framework. The checked-in SQL file is a reference migration. Back up any production database and review schema changes before applying them. Introduce a formal migration tool (for example, Alembic) before iterative production schema evolution.
+`python -m backend.app.migrate` uses SQLAlchemy metadata `create_all()` as an initial bootstrap helper. It creates missing tables but is not a complete schema-versioning or upgrade/downgrade framework. The checked-in SQL files are reference migrations; Phase 18 adds `src/database/migrations/004_account_action_tokens.sql` for hashed, one-use verification and recovery tokens. Back up any production database and review schema changes before applying them. Introduce a formal migration tool (for example, Alembic) before iterative production schema evolution.
 
 ## Important environment variables
 
@@ -145,6 +146,12 @@ DATABASE_URL=
 ECOQUIZ_SESSION_SECRET=
 ECOQUIZ_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ECOQUIZ_COOKIE_SAMESITE=lax
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASSWORD=
+SMTP_FROM=
+ECOQUIZ_PUBLIC_URL=https://your-public-domain.example
 ```
 
 - `DATABASE_URL`: blank uses SQLite locally; production must specify MySQL.
@@ -166,8 +173,8 @@ Persisted in the configured database:
 
 Still process-local or file-based in this version:
 
-- Anonymous quiz activity, active quiz sessions and usage counters are in API memory.
-- Tutor conversation history is in API memory.
+- Anonymous quiz activity, active quiz sessions and tutor conversation history are in API memory. The Phase 18 reference deployment is deliberately configured for one API worker until these stores are shared/persistent.
+- AI usage and video-query counters use the Phase 18 Redis-backed shared limiter when `REDIS_URL` is configured (required in production); the in-memory implementation is development-only.
 - AI question drafts are stored in a local JSON file.
 - Gemini-generated YouTube search phrases are not persisted as a video library.
 
