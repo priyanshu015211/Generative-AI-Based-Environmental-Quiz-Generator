@@ -1,0 +1,961 @@
+{
+  "question_bank_schema_version": "1.0",
+  "question_bank_id": "CBSE-CLASS-6-EVS-2026-27-EN-PRACTICE",
+  "catalog_id": "CBSE-CLASS-6-EVS-2026-27-EN",
+  "board_code": "CBSE",
+  "grade_code": "CLASS_6",
+  "academic_session": "2026-27",
+  "medium_of_instruction": "English",
+  "question_bank_status": "DRAFT_REVIEW_REQUIRED",
+  "content_notice": "These are original EcoQuiz practice questions drafted against the source-linked EVS topic subset. They are not official CBSE/NCERT examination questions and require educator review before assessed or exam-ready use.",
+  "questions": [
+    {
+      "question_id": "CBSE6-EVS-BIODIVERSITY_HABITATS-Q01",
+      "topic_id": "BIODIVERSITY_HABITATS",
+      "topic": "Biodiversity and Habitats",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "BIODIVERSITY",
+      "concept": "Biodiversity",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "What does biodiversity describe?",
+      "options": [
+        "The variety of living things in a place",
+        "The number of buildings in a town",
+        "Only the plants in a garden",
+        "Only the weather of a place"
+      ],
+      "answer": "The variety of living things in a place",
+      "explanation": "Biodiversity refers to the variety of living organisms found in an area.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-BIODIVERSITY_HABITATS-Q02",
+      "topic_id": "BIODIVERSITY_HABITATS",
+      "topic": "Biodiversity and Habitats",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "HABITATS",
+      "concept": "Habitats",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "Which of these is a habitat for many fish?",
+      "options": [
+        "A pond",
+        "A dry cupboard",
+        "A busy road",
+        "A classroom desk"
+      ],
+      "answer": "A pond",
+      "explanation": "A habitat is the place where an organism lives. A pond can provide water, food and shelter for fish.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-BIODIVERSITY_HABITATS-Q03",
+      "topic_id": "BIODIVERSITY_HABITATS",
+      "topic": "Biodiversity and Habitats",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "ADAPTATIONS",
+      "concept": "Adaptations",
+      "type": "True/False",
+      "difficulty": "Easy",
+      "question": "A habitat provides living things with some of the conditions and resources they need to survive.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Living things depend on their habitats for resources such as food, water and shelter.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-BIODIVERSITY_HABITATS-Q04",
+      "topic_id": "BIODIVERSITY_HABITATS",
+      "topic": "Biodiversity and Habitats",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "HABITATS",
+      "concept": "Habitats",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "If a habitat is damaged, the plants and animals living there may lose food or shelter.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Damage to a habitat can remove important resources and can threaten the organisms that live there.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-BIODIVERSITY_HABITATS-Q05",
+      "topic_id": "BIODIVERSITY_HABITATS",
+      "topic": "Biodiversity and Habitats",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "ADAPTATIONS",
+      "concept": "Adaptations",
+      "type": "Scenario-based",
+      "difficulty": "Easy",
+      "question": "A fish is moved from a pond to a dry field. Why is the dry field unsuitable as its habitat?",
+      "options": [
+        "It does not provide the water environment the fish needs",
+        "It has too much sunlight for every living thing",
+        "It contains soil",
+        "It is farther from a tree"
+      ],
+      "answer": "It does not provide the water environment the fish needs",
+      "explanation": "Different organisms are suited to different surroundings. A fish needs an aquatic habitat.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-BIODIVERSITY_HABITATS-Q06",
+      "topic_id": "BIODIVERSITY_HABITATS",
+      "topic": "Biodiversity and Habitats",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "BIODIVERSITY",
+      "concept": "Biodiversity",
+      "type": "Scenario-based",
+      "difficulty": "Medium",
+      "question": "A school garden has many kinds of plants, insects and birds. Which observation best shows biodiversity?",
+      "options": [
+        "There are different kinds of living organisms in the garden",
+        "The garden has one large gate",
+        "The garden has a painted wall",
+        "The garden is next to a classroom"
+      ],
+      "answer": "There are different kinds of living organisms in the garden",
+      "explanation": "The presence of a variety of plants and animals is an example of biodiversity.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-ENDANGERED_SPECIES-Q01",
+      "topic_id": "ENDANGERED_SPECIES",
+      "topic": "Endangered Species and Conservation",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "ENDANGERED_SPECIES_MEANING",
+      "concept": "Endangered Species",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "What does it mean when a species is called endangered?",
+      "options": [
+        "It faces a risk of disappearing",
+        "It lives only in water",
+        "It is always found in every forest",
+        "It has no habitat"
+      ],
+      "answer": "It faces a risk of disappearing",
+      "explanation": "An endangered species is at risk of becoming extinct.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-ENDANGERED_SPECIES-Q02",
+      "topic_id": "ENDANGERED_SPECIES",
+      "topic": "Endangered Species and Conservation",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "HABITAT_PROTECTION",
+      "concept": "Habitat Protection",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "Which action can help protect an endangered animal?",
+      "options": [
+        "Protecting the habitat where it lives",
+        "Destroying the plants it depends on",
+        "Taking wild animals away for fun",
+        "Leaving waste in its habitat"
+      ],
+      "answer": "Protecting the habitat where it lives",
+      "explanation": "Protecting habitats helps animals find food, shelter and suitable places to live.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-ENDANGERED_SPECIES-Q03",
+      "topic_id": "ENDANGERED_SPECIES",
+      "topic": "Endangered Species and Conservation",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "BIODIVERSITY_CONSERVATION",
+      "concept": "Biodiversity Conservation",
+      "type": "True/False",
+      "difficulty": "Easy",
+      "question": "Protecting habitats can help more than one plant or animal species.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Many species share the same habitat, so protecting it can benefit several kinds of living things.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-ENDANGERED_SPECIES-Q04",
+      "topic_id": "ENDANGERED_SPECIES",
+      "topic": "Endangered Species and Conservation",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "ENDANGERED_SPECIES_MEANING",
+      "concept": "Endangered Species",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "A species becomes safe simply because people have heard its name.",
+      "options": [],
+      "answer": "False",
+      "explanation": "Awareness alone does not remove threats. Species need suitable habitats and effective protection.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-ENDANGERED_SPECIES-Q05",
+      "topic_id": "ENDANGERED_SPECIES",
+      "topic": "Endangered Species and Conservation",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "HABITAT_PROTECTION",
+      "concept": "Habitat Protection",
+      "type": "Scenario-based",
+      "difficulty": "Easy",
+      "question": "A group of students finds that litter is collecting near a pond where birds and other animals live. What is a helpful response?",
+      "options": [
+        "Join a safe clean-up with adult guidance and prevent more litter",
+        "Throw more waste into the pond",
+        "Break plants near the pond",
+        "Chase the birds away"
+      ],
+      "answer": "Join a safe clean-up with adult guidance and prevent more litter",
+      "explanation": "Keeping habitats clean and avoiding further damage supports the organisms that live there.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-ENDANGERED_SPECIES-Q06",
+      "topic_id": "ENDANGERED_SPECIES",
+      "topic": "Endangered Species and Conservation",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "concept_id": "BIODIVERSITY_CONSERVATION",
+      "concept": "Biodiversity Conservation",
+      "type": "Scenario-based",
+      "difficulty": "Medium",
+      "question": "A school wants to support local living things. Which plan is most suitable?",
+      "options": [
+        "Protect existing plants and provide safe green spaces",
+        "Remove all plants to make more concrete space",
+        "Catch wild animals and keep them in classrooms",
+        "Cut down every tree near the school"
+      ],
+      "answer": "Protect existing plants and provide safe green spaces",
+      "explanation": "Protecting natural spaces can provide food and shelter for local organisms.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-NATURAL_RESOURCES-Q01",
+      "topic_id": "NATURAL_RESOURCES",
+      "topic": "Natural Resources",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "NATURAL_RESOURCES_MEANING",
+      "concept": "Natural Resources",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "Which of these is a natural resource?",
+      "options": [
+        "Sunlight",
+        "Plastic bottle",
+        "Mobile phone",
+        "Concrete bench"
+      ],
+      "answer": "Sunlight",
+      "explanation": "Sunlight is provided by nature. Plastic bottles, phones and benches are human-made items.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-NATURAL_RESOURCES-Q02",
+      "topic_id": "NATURAL_RESOURCES",
+      "topic": "Natural Resources",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "RESOURCE_DEPENDENCE",
+      "concept": "Dependence on Nature",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "Which group contains only natural resources?",
+      "options": [
+        "Air, water and soil",
+        "Cars, roads and glass",
+        "Books, tables and pens",
+        "Buses, buildings and machines"
+      ],
+      "answer": "Air, water and soil",
+      "explanation": "Air, water and soil are resources found in nature.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-NATURAL_RESOURCES-Q03",
+      "topic_id": "NATURAL_RESOURCES",
+      "topic": "Natural Resources",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "NATURAL_RESOURCES_MEANING",
+      "concept": "Natural Resources",
+      "type": "True/False",
+      "difficulty": "Easy",
+      "question": "People and other living beings depend on natural resources for survival.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Natural resources such as air, water, sunlight and food from plants and animals support life.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-NATURAL_RESOURCES-Q04",
+      "topic_id": "NATURAL_RESOURCES",
+      "topic": "Natural Resources",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "RESOURCE_DEPENDENCE",
+      "concept": "Dependence on Nature",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "A resource made by people, such as a plastic chair, is a natural resource.",
+      "options": [],
+      "answer": "False",
+      "explanation": "A plastic chair is human-made. Natural resources come from nature.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-NATURAL_RESOURCES-Q05",
+      "topic_id": "NATURAL_RESOURCES",
+      "topic": "Natural Resources",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "NATURAL_RESOURCES_MEANING",
+      "concept": "Natural Resources",
+      "type": "Scenario-based",
+      "difficulty": "Easy",
+      "question": "A class makes a list of things used during one day. Which item should be recorded as a natural resource?",
+      "options": [
+        "Water used for drinking",
+        "A steel lunch box",
+        "A school bag",
+        "A pencil sharpener"
+      ],
+      "answer": "Water used for drinking",
+      "explanation": "Water is a natural resource used directly in everyday life.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-NATURAL_RESOURCES-Q06",
+      "topic_id": "NATURAL_RESOURCES",
+      "topic": "Natural Resources",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "RESOURCE_DEPENDENCE",
+      "concept": "Dependence on Nature",
+      "type": "Scenario-based",
+      "difficulty": "Medium",
+      "question": "A family wants to reduce unnecessary use of natural resources. Which action is a good start?",
+      "options": [
+        "Avoid wasting water and electricity",
+        "Leave taps running",
+        "Throw away usable items",
+        "Keep lights on in empty rooms"
+      ],
+      "answer": "Avoid wasting water and electricity",
+      "explanation": "Using resources carefully can reduce waste and help conserve them.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WATER_CONSERVATION-Q01",
+      "topic_id": "WATER_CONSERVATION",
+      "topic": "Water Conservation",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "FRESHWATER",
+      "concept": "Freshwater",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "Why should we use freshwater carefully?",
+      "options": [
+        "Only a small fraction of Earth’s freshwater is easily accessible",
+        "All water on Earth is safe to drink",
+        "Freshwater is made instantly whenever needed",
+        "People do not need water every day"
+      ],
+      "answer": "Only a small fraction of Earth’s freshwater is easily accessible",
+      "explanation": "The textbook explains that much freshwater is stored as ice or underground, and only a small fraction is easily accessible.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WATER_CONSERVATION-Q02",
+      "topic_id": "WATER_CONSERVATION",
+      "topic": "Water Conservation",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "RAINWATER_HARVESTING",
+      "concept": "Rainwater Harvesting",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "What is rainwater harvesting?",
+      "options": [
+        "Collecting and storing rainwater for later use",
+        "Letting rainwater flow away unused",
+        "Making rain in a machine",
+        "Removing all water from a pond"
+      ],
+      "answer": "Collecting and storing rainwater for later use",
+      "explanation": "Rainwater harvesting means collecting and storing rainwater so it can be used later.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WATER_CONSERVATION-Q03",
+      "topic_id": "WATER_CONSERVATION",
+      "topic": "Water Conservation",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "WATER_SAVING",
+      "concept": "Saving Water",
+      "type": "True/False",
+      "difficulty": "Easy",
+      "question": "Turning off a tap while brushing teeth can help reduce water wastage.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Closing a tap when water is not needed is a simple way to save water.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WATER_CONSERVATION-Q04",
+      "topic_id": "WATER_CONSERVATION",
+      "topic": "Water Conservation",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "RAINWATER_HARVESTING",
+      "concept": "Rainwater Harvesting",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Traditional stepwells in parts of India are examples of water-harvesting structures.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The textbook gives examples such as Bawadi and Vav as traditional rainwater-harvesting structures.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WATER_CONSERVATION-Q05",
+      "topic_id": "WATER_CONSERVATION",
+      "topic": "Water Conservation",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "WATER_SAVING",
+      "concept": "Saving Water",
+      "type": "Scenario-based",
+      "difficulty": "Easy",
+      "question": "A school notices that a tap keeps dripping after use. What should students do?",
+      "options": [
+        "Inform a teacher or caretaker so it can be repaired",
+        "Ignore it for the whole year",
+        "Open the tap further",
+        "Use the water to wash the classroom floor every hour"
+      ],
+      "answer": "Inform a teacher or caretaker so it can be repaired",
+      "explanation": "Reporting leaks helps prevent avoidable water loss. Students should involve a responsible adult.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WATER_CONSERVATION-Q06",
+      "topic_id": "WATER_CONSERVATION",
+      "topic": "Water Conservation",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "FRESHWATER",
+      "concept": "Freshwater",
+      "type": "Scenario-based",
+      "difficulty": "Medium",
+      "question": "A school wants to plan a water-saving activity. Which first step would help most?",
+      "options": [
+        "Observe where water is used or wasted and list ways to reduce it",
+        "Stop drinking water during school",
+        "Empty the water tank",
+        "Use a hose to wash every path"
+      ],
+      "answer": "Observe where water is used or wasted and list ways to reduce it",
+      "explanation": "A simple water-use check helps students identify practical ways to reduce wastage.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-FORESTS_AND_SOIL-Q01",
+      "topic_id": "FORESTS_AND_SOIL",
+      "topic": "Forests and Soil",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "FOREST_BENEFITS",
+      "concept": "Importance of Forests",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "How do forests help many wild animals?",
+      "options": [
+        "They provide food and shelter",
+        "They remove all water from the soil",
+        "They stop all seasons",
+        "They make every animal live in one tree"
+      ],
+      "answer": "They provide food and shelter",
+      "explanation": "Forests are natural homes for many animals, birds and insects and provide food and shelter.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-FORESTS_AND_SOIL-Q02",
+      "topic_id": "FORESTS_AND_SOIL",
+      "topic": "Forests and Soil",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "SOIL_IMPORTANCE",
+      "concept": "Soil",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "Why is soil important for many plants?",
+      "options": [
+        "It supports plant growth",
+        "It replaces sunlight",
+        "It stops roots from growing",
+        "It is made only of plastic"
+      ],
+      "answer": "It supports plant growth",
+      "explanation": "Soil provides a place for roots to grow and supports plant life.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-FORESTS_AND_SOIL-Q03",
+      "topic_id": "FORESTS_AND_SOIL",
+      "topic": "Forests and Soil",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "FOREST_CONSERVATION",
+      "concept": "Forest Conservation",
+      "type": "True/False",
+      "difficulty": "Easy",
+      "question": "Cutting large areas of forest can reduce the homes available to wild animals.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Forests are habitats. Large-scale tree cutting can remove food and shelter for wildlife.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-FORESTS_AND_SOIL-Q04",
+      "topic_id": "FORESTS_AND_SOIL",
+      "topic": "Forests and Soil",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "SOIL_IMPORTANCE",
+      "concept": "Soil",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "The roots of plants can help hold soil in place.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Plant roots help hold soil and can reduce the amount washed away by water.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-FORESTS_AND_SOIL-Q05",
+      "topic_id": "FORESTS_AND_SOIL",
+      "topic": "Forests and Soil",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "FOREST_CONSERVATION",
+      "concept": "Forest Conservation",
+      "type": "Scenario-based",
+      "difficulty": "Easy",
+      "question": "A group plans a school tree-planting activity. What should they do first?",
+      "options": [
+        "Ask teachers for guidance and choose suitable trees for the place",
+        "Plant any tree without checking the location",
+        "Remove all existing plants first",
+        "Water the road instead of the plants"
+      ],
+      "answer": "Ask teachers for guidance and choose suitable trees for the place",
+      "explanation": "Tree planting should be planned with adult guidance and with attention to the local place and suitable species.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-FORESTS_AND_SOIL-Q06",
+      "topic_id": "FORESTS_AND_SOIL",
+      "topic": "Forests and Soil",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "FOREST_BENEFITS",
+      "concept": "Importance of Forests",
+      "type": "Scenario-based",
+      "difficulty": "Medium",
+      "question": "Leaves fall beneath trees and slowly decay. What is one helpful result?",
+      "options": [
+        "They can add nutrients to the soil",
+        "They turn soil into plastic",
+        "They stop all plants from growing",
+        "They remove every organism from the ground"
+      ],
+      "answer": "They can add nutrients to the soil",
+      "explanation": "Decaying leaves return nutrients to the soil. This is one example of recycling in nature.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WASTE_AND_RECYCLING-Q01",
+      "topic_id": "WASTE_AND_RECYCLING",
+      "topic": "Waste Reduction and Recycling",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "REUSE_RECYCLE",
+      "concept": "Reuse and Recycling",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "Which action is an example of recycling?",
+      "options": [
+        "Making new paper from used paper",
+        "Throwing paper into a pond",
+        "Burning all used paper",
+        "Buying a new notebook for every page"
+      ],
+      "answer": "Making new paper from used paper",
+      "explanation": "Recycling paper uses used material to make a product again and can reduce waste.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WASTE_AND_RECYCLING-Q02",
+      "topic_id": "WASTE_AND_RECYCLING",
+      "topic": "Waste Reduction and Recycling",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "WASTE_REDUCTION",
+      "concept": "Reducing Waste",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "question": "Which action helps reduce waste at school?",
+      "options": [
+        "Use both sides of a sheet when suitable",
+        "Throw away unused pages",
+        "Use a new plastic cup every time",
+        "Wrap every pencil in plastic"
+      ],
+      "answer": "Use both sides of a sheet when suitable",
+      "explanation": "Using paper carefully can reduce the amount of waste produced.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WASTE_AND_RECYCLING-Q03",
+      "topic_id": "WASTE_AND_RECYCLING",
+      "topic": "Waste Reduction and Recycling",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "WASTE_SORTING",
+      "concept": "Waste Sorting",
+      "type": "True/False",
+      "difficulty": "Easy",
+      "question": "Separating waste into suitable categories can make it easier to handle or recycle.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Sorting waste helps ensure that materials are sent to suitable collection or treatment processes.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WASTE_AND_RECYCLING-Q04",
+      "topic_id": "WASTE_AND_RECYCLING",
+      "topic": "Waste Reduction and Recycling",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "REUSE_RECYCLE",
+      "concept": "Reuse and Recycling",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Recycling means that a material is always turned into exactly the same product.",
+      "options": [],
+      "answer": "False",
+      "explanation": "Recycling can turn used materials into new products, which may be different from the original item.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WASTE_AND_RECYCLING-Q05",
+      "topic_id": "WASTE_AND_RECYCLING",
+      "topic": "Waste Reduction and Recycling",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "WASTE_REDUCTION",
+      "concept": "Reducing Waste",
+      "type": "Scenario-based",
+      "difficulty": "Easy",
+      "question": "Your classroom has many sheets of paper with one blank side. What is a useful action?",
+      "options": [
+        "Keep suitable sheets for rough work",
+        "Throw all sheets away immediately",
+        "Mix them with food scraps",
+        "Put them in a water tank"
+      ],
+      "answer": "Keep suitable sheets for rough work",
+      "explanation": "Reusing paper for rough work extends its use and reduces avoidable waste.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE6-EVS-WASTE_AND_RECYCLING-Q06",
+      "topic_id": "WASTE_AND_RECYCLING",
+      "topic": "Waste Reduction and Recycling",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "concept_id": "WASTE_SORTING",
+      "concept": "Waste Sorting",
+      "type": "Scenario-based",
+      "difficulty": "Medium",
+      "question": "A student finds clean used paper and food scraps in one mixed waste bin. What is a better practice at the source?",
+      "options": [
+        "Use separate suitable bins according to the school’s waste rules",
+        "Mix in more waste",
+        "Burn the contents in the schoolyard",
+        "Throw the bin contents into a drain"
+      ],
+      "answer": "Use separate suitable bins according to the school’s waste rules",
+      "explanation": "Separating materials at the source supports more suitable reuse, recycling or treatment. Follow the school’s collection rules.",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    }
+  ]
+}

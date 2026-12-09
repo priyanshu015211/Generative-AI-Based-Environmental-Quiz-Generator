@@ -1,11 +1,13 @@
-# School curriculum catalogues
+# School profile and EVS curriculum data
 
-`board_catalog.json` currently supplies school-board and class-level options for student-profile setup only.
+`board_catalog.json` supplies academic profile options for school learners. The active EcoQuiz content scope is **EVS only**; a profile selection does not imply that an EVS catalogue or question bank is available for that class.
 
 Supported profile pathways:
 
 - CBSE: Classes 1–12.
-- CISCE: Classes 1–8 under the CISCE school curriculum, Classes 9–10 under the ICSE pathway, and Classes 11–12 under the ISC pathway.
+- CISCE: Classes 1–8 under the CISCE school pathway, Classes 9–10 under ICSE, and Classes 11–12 under ISC.
 - Karnataka State Board: Classes 1–10 and the separate PUC I / PUC II pathway.
 
-**Important:** No board-specific subjects, chapters, concepts, learning outcomes, or question banks have been imported yet. Do not treat profile options as evidence that the corresponding syllabus is loaded. Add detailed curriculum records only after the official document for the relevant board, class, subject, medium, and academic/examination year has been checked.
+The active school EVS catalogue is stored separately under `data/curricula/evs/`. At present it covers only CBSE Class 6, 2026–27, English medium. It is a source-linked interdisciplinary environmental-education subset, not a complete subject catalogue.
+
+Do not import Maths, English, or other general-subject content into EcoQuiz AI. Import only environment-related topics and concepts when the relevant official board/textbook source supports the mapping. Record source IDs, URLs, academic session, medium, and editorial status.

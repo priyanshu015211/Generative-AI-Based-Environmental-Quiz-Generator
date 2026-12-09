@@ -1,7 +1,7 @@
-# VTU curriculum catalogue
+# VTU college profile context
 
-The first engineering seed is `be_aiml_2025.json`, covering VTU B.E. Artificial Intelligence and Machine Learning, 2025 scheme, semesters III–VIII.
+`be_aiml_2025.json` provides VTU B.E. AIML 2025 scheme profile context (semesters III–VIII and pathways). The active EcoQuiz learning experience is EVS-only. This file is not used to expose non-EVS subjects, modules, or question banks.
 
-Read `docs/PHASE_1_2_VTU_AIML_CATALOG.md` for the selected official sources, programme identity distinction, coverage, and known limitations.
+The current general college EVS question bank is not mapped to the VTU scheme or a particular semester. A semester-level course title that identifies an environmental area may be shown as context, but it must not be described as a verified detailed syllabus until its official detailed syllabus is independently imported and reviewed.
 
-Do not add units, topics, or concepts unless they are transcribed from a corresponding official detailed syllabus and source page references are recorded. Do not combine this programme with VTU's separately listed CSE (Artificial Intelligence & Machine Learning) programme.
+Do not add non-EVS questions to the active question bank.

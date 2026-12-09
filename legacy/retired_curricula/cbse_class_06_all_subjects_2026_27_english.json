@@ -1,0 +1,1005 @@
+{
+  "catalog_schema_version": 1,
+  "catalog_id": "CBSE-CLASS-6-2026-27-EN",
+  "catalog_type": "SCHOOL_CURRICULUM_REFERENCE_CATALOGUE",
+  "catalogue_status": "PARTIALLY_IMPORTED",
+  "curriculum": {
+    "board_code": "CBSE",
+    "board_name": "Central Board of Secondary Education",
+    "authority": "Central Board of Secondary Education",
+    "grade_code": "CLASS_6",
+    "grade_number": 6,
+    "grade_label": "Class 6",
+    "academic_session": "2026-27",
+    "medium_of_instruction": "English",
+    "reference_basis": "NCERT Grade 6 textbook references and CIET Grade 6 activity register, supplemented by CBSE 2026-27 Class VI circulars/frameworks",
+    "scope_note": "This is a source-linked, partial reference catalogue for the CBSE Class 6 English-medium pilot. It is not a complete school-specific CBSE scheme of studies or a complete learning-outcome syllabus. Actual language offerings and selected language combinations must be confirmed with each school."
+  },
+  "retrieved_on": "2026-12-09",
+  "sources": [
+    {
+      "source_id": "ncert_grade6_advisory_2024",
+      "source_title": "NCERT Advisory for Schools — Grade 6 textbook list and curricular guidance",
+      "source_url": "https://www.ncert.nic.in/pdf/announcement/NCERT-Advisory-for-Schools.pdf",
+      "retrieved_on": "2026-12-09",
+      "source_type": "OFFICIAL_NCERT_ADVISORY",
+      "supports": [
+        "Grade 6 subject and textbook references",
+        "curricular guidance and assessment approach"
+      ]
+    },
+    {
+      "source_id": "ncert_ciet_grade6_activities",
+      "source_title": "NCERT CIET — Grade 6 chapter and activity register",
+      "source_url": "https://ciet.ncert.gov.in/activity/grade6?lang=en",
+      "retrieved_on": "2026-12-09",
+      "source_type": "OFFICIAL_NCERT_CIET_ACTIVITY_REGISTER",
+      "supports": [
+        "listed textbook unit and chapter titles",
+        "listed learning activity references"
+      ]
+    },
+    {
+      "source_id": "cbse_acad17_2026_r3",
+      "source_title": "CBSE Circular Acad-17/2026 — Introduction of R3 in Class VI as per the CBSE Scheme of Studies 2026–27",
+      "source_url": "https://cbseacademic.nic.in/web_material/Circulars/2026/17_Circular_2026.pdf",
+      "retrieved_on": "2026-12-09",
+      "source_type": "OFFICIAL_CBSE_CIRCULAR",
+      "supports": [
+        "Class VI R3 implementation in 2026–27",
+        "school-selected R3 language reporting requirement"
+      ]
+    },
+    {
+      "source_id": "cbse_ctai_classes3_8_2026_27",
+      "source_title": "CBSE Curriculum Framework for Computational Thinking and Artificial Intelligence — Classes 3–8, 2026–27",
+      "source_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/CTAI_Pri_2026-27.pdf",
+      "retrieved_on": "2026-12-09",
+      "source_type": "OFFICIAL_CBSE_CURRICULUM_FRAMEWORK",
+      "supports": [
+        "Class 6–8 cross-curricular CT and AI framework",
+        "middle-stage time allocation and Class 6 learning outcomes"
+      ]
+    },
+    {
+      "source_id": "cbse_skill_education_2026_27",
+      "source_title": "CBSE Skill Education Curriculum 2026–27",
+      "source_url": "https://cbseacademic.nic.in/skill-education-curriculum.html",
+      "retrieved_on": "2026-12-09",
+      "source_type": "OFFICIAL_CBSE_SKILL_EDUCATION_CATALOGUE",
+      "supports": [
+        "Class VI–VIII Kaushal Bodh / skill education reference"
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "subject_code": "CBSE6-ENG-POORVI",
+      "subject_name": "English",
+      "subject_category": "LANGUAGE",
+      "textbook_title": "Poorvi",
+      "textbook_medium": "English",
+      "record_status": "PARTIAL_UNIT_AND_ACTIVITY_INDEX",
+      "chapter_index_complete": true,
+      "source_ids": [
+        "ncert_grade6_advisory_2024",
+        "ncert_ciet_grade6_activities"
+      ],
+      "chapters": [
+        {
+          "chapter_number": 1,
+          "chapter_title": "Fables and Folk Tales",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Learning Prepositions of Location-Picture Dictation",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Learning Prepositions of Location",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 2,
+          "chapter_title": "Friendship",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Use the Wh-words in the sentence",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Create interrogative sentences from a statement",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Learn pronouns",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 3,
+          "chapter_title": "Nurturing Nature",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Identify different forms of Verbs.",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Identify and use adjectives",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Use the prefix and suffix with a word",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Use quantifiers in sentences",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 4,
+          "chapter_title": "Sports and Wellness",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Identify different types of conjunctions",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 5,
+          "chapter_title": "Culture and Tradition",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Kalakritiyon ka Bharat",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "The Kites",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        }
+      ],
+      "supplementary_learning_activity_references": [
+        {
+          "title_as_listed": "Learn the usage of punctuation marks in a sentence or paragraph",
+          "section": "Grammar and Composition",
+          "source_id": "ncert_ciet_grade6_activities"
+        },
+        {
+          "title_as_listed": "Find synonyms of given words",
+          "section": "Grammar and Composition",
+          "source_id": "ncert_ciet_grade6_activities"
+        },
+        {
+          "title_as_listed": "Get familiar with the different words",
+          "section": "Grammar and Composition",
+          "source_id": "ncert_ciet_grade6_activities"
+        },
+        {
+          "title_as_listed": "Learn the noun words and their types",
+          "section": "Grammar and Composition",
+          "source_id": "ncert_ciet_grade6_activities"
+        },
+        {
+          "title_as_listed": "Construct well-formed and meaningful sentences",
+          "section": "Grammar and Composition",
+          "source_id": "ncert_ciet_grade6_activities"
+        }
+      ],
+      "notes": [
+        "The five entries are textbook units listed in the CIET register, not a claim that the complete English learning plan has been imported."
+      ]
+    },
+    {
+      "subject_code": "CBSE6-MAT-GANITA-PRAKASH",
+      "subject_name": "Mathematics",
+      "subject_category": "CORE_SUBJECT",
+      "textbook_title": "Ganita Prakash",
+      "textbook_medium": "English",
+      "record_status": "CHAPTER_INDEX_WITH_CIET_ACTIVITY_REFERENCES",
+      "chapter_index_complete": true,
+      "source_ids": [
+        "ncert_grade6_advisory_2024",
+        "ncert_ciet_grade6_activities"
+      ],
+      "chapters": [
+        {
+          "chapter_number": 1,
+          "chapter_title": "Patterns in Mathematics",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Shape Finder",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Geometry games",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Hexagonal Numbers",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Cube Numbers",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Odd Numbers",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Even Numbers",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Square Number",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Patterns in Shapes",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Triangular Number",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 2,
+          "chapter_title": "Lines and Angles",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Exploring Point, Lines, Ray, Line Segment",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Identifying Angles",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Obtain the angle bisector of an angle by paper folding",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Make a 'protractor' by paper folding",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Exploring Angles",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 3,
+          "chapter_title": "Number Play",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Supercell",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Magic Number of Kaprekar",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Perimeter of Regular Polygon",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "The Token Model – Using Tokens for Addition",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Pretty Palindromic Patterns",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Collatz Conjecture",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Mental Math",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 4,
+          "chapter_title": "Data Handling and Presentation",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Collecting and Organising Data",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Pictograph",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Collecting and Organizing Data",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Collect data and represent this through a bar graph",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 5,
+          "chapter_title": "Prime Time",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Divisibility Test",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Common Multiples and Common Factors",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Jump Jackpot",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Prime Number (Sieve of Eratosthenes – a number-crossing game)",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Prime Puzzle",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Prime Factorisation",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 6,
+          "chapter_title": "Area and Perimeter",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Obtain the formula for the area of a rectangle",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Perimeter of Rectangle",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 7,
+          "chapter_title": "Fractions",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Find fractions equivalent to a given fraction",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Equivalent Fraction",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Addition of fractions (similar denominator)",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Subtraction of fraction (higher denominator - lower denominator)",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Subtract a smaller fraction from a greater fraction with different denominators",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Find the sum of fractions with different denominators",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 8,
+          "chapter_title": "Playing with Construction",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Playing With Constructions: Circle",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Make a parallelogram, rectangle, square, and trapezium using set squares",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Construction of Square",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 9,
+          "chapter_title": "Symmetry",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Playing with Tiles",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Rotational Symmetry",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 10,
+          "chapter_title": "The Other Side of Zero",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Subtraction of integer game",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "add integers",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "subtract integers",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Integers: Snakes and Ladders",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        }
+      ],
+      "notes": [
+        "The CIET register contains a row labelled 'We Distribute, Yet Things Multiply' within the Chapter 6 block. It was excluded from this chapter mapping because its chapter label does not match the Chapter 6 title; the row should be checked before assigning it elsewhere."
+      ]
+    },
+    {
+      "subject_code": "CBSE6-SCI-CURIOSITY",
+      "subject_name": "Science",
+      "subject_category": "CORE_SUBJECT",
+      "textbook_title": "Curiosity",
+      "textbook_medium": "English",
+      "record_status": "PARTIAL_CHAPTER_AND_ACTIVITY_INDEX",
+      "chapter_index_complete": false,
+      "missing_chapter_numbers_in_ciet_activity_register": [
+        1
+      ],
+      "source_ids": [
+        "ncert_grade6_advisory_2024",
+        "ncert_ciet_grade6_activities"
+      ],
+      "chapters": [
+        {
+          "chapter_number": 2,
+          "chapter_title": "Diversity in the Living World",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Germination of seeds",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Comparison of Monocot & Dicot Seeds",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Animals and their Habitats",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Endangered Species",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 3,
+          "chapter_title": "Mindful Eating: A Path to a Healthy Body",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Protein Test for food samples",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Vitamins & Minerals",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Food Miles: From Farm to Our Plate",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Food Journal",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Food Components",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 4,
+          "chapter_title": "Exploring Magnets",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Magnetic and Non-Magnetic Materials",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Iron Filings Sticking to a Bar Magnet",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 5,
+          "chapter_title": "Measurement of Length and Motion",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Measurement of the Length of an Object Using a Broken Scale",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Comparing Mass",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 6,
+          "chapter_title": "Materials Around Us",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Classification of materials based on its properties the given materials",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Fabrics that are obtained from fibre",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Comparing Mass",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 7,
+          "chapter_title": "Temperature and its Measurement",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Measure the temperature of water",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 8,
+          "chapter_title": "A Journey through States of Water",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Leaves release Water vapour during Transpiration",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Condensation",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 9,
+          "chapter_title": "Methods of Separation in Everyday Life",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Separate three components from iron, sand and common salt",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 10,
+          "chapter_title": "Living Creatures: Exploring their Characteristics",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Frog LifeCycle",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Living and Non-Living",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 11,
+          "chapter_title": "Nature's Treasures",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Create an awareness on how to save the environment",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Study the Recycle of waste paper",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Garbage in Garbage out",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 12,
+          "chapter_title": "Beyond Earth",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Solar System",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        }
+      ],
+      "notes": [
+        "The CIET register has activity rows for Chapters 2–12. Chapter 1 is not listed in that activity register and has intentionally not been inferred or added."
+      ]
+    },
+    {
+      "subject_code": "CBSE6-SST-EXPLORING-SOCIETY",
+      "subject_name": "Social Science",
+      "subject_category": "CORE_SUBJECT",
+      "textbook_title": "Exploring Society: India and Beyond",
+      "textbook_medium": "English",
+      "record_status": "PARTIAL_CIET_CHAPTER_ACTIVITY_INDEX",
+      "chapter_index_complete": false,
+      "chapter_numbers_not_listed_in_ciet_activity_register": [
+        6,
+        7,
+        9,
+        10,
+        12,
+        13
+      ],
+      "source_ids": [
+        "ncert_grade6_advisory_2024",
+        "ncert_ciet_grade6_activities"
+      ],
+      "chapters": [
+        {
+          "chapter_number": 1,
+          "chapter_title": "Locating Places on the Earth",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Gain and apply knowledge about different components of a map such as distance, directions, and symbols.",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Types of maps",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Learn about latitudes and longitudes.",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Solar System -VR",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Earth's rotation- Day and night",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "To describe how the movement of the Earth around the Sun causes seasons",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 2,
+          "chapter_title": "Oceans and Continents",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "The world: continents and oceans",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 3,
+          "chapter_title": "Landforms and Life",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "India and its physical divisions",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 4,
+          "chapter_title": "Timeline and Sources of History",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Gain the pyramid knowledge of egyptian pyramids and their significance",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 5,
+          "chapter_title": "India, That Is Bharat",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "India's states and their capitals",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 8,
+          "chapter_title": "Unity in Diversity, or Many in the One",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Know about the Diversity in India",
+              "source_id": "ncert_ciet_grade6_activities"
+            },
+            {
+              "title_as_listed": "Interactive map of India",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 11,
+          "chapter_title": "Grassroots Democracy – Part 2: Local Government in Rural Areas",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Develop knowledge about local government in India.",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        },
+        {
+          "chapter_number": 14,
+          "chapter_title": "Economic Activities Around Us",
+          "record_status": "SOURCE_LISTED",
+          "learning_activity_references": [
+            {
+              "title_as_listed": "Know about the types of livelihood in rural areas.",
+              "source_id": "ncert_ciet_grade6_activities"
+            }
+          ],
+          "activity_index_note": null
+        }
+      ],
+      "notes": [
+        "Only chapters with matching Social Science chapter names in the CIET activity register are shown. Two entries under the Chapter 8 block are labelled 'A Journey through States of Water' in the register and were excluded because they appear to belong to a different subject; the missing chapter numbers are not treated as absent from the textbook."
+      ]
+    },
+    {
+      "subject_code": "CBSE6-ART-KRITI-I",
+      "subject_name": "Arts",
+      "subject_category": "ARTS_EDUCATION",
+      "textbook_title": "Kriti - I",
+      "textbook_medium": "English",
+      "record_status": "SUBJECT_AND_TEXTBOOK_REFERENCE_ONLY",
+      "chapter_index_complete": false,
+      "source_ids": [
+        "ncert_grade6_advisory_2024"
+      ],
+      "chapters": [],
+      "notes": [
+        "The Grade 6 textbook reference is listed by NCERT; chapter-level content has not been imported."
+      ]
+    },
+    {
+      "subject_code": "CBSE6-PE-KHEL-YATRA",
+      "subject_name": "Physical Education and Well-being",
+      "subject_category": "PHYSICAL_EDUCATION",
+      "textbook_title": "Khel Yatra",
+      "textbook_medium": "English",
+      "record_status": "SUBJECT_AND_TEXTBOOK_REFERENCE_ONLY",
+      "chapter_index_complete": false,
+      "source_ids": [
+        "ncert_grade6_advisory_2024"
+      ],
+      "chapters": [],
+      "notes": [
+        "The Grade 6 textbook reference is listed by NCERT; chapter-level content has not been imported."
+      ]
+    },
+    {
+      "subject_code": "CBSE6-VE-KAUSHAL-BODH",
+      "subject_name": "Vocational Education",
+      "subject_category": "VOCATIONAL_EDUCATION",
+      "textbook_title": "Kaushal Bodh",
+      "textbook_medium": "English",
+      "record_status": "SUBJECT_AND_TEXTBOOK_REFERENCE_ONLY",
+      "chapter_index_complete": false,
+      "source_ids": [
+        "ncert_grade6_advisory_2024",
+        "cbse_skill_education_2026_27"
+      ],
+      "chapters": [],
+      "notes": [
+        "NCERT lists Kaushal Bodh as the Grade 6 vocational education textbook; the CBSE skill education catalogue includes Classes VI–VIII. Detailed Grade 6 chapter and activity content has not been imported."
+      ]
+    }
+  ],
+  "language_textbook_references": [
+    {
+      "language_name": "Hindi",
+      "textbook_title": "Malhar",
+      "source_ids": [
+        "ncert_grade6_advisory_2024",
+        "ncert_ciet_grade6_activities"
+      ]
+    },
+    {
+      "language_name": "Urdu",
+      "textbook_title": "Khayal",
+      "source_ids": [
+        "ncert_grade6_advisory_2024"
+      ]
+    },
+    {
+      "language_name": "Sanskrit",
+      "textbook_title": "Deepakam",
+      "source_ids": [
+        "ncert_grade6_advisory_2024",
+        "ncert_ciet_grade6_activities"
+      ]
+    }
+  ],
+  "language_policy": {
+    "class_6_r3_implementation_required_for_2026_27": true,
+    "r3_language_selection": "SCHOOL_SELECTED",
+    "school_must_notify_selected_r3_language": true,
+    "student_language_selection_recorded": null,
+    "note": "CBSE Circular Acad-17/2026 directs implementation of R3 in Class VI for 2026-27 and asks schools to finalise and notify their chosen R3 language(s). Do not assign Hindi, Urdu, Sanskrit, or another language as a student's R3 by default. The NCERT textbook references listed here are not a substitute for the school's actual R3 decision.",
+    "source_ids": [
+      "cbse_acad17_2026_r3",
+      "ncert_grade6_advisory_2024"
+    ]
+  },
+  "cross_curricular_frameworks": [
+    {
+      "framework_code": "CBSE-CTAI-CLASS-6-8-2026-27",
+      "framework_name": "Computational Thinking and Artificial Intelligence",
+      "grade_scope": [
+        6,
+        7,
+        8
+      ],
+      "is_standalone_subject": false,
+      "record_status": "FRAMEWORK_REFERENCE_IMPORTED",
+      "annual_hours_total": 100,
+      "components": [
+        {
+          "component_name": "Advanced Computational Thinking",
+          "annual_hours": 40,
+          "learning_outcomes": [
+            "Number sequences formed using combined operations and logical conditions",
+            "Movement on grids involving direction, distance, turns, and path constraints",
+            "Step-wise changes where values increase/decrease based on rules",
+            "Multi-step instructions involving swaps, shifts, transfers, and rearrangements",
+            "Ordering people, objects, or events using multiple attributes or clues",
+            "Logical flow of steps, identifying necessary vs redundant information"
+          ]
+        },
+        {
+          "component_name": "Introduction to AI Literacy",
+          "annual_hours": 20,
+          "learning_outcomes": [
+            "Summarise the basic ideas and concepts of AI and its application",
+            "Describe key differences between machine intelligence and human intelligence",
+            "Explain the difference between automation and AI using practical, real-world cases",
+            "Differentiate supervised, unsupervised, and reinforcement learning",
+            "Organize and represent data in forms including text, numbers, images, and sounds",
+            "Recognize simple patterns in data and make decisions based on observations",
+            "Understand ethics and digital responsibility, including digital footprints, privacy, and responsible technology behaviour",
+            "Practice internet safety, including secure passwords, safe online behaviour, and basic privacy measures",
+            "Apply human-centred design and ethical principles when considering AI in everyday activities"
+          ]
+        },
+        {
+          "component_name": "Interdisciplinary Projects",
+          "annual_hours": null,
+          "learning_outcomes": [],
+          "hours_note": "The framework gives a 100-hour annual middle-stage total and separately specifies 40 hours for advanced CT and 20 hours for introductory AI. It does not separately state a project-hour figure in the cited section; no remainder has been inferred."
+        }
+      ],
+      "integration_note": "The framework describes interdisciplinary projects connecting subjects such as Mathematics, Science, Social Studies, and English. It is represented separately from the subject catalogue, not as an additional standalone subject.",
+      "source_ids": [
+        "cbse_ctai_classes3_8_2026_27"
+      ]
+    }
+  ],
+  "catalogue_warnings": [
+    "This catalogue imports source-listed textbook references and a subset of CIET activity records. It does not claim all class periods, school-specific subject choices, or complete learning outcomes have been imported.",
+    "For Science, the CIET activity register has entries for Chapters 2–12; Chapter 1 has not been imported because its title/activity was not present in that register.",
+    "For Social Science, only chapter entries explicitly named in the CIET activity register are shown. Missing chapter numbers are not evidence that those chapters are absent from the textbook.",
+    "Two CIET rows appear inconsistent with their surrounding chapter labels: a Mathematics activity labelled 'We Distribute, Yet Things Multiply' within the Area and Perimeter block, and Social Science rows labelled 'A Journey through States of Water' within the Chapter 8 block. Both were excluded from subject/chapter mappings pending source clarification.",
+    "No CBSE Class 6 question bank is included in this phase. Curriculum-linked questions require a separate verified mapping and review step."
+  ],
+  "question_bank_status": "NOT_IMPORTED"
+}

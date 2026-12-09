@@ -17,8 +17,8 @@ from src.validator import validate_questions
 
 DEFAULT_QUESTION_BANK_PATH = (
     Path(__file__).resolve().parents[2]
-    / "data"
-    / "question_banks"
+    / "legacy"
+    / "retired_question_banks"
     / "vtu_be_aiml_2025_sem4.json"
 )
 ALLOWED_TYPES = {"MCQ", "True/False", "Scenario-based"}

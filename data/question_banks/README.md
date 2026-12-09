@@ -1,7 +1,11 @@
-# Curriculum question banks
+# Active EcoQuiz AI question banks
 
-Curriculum-specific practice banks are stored as versioned JSON files in this directory.
+Only Environmental Studies (EVS), environmental education, environmental science, and related environmental topic question banks are active.
 
-Each question should carry a stable `question_id`, `course_code`, `semester`, `pathway_code`, `module_number`, and a `concept` string that exactly matches a topic in the corresponding verified syllabus JSON. It also includes its question type, difficulty, prompt, options, answer, explanation, content origin, and editorial status.
+- `schools/`: board/class/session/medium-specific school EVS banks. Current pilot: 36 draft questions for CBSE Class 6, 2026–27, English medium, across six environmental topic groups. Educator review is required.
+- `college/`: general college-level EVS bank manifest (`general_evs_manifest.json`).
+- `../questions.json`: 105 general college-level environmental practice questions across seven topic areas. The bank is not mapped to a specific university or semester and is marked `REVIEW_RECOMMENDED`.
 
-The current pilot file, `vtu_be_aiml_2025_sem4.json`, contains original EcoQuiz practice drafts for four verified Semester IV courses. These are not official VTU examination questions and are marked `DRAFT_REVIEW_REQUIRED`. The API validates each mapping against both the detailed syllabus and the course-level scheme catalogue before serving it.
+School questions are served only for an exact imported profile. The current school pilot is CBSE Class 6, 2026–27, English medium. Other school boards/classes remain unavailable until their EVS content is source-verified and imported.
+
+Retired technical-course question banks are archived under `legacy/` and are not exposed by active APIs.

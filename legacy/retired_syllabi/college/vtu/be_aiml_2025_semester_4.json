@@ -1,0 +1,200 @@
+{
+  "syllabus_schema_version": "1.0",
+  "curriculum_code": "VTU-BE-AIML-2025",
+  "semester": 4,
+  "source": {
+    "authority": "Visvesvaraya Technological University (VTU), Belagavi",
+    "source_title": "B.E. Artificial Intelligence and Machine Learning — 2025 Scheme, Semester IV Syllabus",
+    "source_url": "https://vtu.ac.in/pdf/2025syll3to8/4aimlsyll.pdf",
+    "catalogue_url": "https://vtu.ac.in/en/b-e-scheme-syllabus/",
+    "document_date": "2026-12-04",
+    "retrieved_on": "2026-12-08",
+    "verification_status": "VERIFIED",
+    "verification_notes": "Only course records whose course code, title, and semester align with the loaded VTU scheme catalogue are included below. Module headings and topic labels are concise summaries of the linked official syllabus, not AI-generated syllabus content."
+  },
+  "courses": [
+    {
+      "course_code": "1BAI402",
+      "course_title": "Design and Analysis of Algorithms",
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_category": "IPCC",
+      "verification_status": "VERIFIED",
+      "source_pdf_page_index": 5,
+      "modules": [
+        {
+          "module_number": 1,
+          "title": "Algorithm analysis",
+          "hours": 8,
+          "topics": ["Algorithmic problem-solving", "Asymptotic notation", "Analysis of recursive and non-recursive algorithms"]
+        },
+        {
+          "module_number": 2,
+          "title": "Brute force and core design strategies",
+          "hours": 8,
+          "topics": ["Selection and bubble sort", "Sequential search and string matching", "Exhaustive search: TSP and knapsack", "Insertion sort and topological sorting", "Merge sort, quick sort and tree traversals"]
+        },
+        {
+          "module_number": 3,
+          "title": "Transform-and-conquer and space-time trade-offs",
+          "hours": 9,
+          "topics": ["Large-integer and Strassen multiplication", "Balanced search trees and heaps", "Counting sort", "Horspool string matching"]
+        },
+        {
+          "module_number": 4,
+          "title": "Dynamic programming and greedy methods",
+          "hours": 9,
+          "topics": ["Coin-row and coin-collecting problems", "Knapsack and memory functions", "Warshall and Floyd algorithms", "Prim, Kruskal and Dijkstra algorithms", "Huffman trees and codes"]
+        },
+        {
+          "module_number": 5,
+          "title": "Limits of algorithmic computation",
+          "hours": 8,
+          "topics": ["Decision trees and complexity classes", "P, NP and NP-completeness", "Backtracking: n-Queens and subset sum", "Branch-and-bound: assignment and knapsack", "Approximation algorithms"]
+        }
+      ]
+    },
+    {
+      "course_code": "1BAI403",
+      "course_title": "Database Management Systems",
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_category": "PCC",
+      "verification_status": "VERIFIED",
+      "source_pdf_page_index": 14,
+      "modules": [
+        {
+          "module_number": 1,
+          "title": "Database foundations and ER modelling",
+          "hours": 9,
+          "topics": ["Database approach and architecture", "Schemas and data independence", "Entity-relationship modelling", "Entity types, attributes, keys and constraints"]
+        },
+        {
+          "module_number": 2,
+          "title": "Relational model and SQL",
+          "hours": 9,
+          "topics": ["Relational schemas and constraints", "Super, candidate, primary and foreign keys", "SQL data definition and data types", "Retrieval, insert, update and delete", "Triggers and views"]
+        },
+        {
+          "module_number": 3,
+          "title": "Relational algebra and normalization",
+          "hours": 8,
+          "topics": ["Selection, projection, joins and division", "Functional dependencies", "Second and third normal forms", "BCNF, fourth and fifth normal forms"]
+        },
+        {
+          "module_number": 4,
+          "title": "Transactions, concurrency and recovery",
+          "hours": 8,
+          "topics": ["Transaction properties and schedules", "Recoverability and serializability", "Two-phase locking", "Deferred and immediate update recovery", "Shadow paging and ARIES"]
+        },
+        {
+          "module_number": 5,
+          "title": "NoSQL databases",
+          "hours": 8,
+          "topics": ["NoSQL systems and CAP theorem", "Document stores and MongoDB", "Key-value and column stores", "Graph databases and Neo4j"]
+        }
+      ]
+    },
+    {
+      "course_code": "1BAI404",
+      "course_title": "Machine Learning",
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_category": "PCC",
+      "verification_status": "VERIFIED",
+      "source_pdf_page_index": 28,
+      "modules": [
+        {
+          "module_number": 1,
+          "title": "Machine learning foundations and data understanding",
+          "hours": 8,
+          "topics": ["ML types, process, challenges and applications", "Data analytics and descriptive statistics", "Univariate, bivariate and multivariate analysis", "Feature engineering and dimensionality reduction"]
+        },
+        {
+          "module_number": 2,
+          "title": "Concept and similarity-based learning",
+          "hours": 8,
+          "topics": ["Concept learning and search", "FIND-S and candidate elimination", "Version spaces and inductive bias", "Weighted k-nearest neighbours", "Nearest-centroid and locally weighted regression"]
+        },
+        {
+          "module_number": 3,
+          "title": "Regression and decision trees",
+          "hours": 9,
+          "topics": ["Correlation, causation and regression validation", "Multiple linear and polynomial regression", "Logistic, ridge, lasso and elastic-net regression", "Decision-tree learning and advanced tree methods"]
+        },
+        {
+          "module_number": 4,
+          "title": "Model evaluation and Bayesian learning",
+          "hours": 8,
+          "topics": ["Comparing learning algorithms", "Model selection and evaluation metrics", "Imbalanced data", "Bayes theorem and maximum likelihood", "Bayesian networks and EM algorithm"]
+        },
+        {
+          "module_number": 5,
+          "title": "Neural networks and clustering",
+          "hours": 8,
+          "topics": ["Feed-forward and multilayer perceptron networks", "Radial-basis and self-organizing networks", "Hierarchical and partitional clustering", "Density and grid-based clustering", "Cluster evaluation"]
+        }
+      ]
+    },
+    {
+      "course_code": "1BCS407",
+      "course_title": "Biology for Computer Engineers",
+      "semester": 4,
+      "pathway_code": "COMMON",
+      "course_category": "BSC",
+      "verification_status": "VERIFIED",
+      "source_pdf_page_index": 63,
+      "modules": [
+        {
+          "module_number": 1,
+          "title": "Introduction to biology",
+          "hours": 5,
+          "topics": ["Cell structure and functions", "Bacteria, fungi and viruses", "Prokaryotic and eukaryotic cells", "Stem cells, enzymes, vitamins and hormones"]
+        },
+        {
+          "module_number": 2,
+          "title": "Bioinformatics and biomolecule applications",
+          "hours": 5,
+          "topics": ["DNA fingerprinting and forensics", "Protein structure prediction", "Computational ECG, EEG and medical data", "Biomolecules, biosensors and blood substitutes"]
+        },
+        {
+          "module_number": 3,
+          "title": "Human organ systems and bio-designs",
+          "hours": 8,
+          "topics": ["Brain and nervous system", "Eye, optics and bionic vision", "Heart and ECG", "Lung gas exchange", "Kidney filtration"]
+        },
+        {
+          "module_number": 4,
+          "title": "Nature-inspired materials and mechanisms",
+          "hours": 5,
+          "topics": ["Echolocation and photosynthesis", "Bird flight and navigation", "Lotus-leaf self-cleaning effect", "Burr-inspired Velcro and kingfisher-inspired trains", "Honeybee and termite organization"]
+        },
+        {
+          "module_number": 5,
+          "title": "Trends in bioengineering",
+          "hours": 5,
+          "topics": ["Bioprinting and 3D-printed tissues", "3D-printed foods", "DNA origami and biocomputing", "Bioimaging and AI disease diagnosis", "Bioremediation and biomining"]
+        }
+      ]
+    }
+  ],
+  "withheld_course_records": [
+    {
+      "course_code": "1BAI401",
+      "catalogue_semester": 4,
+      "syllabus_document_semester": 3,
+      "reason": "The detailed syllabus document labels this course as Semester 3, while the verified scheme catalogue lists it in Semester 4. Module details are withheld until the discrepancy is resolved."
+    },
+    {
+      "course_code": "1BAIL405",
+      "catalogue_semester": 4,
+      "syllabus_document_semester": 3,
+      "reason": "The detailed syllabus document labels this laboratory course as Semester 3, while the verified scheme catalogue lists it in Semester 4. Module details are withheld until the discrepancy is resolved."
+    }
+  ],
+  "coverage_notes": {
+    "3": "The official VTU-linked 2025 Scheme Semester 3 syllabus PDF currently carries a visible Draft Syllabus watermark. Detailed module records are not imported as verified content.",
+    "5-8": "Course-level scheme records are available, but detailed syllabus documents have not yet been imported and reviewed for this catalogue.",
+    "all": "A course appearing in the scheme catalogue does not mean its detailed modules have been imported. Only entries listed under courses are currently available for module browsing."
+  }
+}

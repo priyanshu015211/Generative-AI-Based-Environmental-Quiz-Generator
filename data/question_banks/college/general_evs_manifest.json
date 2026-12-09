@@ -1,0 +1,20 @@
+{
+  "manifest_schema_version": "1.0",
+  "question_bank_id": "ECOQUIZ-COLLEGE-GENERAL-EVS",
+  "bank_type": "GENERAL_COLLEGE_LEVEL_EVS_PRACTICE",
+  "education_system": "UNIVERSITY",
+  "question_file": "data/questions.json",
+  "question_count": 105,
+  "topics": [
+    "Climate Change",
+    "Biodiversity",
+    "Waste Management",
+    "Pollution",
+    "Renewable Energy",
+    "Water Conservation",
+    "Sustainable Development"
+  ],
+  "curriculum_alignment": "NOT_MAPPED_TO_A_SPECIFIC_UNIVERSITY_OR_SEMESTER",
+  "editorial_status": "REVIEW_RECOMMENDED",
+  "content_notice": "The existing EcoQuiz environmental question bank is available as general college-level EVS practice. It is not mapped to a specific university course, semester or examination syllabus."
+}

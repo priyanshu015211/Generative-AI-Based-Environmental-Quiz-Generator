@@ -1,0 +1,269 @@
+{
+  "catalog_schema_version": "1.0",
+  "catalog_id": "CBSE-CLASS-6-EVS-2026-27-EN",
+  "catalog_type": "EVS_TOPIC_CONCEPT_CATALOGUE",
+  "catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+  "curriculum": {
+    "board_code": "CBSE",
+    "board_name": "Central Board of Secondary Education",
+    "grade_code": "CLASS_6",
+    "grade_number": 6,
+    "grade_label": "Class 6",
+    "academic_session": "2026-27",
+    "medium_of_instruction": "English",
+    "learning_area": "Environmental Studies / Environmental Education",
+    "curriculum_position": "INTERDISCIPLINARY",
+    "textbook_series": "NCERT Curiosity — Textbook of Science for Grade 6"
+  },
+  "scope_notice": "This is an EVS-only topic subset for the CBSE Class 6 pilot, based on environmental-education chapter references. It is not a claim that CBSE prescribes EVS as a separate Class 6 subject or that the full school syllabus has been imported.",
+  "sources": [
+    {
+      "source_id": "moe_pib_environmental_education_2025",
+      "source_title": "Ministry of Education / Press Information Bureau — Environmental Studies as a subject in school curriculum",
+      "source_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2114324&lang=2&reg=48",
+      "source_type": "OFFICIAL_GOVERNMENT_CURRICULUM_CONTEXT",
+      "retrieved_on": "2026-12-09",
+      "supports": [
+        "Environmental education is interdisciplinary in school education",
+        "Grade 6 Curiosity environmental chapter references: Diversity in the Living World and Nature’s Treasures"
+      ]
+    },
+    {
+      "source_id": "ncert_ciet_grade6_activities",
+      "source_title": "NCERT Central Institute of Educational Technology — Grade 6 activity register",
+      "source_url": "https://ciet.ncert.gov.in/activity/grade6?lang=en",
+      "source_type": "OFFICIAL_NCERT_ACTIVITY_REGISTER",
+      "retrieved_on": "2026-12-09",
+      "supports": [
+        "Chapter 2 activities: germination, plant seed comparison, animal habitats and endangered species",
+        "Chapter 11 activities: environment awareness, recycling waste paper and garbage management"
+      ]
+    },
+    {
+      "source_id": "ncert_curiosity_grade6_ch02",
+      "source_title": "NCERT Curiosity — Textbook of Science for Grade 6, Chapter 2: Diversity in the Living World",
+      "source_url": "https://ncert.nic.in/textbook/pdf/fecu102.pdf",
+      "source_type": "OFFICIAL_NCERT_TEXTBOOK_CHAPTER",
+      "retrieved_on": "2026-12-09",
+      "supports": [
+        "Biodiversity, grouping of plants and animals, habitats, adaptations and protection of biodiversity"
+      ]
+    },
+    {
+      "source_id": "ncert_curiosity_grade6_ch11",
+      "source_title": "NCERT Curiosity — Textbook of Science for Grade 6, Chapter 11: Nature’s Treasures",
+      "source_url": "https://ncert.nic.in/textbook/pdf/fecu111.pdf",
+      "source_type": "OFFICIAL_NCERT_TEXTBOOK_CHAPTER",
+      "retrieved_on": "2026-12-09",
+      "supports": [
+        "Air, water, sunlight, forests, soil, rocks, minerals, fossil fuels, renewable and non-renewable natural resources and their conservation"
+      ]
+    }
+  ],
+  "source_chapters": [
+    {
+      "chapter_id": "CBSE6-SCI-CH02",
+      "textbook_code": "CBSE6-SCI-CURIOSITY",
+      "textbook_title": "Curiosity — Textbook of Science for Grade 6",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "alignment_note": "Identified by the Ministry of Education as an environmental-education-related chapter; question topics are restricted to biodiversity, habitats, adaptations and conservation."
+    },
+    {
+      "chapter_id": "CBSE6-SCI-CH11",
+      "textbook_code": "CBSE6-SCI-CURIOSITY",
+      "textbook_title": "Curiosity — Textbook of Science for Grade 6",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "alignment_note": "Identified by the Ministry of Education as an environmental-education-related chapter; the topic set covers natural resources and their conservation."
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "BIODIVERSITY_HABITATS",
+      "topic_name": "Biodiversity and Habitats",
+      "topic_description": "Explore the variety of living things, their habitats and the features that help them live in different surroundings.",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "concepts": [
+        {
+          "concept_id": "BIODIVERSITY",
+          "concept_name": "Biodiversity",
+          "learning_outcome": "Describe biodiversity as the variety of living organisms in a place."
+        },
+        {
+          "concept_id": "HABITATS",
+          "concept_name": "Habitats",
+          "learning_outcome": "Identify habitats as places where plants and animals live."
+        },
+        {
+          "concept_id": "ADAPTATIONS",
+          "concept_name": "Adaptations",
+          "learning_outcome": "Explain that features of organisms can help them survive in their habitats."
+        }
+      ]
+    },
+    {
+      "topic_id": "ENDANGERED_SPECIES",
+      "topic_name": "Endangered Species and Conservation",
+      "topic_description": "Understand why some species become endangered and how protecting habitats supports living things.",
+      "chapter_id": "CBSE6-SCI-CH02",
+      "chapter_number": 2,
+      "chapter_title": "Diversity in the Living World",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch02"
+      ],
+      "concepts": [
+        {
+          "concept_id": "ENDANGERED_SPECIES_MEANING",
+          "concept_name": "Endangered Species",
+          "learning_outcome": "Recognise that endangered species face a risk of disappearing."
+        },
+        {
+          "concept_id": "HABITAT_PROTECTION",
+          "concept_name": "Habitat Protection",
+          "learning_outcome": "Identify ways to protect the places where plants and animals live."
+        },
+        {
+          "concept_id": "BIODIVERSITY_CONSERVATION",
+          "concept_name": "Biodiversity Conservation",
+          "learning_outcome": "Suggest simple actions that help conserve biodiversity."
+        }
+      ]
+    },
+    {
+      "topic_id": "NATURAL_RESOURCES",
+      "topic_name": "Natural Resources",
+      "topic_description": "Identify important resources provided by nature and understand why people depend on them.",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "concepts": [
+        {
+          "concept_id": "NATURAL_RESOURCES_MEANING",
+          "concept_name": "Natural Resources",
+          "learning_outcome": "Identify air, water, sunlight, forests and soil as natural resources."
+        },
+        {
+          "concept_id": "RESOURCE_DEPENDENCE",
+          "concept_name": "Dependence on Nature",
+          "learning_outcome": "Give examples of how people and other living beings depend on natural resources."
+        }
+      ]
+    },
+    {
+      "topic_id": "WATER_CONSERVATION",
+      "topic_name": "Water Conservation",
+      "topic_description": "Learn why usable freshwater is precious and explore practical ways to save and harvest rainwater.",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "concepts": [
+        {
+          "concept_id": "FRESHWATER",
+          "concept_name": "Freshwater",
+          "learning_outcome": "Explain why easily accessible freshwater is limited and valuable."
+        },
+        {
+          "concept_id": "WATER_SAVING",
+          "concept_name": "Saving Water",
+          "learning_outcome": "Identify everyday actions that reduce water wastage."
+        },
+        {
+          "concept_id": "RAINWATER_HARVESTING",
+          "concept_name": "Rainwater Harvesting",
+          "learning_outcome": "Describe collecting and storing rainwater for later use."
+        }
+      ]
+    },
+    {
+      "topic_id": "FORESTS_AND_SOIL",
+      "topic_name": "Forests and Soil",
+      "topic_description": "Explore how forests support living things and how soil helps plants and ecosystems.",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "concepts": [
+        {
+          "concept_id": "FOREST_BENEFITS",
+          "concept_name": "Importance of Forests",
+          "learning_outcome": "Describe how forests provide food and shelter for living organisms."
+        },
+        {
+          "concept_id": "SOIL_IMPORTANCE",
+          "concept_name": "Soil",
+          "learning_outcome": "Explain that soil supports plant growth and a variety of living organisms."
+        },
+        {
+          "concept_id": "FOREST_CONSERVATION",
+          "concept_name": "Forest Conservation",
+          "learning_outcome": "Suggest actions that help protect forests and soil."
+        }
+      ]
+    },
+    {
+      "topic_id": "WASTE_AND_RECYCLING",
+      "topic_name": "Waste Reduction and Recycling",
+      "topic_description": "Practise reducing waste, reusing materials and recycling items such as paper.",
+      "chapter_id": "CBSE6-SCI-CH11",
+      "chapter_number": 11,
+      "chapter_title": "Nature’s Treasures",
+      "source_ids": [
+        "moe_pib_environmental_education_2025",
+        "ncert_ciet_grade6_activities",
+        "ncert_curiosity_grade6_ch11"
+      ],
+      "concepts": [
+        {
+          "concept_id": "WASTE_REDUCTION",
+          "concept_name": "Reducing Waste",
+          "learning_outcome": "Identify simple ways to avoid creating unnecessary waste."
+        },
+        {
+          "concept_id": "REUSE_RECYCLE",
+          "concept_name": "Reuse and Recycling",
+          "learning_outcome": "Explain how reusing and recycling materials can reduce waste."
+        },
+        {
+          "concept_id": "WASTE_SORTING",
+          "concept_name": "Waste Sorting",
+          "learning_outcome": "Recognise why waste should be handled and sorted appropriately."
+        }
+      ]
+    }
+  ],
+  "question_bank_status": "DRAFT_REVIEW_REQUIRED"
+}

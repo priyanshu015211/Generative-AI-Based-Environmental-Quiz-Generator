@@ -8,8 +8,8 @@ from typing import Any
 
 DEFAULT_SYLLABUS_PATH = (
     Path(__file__).resolve().parents[2]
-    / "data"
-    / "syllabi"
+    / "legacy"
+    / "retired_syllabi"
     / "college"
     / "vtu"
     / "be_aiml_2025_semester_4.json"

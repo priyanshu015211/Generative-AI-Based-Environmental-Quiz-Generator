@@ -8,11 +8,9 @@ from typing import Any
 
 DEFAULT_CBSE_CLASS6_CURRICULUM_PATH = (
     Path(__file__).resolve().parents[2]
-    / "data"
-    / "curricula"
-    / "schools"
-    / "cbse"
-    / "class_06_2026_27_english.json"
+    / "legacy"
+    / "retired_curricula"
+    / "cbse_class_06_all_subjects_2026_27_english.json"
 )
 
 
