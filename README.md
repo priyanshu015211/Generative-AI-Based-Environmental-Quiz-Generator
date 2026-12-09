@@ -4,8 +4,8 @@ EcoQuiz AI is being developed as a curriculum-aware environmental learning platf
 
 ## Current implementation
 
-- React/Vite web interface with Overview, My Curriculum, Question Bank, and Quiz Studio areas.
-- FastAPI endpoints for health checks, curriculum discovery, course lookup, student profile validation, quiz creation, and quiz submission.
+- React/Vite web interface with Overview, My Curriculum, Question Bank, Quiz Studio, and Performance areas.
+- FastAPI endpoints for health checks, curriculum discovery, course lookup, student profile validation, quiz creation/submission, and in-memory performance analytics.
 - VTU B.E. Artificial Intelligence and Machine Learning — 2025 scheme catalogue for semesters III–VIII, with common and final-year Scheme A/B pathways represented separately.
 - Student academic profile stored locally in the user's browser using `localStorage` (no account or database).
 - Subject and module explorer with course search, category filters, detailed-syllabus availability labels, and verified module accordions.
@@ -17,6 +17,9 @@ EcoQuiz AI is being developed as a curriculum-aware environmental learning platf
 - Environmental quiz workflow using the original sample question bank: topic, difficulty, format, 3–5 questions, scoring, answer review, and explanations.
 - Curriculum quiz workflow using the separate VTU AIML practice bank: all-course or module-level selection, mixed question types, difficulty preference, scoring, and concept-tagged answer review.
 - Correct answers and explanations are withheld from the frontend until quiz submission.
+- In-memory analytics record completed quizzes against an anonymous browser-local identifier and calculate weighted overall, course, module, and concept accuracy.
+- Concept classification waits for at least two question responses; single-response misses are marked as provisional signals rather than confirmed weaknesses.
+- Performance reports include recent attempts and review recommendations for concepts that meet the minimum evidence threshold.
 - Existing curriculum, question-bank, and profile tests are retained, with API integration tests added.
 
 ## Important scope boundaries
@@ -26,7 +29,7 @@ EcoQuiz AI is being developed as a curriculum-aware environmental learning platf
 - The VTU seed contains course-level scheme metadata for semesters III–VIII; first-year semesters I–II are not loaded.
 - Detailed syllabus topics are currently imported only for four verified Semester IV courses. The detailed pages for `1BAI401` and `1BAIL405` conflict with the catalogue semester and are withheld; Semester III source PDF carries a draft watermark; Semesters V–VIII detailed pages have not yet been imported.
 - Only the VTU B.E. AIML 2025 catalogue is currently loaded. Other universities, branches, school boards, and classes are not selectable yet.
-- Quiz attempts are held in FastAPI process memory and are cleared when the backend restarts. Quiz history is not persisted.
+- Quiz attempts and analytics are held in FastAPI process memory and are cleared when the backend restarts. The browser-local learner identifier is not authentication; there are no accounts, and progress is not persisted across backend restarts.
 - Live LLM question generation, an AI tutor, YouTube recommendations, accounts, and SQL/MySQL integration are not implemented yet.
 - The SQL schema and migration files are retained as future design material but are not connected to the running application.
 
@@ -60,6 +63,8 @@ EcoQuiz-AI/
 │   ├── curricula/college/vtu/be_aiml_2025.json
 │   └── syllabi/college/vtu/be_aiml_2025_semester_4.json
 ├── src/
+│   ├── analytics/
+│   │   └── performance_service.py
 │   ├── curriculum/
 │   │   ├── catalog_validator.py
 │   │   ├── syllabus_service.py
@@ -115,8 +120,8 @@ npm run build
 
 ## Curriculum source and provenance
 
-The VTU AIML catalogue lives at `data/curricula/college/vtu/be_aiml_2025.json`. It records the source URL, catalogue URL, retrieval date, verification status, and known scope limitations. See `docs/PHASE_1_2_VTU_AIML_CATALOG.md`, `docs/PHASE_3_REACT_FASTAPI_MIGRATION.md`, `docs/PHASE_4_SUBJECT_MODULE_EXPLORER.md`, and `docs/PHASE_5_CURRICULUM_LINKED_QUESTION_BANK.md` for implementation details.
+The VTU AIML catalogue lives at `data/curricula/college/vtu/be_aiml_2025.json`. It records the source URL, catalogue URL, retrieval date, verification status, and known scope limitations. See `docs/PHASE_1_2_VTU_AIML_CATALOG.md`, `docs/PHASE_3_REACT_FASTAPI_MIGRATION.md`, `docs/PHASE_4_SUBJECT_MODULE_EXPLORER.md`, `docs/PHASE_5_CURRICULUM_LINKED_QUESTION_BANK.md`, and `docs/PHASE_6_PERFORMANCE_ANALYTICS.md` for implementation details.
 
 ## Next development stage
 
-Expand detailed syllabus coverage to additional semesters only after verifying the official source documents. Then add educator review workflows and student concept-level performance summaries. Do not treat draft question mappings as formal assessment content until reviewed.
+Expand detailed syllabus coverage to additional semesters only after verifying the official source documents. Next, add reviewable learning resources for concepts needing attention, such as vetted topic videos and focused practice sets. Do not treat draft question mappings as formal assessment content until reviewed.
