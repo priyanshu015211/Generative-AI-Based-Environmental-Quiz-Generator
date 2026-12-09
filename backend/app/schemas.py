@@ -15,6 +15,7 @@ class StudentProfileRequest(BaseModel):
 
 
 class CreateQuizRequest(BaseModel):
+    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
     topic: str = Field(min_length=1, max_length=100)
     difficulty: Literal["Easy", "Medium", "Hard"]
     question_type: Literal["MCQ", "True/False", "Scenario-based"]
@@ -34,6 +35,8 @@ class QuizSubmission(BaseModel):
 
 class CreateCurriculumQuizRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
+
+    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
 
     course_code: str = Field(min_length=3, max_length=30)
     module_number: int | None = Field(default=None, ge=1, le=20)

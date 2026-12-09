@@ -11,10 +11,11 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from src.question_bank import get_quiz, load_questions
+from src.analytics.performance_service import build_attempt_record, build_performance_summary
 from src.curriculum.question_bank_service import (
     get_question_bank_options,
     load_curriculum_question_bank,
@@ -56,8 +57,8 @@ CURRICULUM_QUESTION_BANK_PATH = (
 
 app = FastAPI(
     title="EcoQuiz AI API",
-    version="0.5.0",
-    description="API for curriculum discovery, mapped practice questions, student profiles, and quizzes.",
+    version="0.6.0",
+    description="API for curriculum discovery, mapped practice questions, student profiles, quizzes, and session analytics.",
 )
 
 allowed_origins = [
@@ -93,6 +94,7 @@ VALID_QUESTIONS, QUESTION_VALIDATION_ISSUES = validate_questions(
 # Quiz attempts are deliberately in-memory for this no-database milestone.
 # Restarting the API clears active attempts; progress is not persisted.
 QUIZ_SESSIONS: dict[str, dict[str, Any]] = {}
+QUIZ_ATTEMPTS: list[dict[str, Any]] = []
 
 
 @app.get("/api/health")
@@ -390,6 +392,7 @@ def create_curriculum_quiz(payload: CreateCurriculumQuizRequest) -> dict[str, An
         "content_notice": CURRICULUM_QUESTION_BANK.get("content_notice"),
     }
     QUIZ_SESSIONS[quiz_id] = {
+        "learner_id": payload.learner_id,
         **session_metadata,
         "questions": session_questions,
         "result": None,
@@ -443,6 +446,8 @@ def create_quiz(payload: CreateQuizRequest) -> dict[str, Any]:
         )
 
     QUIZ_SESSIONS[quiz_id] = {
+        "mode": "GENERAL",
+        "learner_id": payload.learner_id,
         "topic": payload.topic,
         "difficulty": payload.difficulty,
         "question_type": payload.question_type,
@@ -515,4 +520,29 @@ def submit_quiz(quiz_id: str, payload: QuizSubmission) -> dict[str, Any]:
         "results": results,
     }
     session["result"] = result
-    return result
+    QUIZ_ATTEMPTS.append(
+        build_attempt_record(
+            learner_id=session.get("learner_id", "anonymous"),
+            quiz_id=quiz_id,
+            session=session,
+            result=result,
+        )
+    )
+    return {**result, "attempt_recorded": True}
+
+
+@app.get("/api/analytics/summary")
+def get_analytics_summary(
+    learner_id: str = Query(
+        default="anonymous",
+        min_length=3,
+        max_length=80,
+        pattern=r"^[A-Za-z0-9._:-]+$",
+    ),
+) -> dict[str, Any]:
+    """Return in-memory progress for one anonymous browser learner identifier."""
+    learner_attempts = [
+        attempt for attempt in QUIZ_ATTEMPTS
+        if attempt.get("learner_id") == learner_id
+    ]
+    return build_performance_summary(learner_attempts)
