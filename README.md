@@ -198,3 +198,8 @@ The learning plan is deterministic and rule-based, not a trained AI prediction m
 Every active school EVS catalogue records source identifiers and source URLs. CBSE/CISCE source-unit ordinals are catalogue identifiers only; they are not invented official chapter numbers. CBSE IX and X refer to the official 2026–27 CBSE Science curriculum environmental content; CISCE IX and X refer to the Council's April 2026 Environmental Science resource material; CBSE Class 6 retains its NCERT/CIET references. The VTU BCS508 catalogue links both the official AIML 2022 scheme and the detailed BCS508 syllabus. Source references support the scope and mapping, while EcoQuiz questions remain original practice drafts.
 
 See `docs/PHASE_9_EVS_ONLY_SCOPE.md` for the EVS-only scope; `docs/PHASE_10_EVS_QUESTION_QUALITY_AND_AGE_ADAPTATION.md`, `docs/PHASE_11_SCHOOL_EVS_CURRICULUM_EXPANSION.md`, and `docs/PHASE_12_COLLEGE_EVS_SCHEME_MAPPING.md` for Phases 10–12; and `docs/PHASE_13_AI_QUESTION_GENERATION.md`, `docs/PHASE_14_AI_EVS_TUTOR.md`, `docs/PHASE_15_YOUTUBE_LEARNING_RESOURCES.md`, and `docs/PHASE_16_PERSONALIZED_LEARNING.md` for Phases 13–16.
+
+
+## Security hardening
+
+See [`docs/SECURITY_HARDENING_2026_12.md`](docs/SECURITY_HARDENING_2026_12.md) for the latest API security controls and remaining deployment limitations.
