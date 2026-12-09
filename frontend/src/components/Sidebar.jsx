@@ -3,10 +3,10 @@ import { BookMarked, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, Arrow
 const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'curriculum', label: 'Academic profile', icon: UserRound },
-  { id: 'school-curriculum', label: 'School curriculum', icon: School },
-  { id: 'college-curriculum', label: 'College curriculum', icon: GraduationCap },
-  { id: 'question-bank', label: 'Question bank', icon: BookMarked },
-  { id: 'quiz', label: 'Quiz studio', icon: ClipboardCheck },
+  { id: 'school-curriculum', label: 'School EVS', icon: School },
+  { id: 'college-curriculum', label: 'College EVS', icon: GraduationCap },
+  { id: 'question-bank', label: 'EVS question bank', icon: BookMarked },
+  { id: 'quiz', label: 'EVS quiz studio', icon: ClipboardCheck },
   { id: 'performance', label: 'Performance', icon: BarChart3 },
 ];
 
@@ -51,12 +51,12 @@ function Sidebar({ view, mobileNavOpen, onViewChange, onClose, profile, apiReady
             <>
               <div className="path-card-title">{profile.level_label || profile.semester_label || 'Academic profile'}</div>
               <div className="path-card-copy">{profile.program_name || profile.board_short_name || profile.board_name}</div>
-              <button className="path-card-action" onClick={() => onViewChange(profileDestination)}>{profile.education_system === 'SCHOOL' ? 'View school curriculum' : 'View college courses'} <ArrowUpRight size={13} /></button>
+              <button className="path-card-action" onClick={() => onViewChange(profileDestination)}>{profile.education_system === 'SCHOOL' ? 'View school EVS' : 'View college EVS'} <ArrowUpRight size={13} /></button>
             </>
           ) : (
             <>
               <div className="path-card-title">Not set up yet</div>
-              <div className="path-card-copy">Add your academic details to see your curriculum.</div>
+              <div className="path-card-copy">Add your academic details to access the right EVS question bank.</div>
               <button className="path-card-action" onClick={() => onViewChange('curriculum')}>Set up profile <ArrowUpRight size={13} /></button>
             </>
           )}

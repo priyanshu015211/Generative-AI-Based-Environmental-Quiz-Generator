@@ -55,9 +55,9 @@ export function SchoolProfileForm({ educationOptions, profile, onSaved }) {
         institution_name: institutionName.trim(),
       });
       onSaved(response.profile);
-      setNotice(response.coverage?.status === 'PARTIALLY_IMPORTED'
-        ? `School profile saved. A partial curriculum reference catalogue is available with ${response.coverage.subject_count} subject records.`
-        : 'School profile saved in this browser. A verified subject catalogue is not yet available for this exact selection.');
+      setNotice(response.coverage?.status === 'EVS_AVAILABLE'
+        ? `School profile saved. An EVS-only topic catalogue with ${response.coverage.topic_count} topic areas and ${response.coverage.question_count} draft questions is available.`
+        : 'School profile saved. An EVS question bank is not yet imported for this exact board, class, session and medium.');
     } catch (saveError) {
       setError(saveError.message || 'Could not save the school profile.');
     } finally {

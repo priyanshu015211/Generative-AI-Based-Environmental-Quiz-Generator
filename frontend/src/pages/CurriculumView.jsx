@@ -5,8 +5,8 @@ import CollegeCurriculum from './CollegeCurriculum.jsx';
 
 const TABS = [
   { id: 'curriculum', label: 'Academic profile', icon: BookOpen },
-  { id: 'school-curriculum', label: 'School curriculum', icon: School },
-  { id: 'college-curriculum', label: 'College curriculum', icon: GraduationCap },
+  { id: 'school-curriculum', label: 'School EVS', icon: School },
+  { id: 'college-curriculum', label: 'College EVS', icon: GraduationCap },
 ];
 
 function CurriculumView({
@@ -18,6 +18,10 @@ function CurriculumView({
   onClearProfile,
   onNavigate,
   initialEducationSystem = 'UNIVERSITY',
+  evsOptions,
+  evsOptionsLoading = false,
+  evsOptionsError = '',
+  onStartTopic,
 }) {
   function openProfile(educationSystem) {
     onNavigate('curriculum', { educationSystem });
@@ -55,11 +59,15 @@ function CurriculumView({
           profile={profile}
           onOpenProfile={openProfile}
           onClearProfile={onClearProfile}
+          evsOptions={evsOptions}
+          loading={evsOptionsLoading}
+          error={evsOptionsError}
+          onStartTopic={onStartTopic}
         />
       )}
 
       {section === 'college-curriculum' && (
-        <CollegeCurriculum profile={profile} onOpenProfile={openProfile} onClearProfile={onClearProfile} />
+        <CollegeCurriculum profile={profile} onOpenProfile={openProfile} onClearProfile={onClearProfile} evsOptions={evsOptions} loading={evsOptionsLoading} error={evsOptionsError} onStartTopic={onStartTopic} />
       )}
     </>
   );

@@ -10,16 +10,20 @@ import QuestionBank from './pages/QuestionBank.jsx';
 import Performance from './pages/Performance.jsx';
 
 const PROFILE_STORAGE_KEY = 'ecoquiz.student-profile.v1';
-const PAGE_LABELS = { overview: 'Overview', curriculum: 'Academic profile', 'school-curriculum': 'School curriculum', 'college-curriculum': 'College curriculum', 'question-bank': 'Question bank', quiz: 'Quiz studio', performance: 'Performance' };
+const PAGE_LABELS = {
+  overview: 'Overview', curriculum: 'Academic profile',
+  'school-curriculum': 'School EVS', 'college-curriculum': 'College EVS',
+  'question-bank': 'EVS question bank', quiz: 'EVS quiz studio', performance: 'Performance',
+};
 
 function getOrCreateLearnerId(scope = 'general') {
-  const safeScope = String(scope || 'general').replace(/[^A-Za-z0-9._-]/g, '-').slice(0, 36) || 'general';
-  const storageKey = `ecoquiz.learner-id.v2.${safeScope}`;
+  const safeScope = String(scope || 'general').replace(/[^A-Za-z0-9._-]/g, '-').slice(0, 48) || 'general';
+  const key = `ecoquiz.learner-id.v3.${safeScope}`;
   try {
-    const existing = localStorage.getItem(storageKey);
+    const existing = localStorage.getItem(key);
     if (existing && /^[A-Za-z0-9._:-]{3,80}$/.test(existing)) return existing;
     const generated = globalThis.crypto?.randomUUID?.() || `browser-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    localStorage.setItem(storageKey, generated);
+    localStorage.setItem(key, generated);
     return generated;
   } catch {
     return `anonymous-${safeScope}`.slice(0, 80);
@@ -30,9 +34,7 @@ function readSavedProfile() {
   try {
     const value = localStorage.getItem(PROFILE_STORAGE_KEY);
     return value ? JSON.parse(value) : null;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
 function App() {
@@ -40,14 +42,17 @@ function App() {
   const [viewHistory, setViewHistory] = useState([]);
   const [profileDraftSystem, setProfileDraftSystem] = useState(() => readSavedProfile()?.education_system || 'UNIVERSITY');
   const [profile, setProfile] = useState(readSavedProfile);
-  const learnerScope = profile?.curriculum_code || profile?.program_code || 'general';
+  const learnerScope = profile?.education_system === 'SCHOOL'
+    ? `${profile.board_code}-${profile.grade_code}-${profile.academic_session}`
+    : profile?.program_code || profile?.curriculum_code || 'college';
   const learnerId = useMemo(() => getOrCreateLearnerId(learnerScope), [learnerScope]);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [curriculum, setCurriculum] = useState(null);
   const [educationOptions, setEducationOptions] = useState(null);
-  const [quizOptions, setQuizOptions] = useState(null);
-  const [questionBankOptions, setQuestionBankOptions] = useState(null);
-  const [profileCourses, setProfileCourses] = useState([]);
+  const [evsOptions, setEvsOptions] = useState(null);
+  const [evsOptionsLoading, setEvsOptionsLoading] = useState(false);
+  const [evsOptionsError, setEvsOptionsError] = useState('');
+  const [activeEvsTopicId, setActiveEvsTopicId] = useState('');
   const [apiReady, setApiReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [globalError, setGlobalError] = useState('');
@@ -56,33 +61,35 @@ function App() {
     let active = true;
     async function initialise() {
       try {
-        const [catalogue, options, questionBank, education] = await Promise.all([
-          api.curriculum(), api.quizOptions(), api.curriculumQuestionBankOptions(), api.educationOptions(),
-        ]);
+        const [catalogue, education] = await Promise.all([api.curriculum(), api.educationOptions()]);
         if (!active) return;
         setCurriculum(catalogue);
         setEducationOptions(education);
-        setQuizOptions(options);
-        setQuestionBankOptions(questionBank);
         setApiReady(true);
-        const saved = readSavedProfile();
-        if (saved?.semester && saved?.pathway_code) {
-          try {
-            const courseResult = await api.courses(saved.semester, saved.pathway_code);
-            if (active) setProfileCourses(courseResult.courses || []);
-          } catch {
-            if (active) setProfileCourses([]);
-          }
-        }
       } catch (error) {
         if (active) setGlobalError(error.message || 'Could not connect to the EcoQuiz API.');
-      } finally {
-        if (active) setLoading(false);
-      }
+      } finally { if (active) setLoading(false); }
     }
     initialise();
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    if (!profile) {
+      setEvsOptions(null);
+      setEvsOptionsError('');
+      setEvsOptionsLoading(false);
+      return undefined;
+    }
+    let active = true;
+    setEvsOptionsLoading(true);
+    setEvsOptionsError('');
+    api.evsOptions(profile)
+      .then((result) => { if (active) setEvsOptions(result); })
+      .catch((error) => { if (active) setEvsOptionsError(error.message || 'Could not load EVS content.'); })
+      .finally(() => { if (active) setEvsOptionsLoading(false); });
+    return () => { active = false; };
+  }, [profile]);
 
   function changeView(nextView, options = {}) {
     if (options.educationSystem) setProfileDraftSystem(options.educationSystem);
@@ -93,9 +100,9 @@ function App() {
   }
 
   function goBack() {
-    const previousView = viewHistory.length ? viewHistory[viewHistory.length - 1] : 'overview';
+    const previous = viewHistory.length ? viewHistory[viewHistory.length - 1] : 'overview';
     setViewHistory((history) => history.slice(0, -1));
-    setView(previousView);
+    setView(previous);
     setMobileNavOpen(false);
     setGlobalError('');
   }
@@ -107,45 +114,33 @@ function App() {
     setGlobalError('');
   }
 
-  function handleProfileSaved(nextProfile, courses) {
+  function handleProfileSaved(nextProfile) {
     setProfile(nextProfile);
     setProfileDraftSystem(nextProfile?.education_system || 'UNIVERSITY');
-    setProfileCourses(courses || []);
-    let storageWarning = '';
-    try {
-      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(nextProfile));
-    } catch {
-      storageWarning = 'The profile is active for this session, but browser storage is unavailable. Keep this tab open to retain it.';
-    }
+    try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(nextProfile)); }
+    catch { setGlobalError('The profile is active for this session, but browser storage is unavailable.'); }
     const destination = nextProfile?.education_system === 'SCHOOL' ? 'school-curriculum' : 'college-curriculum';
     if (destination !== view) setViewHistory((history) => [...history, view]);
     setView(destination);
-    setGlobalError(storageWarning);
   }
 
   function clearProfile() {
     try { localStorage.removeItem(PROFILE_STORAGE_KEY); } catch { /* Browser storage may be disabled. */ }
     setProfile(null);
-    setProfileCourses([]);
-    setProfileDraftSystem(profile?.education_system || 'UNIVERSITY');
+    setProfileDraftSystem('UNIVERSITY');
     if (view !== 'curriculum') setViewHistory((history) => [...history, view]);
     setView('curriculum');
   }
 
-  const pageTitle = PAGE_LABELS[view] || 'Overview';
+  function startTopicQuiz(topicId) {
+    setActiveEvsTopicId(topicId);
+    changeView('quiz');
+  }
 
+  const pageTitle = PAGE_LABELS[view] || 'Overview';
   return (
     <div className="app-shell">
-      <Sidebar
-        view={view}
-        mobileNavOpen={mobileNavOpen}
-        onViewChange={changeView}
-        onClose={() => setMobileNavOpen(false)}
-        profile={profile}
-        apiReady={apiReady}
-        loading={loading}
-      />
-
+      <Sidebar view={view} mobileNavOpen={mobileNavOpen} onViewChange={changeView} onClose={() => setMobileNavOpen(false)} profile={profile} apiReady={apiReady} loading={loading} />
       <main className="main-area">
         <header className="topbar">
           <div className="topbar-left">
@@ -156,28 +151,20 @@ function App() {
               <button className="topbar-action topbar-home-action" type="button" onClick={goHome} aria-label="Go to home page"><House size={15} /><span>Home</span></button>
             </div>
           </div>
-          <div className="topbar-right">
-            <span className="build-tag"><span className="build-dot" /> DEVELOPMENT PREVIEW</span>
-            <div className="avatar-chip">{profile?.student_name ? profile.student_name.trim().slice(0, 1).toUpperCase() : 'S'}</div>
-          </div>
+          <div className="topbar-right"><span className="build-tag"><span className="build-dot" /> DEVELOPMENT PREVIEW</span><div className="avatar-chip">{profile?.student_name ? profile.student_name.trim().slice(0, 1).toUpperCase() : 'S'}</div></div>
         </header>
-
         <div className="page-content">
           {globalError && <div className="alert alert-error"><span>{globalError}</span><button onClick={() => setGlobalError('')} aria-label="Dismiss error"><X size={15} /></button></div>}
-          {loading ? (
-            <div className="loading-screen"><span className="loading-spinner" /><span>Preparing your learning space…</span></div>
-          ) : !apiReady ? (
-            <ApiUnavailable onRetry={() => window.location.reload()} />
-          ) : view === 'overview' ? (
-            <Overview profile={profile} profileCourses={profileCourses} curriculum={curriculum} quizOptions={quizOptions} onNavigate={changeView} />
-          ) : ['curriculum', 'school-curriculum', 'college-curriculum'].includes(view) ? (
-            <CurriculumView section={view} curriculum={curriculum} educationOptions={educationOptions} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} />
-          ) : view === 'question-bank' ? (
-            <QuestionBank options={questionBankOptions} profile={profile} learnerId={learnerId} onNavigate={changeView} />
-          ) : view === 'performance' ? (
-            <Performance learnerId={learnerId} profile={profile} onNavigate={changeView} />
-          ) : (
-            <QuizStudio options={quizOptions} learnerId={learnerId} profile={profile} onNavigate={changeView} />
+          {loading ? <div className="loading-screen"><span className="loading-spinner" /><span>Preparing your learning space…</span></div> : !apiReady ? <ApiUnavailable onRetry={() => window.location.reload()} /> : (
+            <>
+              {view === 'overview' && <Overview profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} onNavigate={changeView} />}
+              {view === 'curriculum' && <CurriculumView section="curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} />}
+              {view === 'school-curriculum' && <CurriculumView section="school-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}
+              {view === 'college-curriculum' && <CurriculumView section="college-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}
+              {view === 'question-bank' && <QuestionBank evsOptions={evsOptions} profile={profile} loading={evsOptionsLoading} error={evsOptionsError} onNavigate={changeView} onStartTopic={startTopicQuiz} />}
+              {view === 'quiz' && <QuizStudio options={evsOptions} optionsLoading={evsOptionsLoading} learnerId={learnerId} profile={profile} initialTopicId={activeEvsTopicId} onNavigate={changeView} />}
+              {view === 'performance' && <Performance learnerId={learnerId} profile={profile} onNavigate={changeView} />}
+            </>
           )}
         </div>
       </main>

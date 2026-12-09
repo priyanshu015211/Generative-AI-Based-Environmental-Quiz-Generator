@@ -778,3 +778,70 @@ h1 { margin: 11px 0 8px; color: #1d3c2e; font: 800 clamp(27px, 3vw, 35px)/1.18 '
   .topbar-action { width: 30px; padding: 0; }
   .topbar-action span { display: none; }
 }
+
+/* EVS-only curriculum and assessment surfaces */
+.evs-profile-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.evs-profile-strip > div { display: grid; gap: 4px; min-width: 0; }
+.evs-profile-strip > div > span { color: var(--muted, #718078); font-size: 10px; font-weight: 750; letter-spacing: .1em; }
+.evs-profile-strip > div > strong { color: var(--ink, #18372c); font-size: 13px; overflow-wrap: anywhere; }
+.evs-catalogue-summary, .evs-scope-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  margin: 14px 0 18px;
+  border: 1px solid rgba(47, 116, 82, .18);
+  border-radius: 12px;
+  background: rgba(65, 135, 92, .07);
+  color: var(--ink, #18372c);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.evs-catalogue-summary svg, .evs-scope-note svg { flex: 0 0 auto; margin-top: 1px; color: #397d58; }
+.evs-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 20px;
+}
+.evs-topic-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.evs-topic-card h3 { margin: 0; color: var(--ink, #18372c); font-size: 18px; line-height: 1.3; }
+.evs-topic-card > p { margin: 0; color: var(--muted, #718078); font-size: 12px; line-height: 1.65; }
+.evs-topic-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.evs-question-count { flex: 0 0 auto; color: #397d58; background: rgba(65, 135, 92, .09); border-radius: 999px; padding: 5px 9px; font-size: 10px; font-weight: 750; }
+.evs-topic-chapter { display: flex; align-items: center; gap: 7px; color: #4e7560; font-size: 11px; line-height: 1.4; }
+.evs-topic-chapter svg { flex: 0 0 auto; }
+.evs-concept-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.evs-concept-list span { padding: 5px 8px; border-radius: 7px; background: #f2f6f1; color: #486657; font-size: 10px; line-height: 1.35; }
+.evs-topic-card .button { margin-top: auto; }
+.evs-sources-panel { margin: 18px 0; }
+.evs-source-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line, #e5ebe5); color: var(--ink, #18372c); font-size: 12px; text-decoration: none; }
+.evs-source-row:hover { color: #32754e; }
+.evs-source-row svg { flex: 0 0 auto; }
+.environmental-course-panel { margin: 16px 0; }
+.environmental-course-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-top: 14px; }
+.environmental-course-row strong { color: var(--ink, #18372c); font-size: 13px; }
+.environmental-course-row p { margin: 6px 0 0; color: var(--muted, #718078); font-size: 11px; line-height: 1.6; }
+.evs-empty-inline { display: flex; align-items: center; gap: 9px; padding: 14px; border-radius: 10px; background: #f6f7f2; color: var(--muted, #718078); font-size: 12px; }
+.evs-empty-inline svg { color: #43845b; flex: 0 0 auto; }
+.evs-performance-topic-list { display: grid; gap: 14px; }
+.evs-performance-topic { padding: 16px; border: 1px solid var(--line, #e5ebe5); border-radius: 12px; }
+.evs-performance-topic .performance-course-top { margin-bottom: 10px; }
+.evs-performance-topic h4 { margin: 5px 0 0; }
+.evs-performance-topic .performance-concept-list { display: grid; gap: 8px; margin-top: 12px; }
+.evs-performance-topic .performance-concept-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; }
+
+@media (max-width: 760px) {
+  .evs-profile-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .evs-profile-strip > button { justify-self: start; }
+  .evs-topic-grid { grid-template-columns: 1fr; }
+  .environmental-course-row { flex-direction: column; }
+  .evs-performance-topic .performance-concept-row { grid-template-columns: minmax(0, 1fr) auto; }
+}
