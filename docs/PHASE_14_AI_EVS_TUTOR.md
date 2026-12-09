@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented as an OpenAI Responses API integration. Live responses require the backend `OPENAI_API_KEY`. When unavailable, the app disables the composer and the API returns `503`.
+Implemented as a Google Gemini API integration. Live responses require the backend `GEMINI_API_KEY`. When unavailable, the app disables the composer and the API returns `503`.
 
 ## Behaviour
 
@@ -10,7 +10,7 @@ Implemented as an OpenAI Responses API integration. Live responses require the b
 - The backend resolves the learner stage and stage-specific language guidance.
 - The prompt includes only the selected EVS topic, mapped concepts, curriculum scope note and source reference metadata.
 - The tutor is instructed to stay within environmental learning, use age-appropriate examples, avoid distressing detail for younger learners, avoid exposing private data, and state when the supplied context does not answer a question.
-- Short in-memory conversation history is passed to the Responses API; no OpenAI-side conversation identifier is stored by this application.
+- Short in-memory conversation history is included in the prompt sent to Gemini using the `generateContent` API; no provider-side conversation identifier is stored by this application.
 
 ## Source limitation
 
@@ -32,12 +32,12 @@ The UI tells learners not to enter names, addresses, phone numbers, school ident
 ## Configuration
 
 ```dotenv
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o-mini
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.8-flash
 ```
 
 The key belongs only in the backend `.env` file. Never expose it to React.
 
 ## API reference
 
-- OpenAI Responses API: https://platform.openai.com/docs/api-reference/responses
+- Google Gemini API: https://ai.google.dev/gemini-api/docs/generate-content

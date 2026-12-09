@@ -4,7 +4,7 @@
 
 EcoQuiz AI uses a student's school board/class or college programme/semester as learning context, but the active learning domain is strictly Environmental Studies (EVS), Environmental Education, Environmental Science, and related environmental topics.
 
-The platform is being built with a React + JavaScript frontend and a Python + FastAPI backend. Curriculum and question-bank content is stored in versioned JSON files; quiz attempts and analytics are held in API process memory for this stage. SQL/MySQL is intentionally deferred.
+The platform uses a React + JavaScript frontend and a Python + FastAPI backend. Curriculum and approved question-bank content remain versioned JSON files. Phase 17 adds SQLAlchemy-backed parent/educator accounts, guardian-managed learner profiles, educator access grants and persistent quiz analytics. Local development defaults to SQLite; production requires MySQL and an applied schema migration.
 
 ## Product scope
 
@@ -49,10 +49,14 @@ The active application does not expose or serve question banks for DAA, DBMS, Ma
 - Age-stage-aware difficulty policies, automated question-bank structural QA, topic-specific quiz creation, question formats, scoring and answer explanations.
 - Correct answers and explanations are withheld until quiz submission.
 - EVS topic/concept performance reports, recent attempt history and a rule-based personalised learning plan.
-- AI EVS question generation through the OpenAI Responses API using structured JSON output. Generated questions are saved separately as review-required drafts and never enter the active question bank automatically.
-- Topic- and learner-stage-scoped EVS tutor conversations through the OpenAI Responses API.
+- AI EVS question generation through the Google Gemini API using structured JSON output. Generated questions are saved separately as review-required drafts and never enter the active question bank automatically.
+- Topic- and learner-stage-scoped EVS tutor conversations through the Google Gemini API.
 - Gemini-assisted, age-aware YouTube search phrases with direct YouTube search links. No YouTube Data API key is required; external results still require adult/educator review before recommending them to children.
-- Independent navigation pages for Academic Profile, School EVS, College EVS, EVS Question Bank, EVS Quiz Studio, AI Question Generator, EVS Tutor, Learning Videos, Personalised Learning Path and Performance, with shared Back and Home controls.
+- Independent navigation pages for Academic Profile, School EVS, College EVS, EVS Question Bank, EVS Quiz Studio, AI Question Generator, EVS Tutor, Learning Videos, Personalised Learning Path, Performance and Accounts & Family, with shared Back and Home controls.
+- Parent/guardian and educator accounts with Argon2id password hashes and opaque, hashed server-side login sessions.
+- Parent-managed learner profiles (no direct child login or child email collection in this MVP); parents can select a child, delete their profile and associated learning data, and explicitly grant/revoke educator access.
+- Educator classrooms use one-time invitation codes. Educators can see only learners whose parent/guardian granted access, view shared progress and review AI-generated EVS drafts.
+- Quiz analytics persist for an authenticated parent's active learner profile. Anonymous visitor progress remains process-local.
 
 ## Current active data files
 
@@ -76,14 +80,17 @@ EcoQuiz-AI/
 │   │   └── college/              # General and BCS508-mapped EVS banks
 │   └── questions.json            # General college EVS practice source
 ├── src/
-│   ├── ai_generation/            # OpenAI Responses API and JSON draft review store
+│   ├── ai_generation/            # Google Gemini API and JSON draft review store
 │   ├── analytics/                # EVS analytics and rule-based learning plans
 │   ├── chatbot/                  # Topic-scoped EVS tutor sessions
 │   ├── curriculum/               # EVS catalogue, quality and mapping services
 │   ├── student_profile/          # School and college profile validation
+│   ├── authentication/           # Account-related package namespace
+│   ├── database/                 # SQLAlchemy account store and MySQL migrations
 │   └── video_recommendation/     # Gemini search-phrase generation + YouTube links
+├── backend/app/migrate.py        # Idempotent account-schema bootstrap
 ├── tests/
-├── docs/                         # Phase 9–12 implementation notes
+├── docs/                         # Phase 9–17 implementation notes
 └── legacy/                       # Retired non-EVS material, not served by active APIs
 ```
 
@@ -92,6 +99,16 @@ EcoQuiz-AI/
 | Endpoint | Purpose |
 |---|---|
 | `GET /api/health` | Backend health check |
+| `POST /api/auth/register` | Register a parent/guardian or educator account |
+| `POST /api/auth/login` / `POST /api/auth/logout` | Start/revoke opaque HttpOnly account sessions |
+| `GET /api/auth/me` | Return the signed-in account and selected learner context |
+| `POST /api/parent/children` / `GET /api/parent/children` | Create/list guardian-managed learner profiles |
+| `POST /api/parent/children/{id}/select` / `DELETE /api/parent/children/{id}` | Select or erase a learner profile and its saved activity |
+| `POST/GET/DELETE /api/parent/children/{id}/educator-access` | Grant, list or revoke parent-controlled educator access |
+| `POST/GET /api/educator/classrooms` | Create/list educator classrooms (invite code displayed once) |
+| `GET /api/educator/classrooms/{id}/students` | List learners explicitly linked by parents |
+| `GET /api/educator/students/{id}/progress` | View a linked learner's EVS progress |
+| `GET /api/educator/question-drafts/review-queue` | Educator-account review queue for AI question drafts |
 | `GET /api/education/options` | School-board and college-profile choices plus loaded EVS coverage |
 | `GET /api/curriculum` | VTU AIML 2025 profile context (programme, semesters and pathways) |
 | `GET /api/evs/options` | EVS-only topics, question counts, source notes and profile-specific availability |
@@ -100,14 +117,14 @@ EcoQuiz-AI/
 | `POST /api/quiz/evs` | Create a school- or college-profile EVS quiz |
 | `POST /api/quiz/{quiz_id}/submit` | Submit a quiz and reveal review feedback |
 | `GET /api/analytics/summary` | Return learner-scoped EVS performance summary |
-| `GET /api/ai/status` | Report whether OpenAI, YouTube and educator review are configured (never returns keys) |
-| `POST /api/ai/questions/generate` | Generate topic-scoped EVS question drafts (OpenAI key required) |
-| `GET /api/ai/question-drafts?learner_id=...` | List local JSON drafts for the browser learner identifier |
+| `GET /api/ai/status` | Report Gemini, YouTube search and educator review configuration (never returns keys) |
+| `POST /api/ai/questions/generate` | Generate topic-scoped EVS question drafts (Gemini key required) |
+| `GET /api/ai/question-drafts` | List local JSON drafts for the authenticated active learner or anonymous browser session; client learner IDs are not used |
 | `GET /api/ai/question-drafts/review-queue` | Educator-only pending review queue (`X-Educator-Token`) |
 | `POST /api/ai/question-drafts/{draft_id}/{question_id}/review` | Educator-only approve/reject decision; approved drafts still require controlled manual export |
-| `POST /api/ai/tutor/chat` | Topic- and learner-stage-scoped EVS tutor conversation (OpenAI key required) |
-| `POST /api/videos/recommendations` | Search YouTube for the selected EVS topic (YouTube key required; otherwise returns a search-page fallback) |
-| `GET /api/learning/plan?learner_id=...` | Return topic/concept priorities, recent accuracy trend and advisory next difficulty |
+| `POST /api/ai/tutor/chat` | Topic- and learner-stage-scoped EVS tutor conversation (Gemini key required) |
+| `POST /api/videos/recommendations` | Generate a Gemini-assisted YouTube search phrase (no YouTube Data API key required) |
+| `GET /api/learning/plan` | Return topic/concept priorities, recent accuracy trend and advisory next difficulty |
 
 Legacy non-EVS question-bank and quiz endpoints return `410 Gone` and are not part of the active application flow.
 
@@ -122,7 +139,9 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env
-# Edit .env and add API keys only on the backend machine when you need AI/video features.
+# Leave DATABASE_URL blank for local SQLite development, or set it to MySQL.
+# Add API keys only on the backend machine when you need AI/video features.
+python -m backend.app.migrate
 python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
@@ -158,16 +177,15 @@ npm run build
 
 Copy `.env.example` to `.env` in the project root. Keep real credentials out of Git and out of frontend environment variables.
 
-- `OPENAI_API_KEY`: enables AI EVS question generation and the EVS tutor. The backend calls the OpenAI Responses API. `OPENAI_MODEL` defaults to `gpt-4o-mini` and can be changed to another model available to your API account.
-- `GEMINI_API_KEY`: optionally enables Gemini-generated, age-aware YouTube search phrases. `GEMINI_MODEL` defaults to `gemini-3.8-flash`. The app opens a normal YouTube search results page; no YouTube Data API key or Google Cloud YouTube project is required. Without a Gemini key, a deterministic age-aware search phrase is used.
-- `EDUCATOR_REVIEW_TOKEN`: protects the educator-only draft review endpoints. Use a long random secret. Never put this value in the React app or expose it to students.
+- `GEMINI_API_KEY`: enables AI EVS question generation, the EVS tutor and Gemini-generated YouTube search phrases. The backend calls the Google Gemini `generateContent` API. `GEMINI_MODEL` defaults to `gemini-3.8-flash`.
+- `EDUCATOR_REVIEW_TOKEN`: legacy operator token for the original draft-review endpoints. Prefer the new authenticated educator review routes. Never put this value in the React app or expose it to students.
 - `ECOQUIZ_DRAFTS_PATH`: optional path override for the local JSON question-draft store.
 
 ### AI question generation and review
 
 Question generation is constrained to the selected EVS topic, learner stage, available concepts, curriculum scope notes and source metadata (source titles/URLs). The current integration does **not** retrieve or read complete textbooks/PDFs from those URLs; it is topic/context-scoped, not a full-text RAG pipeline. The application validates output structure, selected concepts, format, answer-option consistency and requested difficulty. Validation does not prove factual correctness.
 
-All generated questions are stored in `data/ai_generated/question_drafts.json` and remain `AI_DRAFT_REVIEW_REQUIRED`. Students can download their draft JSON. An educator must set `EDUCATOR_REVIEW_TOKEN` and use the protected review queue and review endpoint (for example through FastAPI `/docs` with the `X-Educator-Token` header). An approved draft is marked `APPROVED_FOR_MANUAL_EXPORT`; it is **not** automatically placed into the active quiz bank. The review token is a local prototype control, not a substitute for educator accounts, roles, audit infrastructure or production identity management.
+All generated questions are stored in `data/ai_generated/question_drafts.json` and remain `AI_DRAFT_REVIEW_REQUIRED`. Students can download their draft JSON. An authenticated educator account can use the educator review queue and approve/reject questions. The legacy `EDUCATOR_REVIEW_TOKEN` endpoints remain for operator use. An approved draft is marked `APPROVED_FOR_MANUAL_EXPORT`; it is **not** automatically placed into the active quiz bank. Review actions include the educator account identifier, but a full institutional educator-verification workflow remains future work.
 
 ### EVS tutor
 
@@ -181,16 +199,38 @@ The backend optionally asks Gemini to create one concise, age-aware search phras
 
 The learning plan is deterministic and rule-based, not a trained AI prediction model. It uses completed EVS attempts to summarise topic and concept accuracy, highlight focus topics, show a recent trend and suggest one allowed difficulty step. A topic needs at least five answers before difficulty can move; 85%+ suggests one step higher and below 55% suggests one step lower. The learner-stage policy always constrains the available difficulties. Active days are counted on UTC calendar days.
 
-## Storage, privacy and production limitations
+## Accounts, database setup and privacy limitations
 
-- School and college profiles are stored in browser `localStorage` for this database-free stage.
-- Quiz attempts, analytics, AI usage counters, tutor sessions and video-query rate-limit counters are held in FastAPI process memory and are cleared when the backend restarts. The generated-question draft store is a local JSON file.
-- The browser-local learner identifier is not authentication and can be changed or spoofed. Per-learner limits are therefore prototype guardrails, not secure billing, abuse or privacy controls.
-- There are no student/parent/teacher accounts, no multi-device synchronisation and no permanent quiz analytics yet. Do not expose this current prototype publicly for children or production classroom use until proper authentication, consent, access controls, content moderation, privacy review, shared rate limiting and deployment controls are implemented.
-- All imported school EVS questions and college practice questions are original EcoQuiz practice drafts. They require educator review and are not official board/university exam questions.
-- The college 2025 bank is general practice and is not syllabus-mapped. The separate 2022 BCS508 bank is module-mapped to the official syllabus but still contains practice drafts.
-- School quiz availability is limited to CBSE Classes 6, 9, 10 and CISCE Classes 9, 10 (English, 2026–27). Karnataka State Board remains profile-only until class-wise EVS content is verified and imported. Other grades are also profile-only.
-- SQL/MySQL remains intentionally deferred until the accounts and persistent-progress phase.
+### Database configuration
+
+- Local development defaults to a file-backed SQLite database at `data/ecoquiz_dev.db` when `DATABASE_URL` is blank.
+- For MySQL 8+, create the database and a least-privilege application user, then set `DATABASE_URL`, for example: `mysql+pymysql://ecoquiz_app:URL_ENCODED_PASSWORD@127.0.0.1:3306/ecoquiz_ai?charset=utf8mb4`.
+- Run `python -m backend.app.migrate` to create the Phase 17 account tables. The SQL reference migration is `src/database/migrations/003_phase17_accounts_and_persistence.sql`.
+- Production startup requires `APP_ENV=production`, a stable 48+ character `ECOQUIZ_SESSION_SECRET`, an exact `ECOQUIZ_CORS_ORIGINS` allowlist and a reachable database with the required tables already created. Production does not auto-create tables.
+- The migration helper uses SQLAlchemy metadata `create_all` for initial bootstrap; it is not a full schema-versioning system. Review/back up before migrations and use versioned migrations for future schema changes.
+
+### Account and learner model
+
+- Account roles currently are `PARENT` and `EDUCATOR`. Children do not receive direct login credentials in this MVP. A parent/guardian creates a learner profile with a display name/nickname and academic profile; no child email or date of birth is collected.
+- Passwords are stored using Argon2id hashes. Login sessions use random opaque cookies with `HttpOnly`, configured `SameSite`, production `Secure`, server-side hashed token storage and expiry/revocation.
+- Parent/guardian accounts can create/select/delete learner profiles. Deleting a learner removes the associated quiz history, educator links, generated question drafts and in-memory tutor/quiz sessions.
+- Educators create classrooms and share invitation codes. A parent must explicitly grant access to a specific classroom; educators can only see linked learner profiles and their saved progress. Parents can revoke access.
+- Educator account registration is self-service and does not establish institutional employment/identity verification. Parents should verify an educator independently before sharing a learner profile.
+
+### Child privacy and consent gate
+
+- Local development supports an explicit `DEVELOPMENT_ATTESTATION` solely for testing. Every such learner profile is marked `DEV_ATTESTED_NOT_VERIFIED`; this is **not** verifiable parental consent and must not be represented as legally sufficient.
+- Child-profile creation is blocked when `APP_ENV=production` because no verifiable parental-consent identity provider has been integrated. Production account login also remains disabled until an email-verification provider is integrated.
+- India's DPDP Act/Rules include a verifiable parental-consent framework for processing children's personal data, but commencement is phased. The Gazette notification G.S.R. 846(E) dated 13 November 2025 schedules Rules 3, 5–16, 22 and 23 eighteen months after publication; Rule 10 (verifiable parental consent) is within that group and is therefore scheduled for 13 May 2027 on the printed Gazette date, subject to later official changes. The Act has a separate phased commencement notification. This application blocks production child-profile creation as a precaution until an appropriate verifier and legal review are completed. See the official [MeitY/PIB summary](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&lang=1&reg=3) and [Gazette notification](https://egazette.gov.in/WriteReadData/2025/267650.pdf).
+- This phase is a development implementation, not a certification of DPDP compliance. No real child data should be entered into local development profiles.
+
+### Persistence scope and remaining limitations
+
+- Account credentials, auth sessions, parent-managed learner profiles, consent/share audit entries and completed quiz analytics for an active parent-selected learner are persisted in the configured database.
+- Anonymous visitor analytics remain in API memory. Active quiz sessions, AI usage counters, Gemini tutor conversation history and video query limits remain process-local. AI generated question drafts remain in a local JSON file (but are purged when the parent deletes that learner profile).
+- Email verification delivery, password reset, MFA, institutional educator verification, external verifiable parental-consent provider integration, shared rate-limit storage, full tutor-chat persistence, backups/restore automation, encryption-key management and security monitoring are not yet complete.
+- MySQL must be configured with private network access, TLS where available, least-privilege credentials, backups and restricted access. Never commit `DATABASE_URL` or `.env`.
+- All school/college question content remains original EcoQuiz practice material requiring educator review; it is not official board/university exam content.
 - Vite source syntax has been checked, but run `npm install` and `npm run build` locally to verify the full frontend production build.
 
 ## Curriculum provenance
@@ -203,3 +243,6 @@ See `docs/PHASE_9_EVS_ONLY_SCOPE.md` for the EVS-only scope; `docs/PHASE_10_EVS_
 ## Security hardening
 
 See [`docs/SECURITY_HARDENING_2026_12.md`](docs/SECURITY_HARDENING_2026_12.md) for the latest API security controls and remaining deployment limitations.
+
+
+See `docs/PHASE_17_ACCOUNTS_PARENT_EDUCATOR_MYSQL.md` for the account and persistence implementation, API roles, MySQL setup and production gates.

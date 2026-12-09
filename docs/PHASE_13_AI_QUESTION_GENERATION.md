@@ -2,14 +2,14 @@
 
 ## Status
 
-Implemented as a configurable backend integration. A live model call requires `OPENAI_API_KEY` and a model enabled for the API account. Without a key, the frontend displays a configuration warning and the API returns `503` rather than fabricating generated content.
+Implemented as a configurable backend integration. A live model call requires `GEMINI_API_KEY` and a model enabled for the API account. Without a key, the frontend displays a configuration warning and the API returns `503` rather than fabricating generated content.
 
 ## Flow
 
 1. The learner selects an active academic profile and an imported EVS topic.
 2. FastAPI resolves the exact school or college EVS catalogue context.
 3. The backend derives the learner-stage policy and checks that the requested difficulty is allowed.
-4. The backend sends topic, description, concept names, curriculum scope notes and source reference metadata to the OpenAI Responses API.
+4. The backend sends topic, description, concept names, curriculum scope notes and source reference metadata to the Google Gemini API.
 5. Structured JSON output is parsed and validated for count, question format, difficulty, answer-option consistency, explanation length, cognitive level and selected-topic concept membership.
 6. Valid output is stored in `data/ai_generated/question_drafts.json` with `AI_DRAFT_REVIEW_REQUIRED` status.
 7. Generated content is never inserted into an active question bank automatically.
@@ -32,8 +32,8 @@ The generator prompt explicitly prohibits unsupported syllabus claims, fabricate
 ## Configuration
 
 ```dotenv
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o-mini
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.8-flash
 EDUCATOR_REVIEW_TOKEN=
 ECOQUIZ_DRAFTS_PATH=data/ai_generated/question_drafts.json
 ```
@@ -50,5 +50,5 @@ API keys and review tokens must remain on the backend. Do not put them in `VITE_
 
 ## API references
 
-- OpenAI Responses API: https://platform.openai.com/docs/api-reference/responses
-- OpenAI Structured Outputs: https://platform.openai.com/docs/guides/structured-outputs
+- Google Gemini API: https://ai.google.dev/gemini-api/docs/generate-content
+- Gemini structured output: https://ai.google.dev/gemini-api/docs/structured-output

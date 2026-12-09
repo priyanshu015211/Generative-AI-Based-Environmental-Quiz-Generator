@@ -21,7 +21,7 @@ GEMINI_API_KEY=
 GEMINI_MODEL=gemini-3.8-flash
 ```
 
-No `YOUTUBE_API_KEY` is required. Keep `GEMINI_API_KEY` on the backend only. Never expose it through a `VITE_*` variable. The OpenAI key remains the provider for the existing AI question generator and EVS tutor in this project version; Gemini is used here only to formulate the YouTube search phrase.
+No `YOUTUBE_API_KEY` is required. Keep `GEMINI_API_KEY` on the backend only. Never expose it through a `VITE_*` variable. The same backend-only Gemini key and configured Gemini model are shared by AI question generation, the EVS tutor and YouTube search-phrase generation.
 
 ## Rate limits
 
@@ -36,3 +36,6 @@ YouTube search results are external and may include inaccurate, promotional or u
 - Gemini API `generateContent`: https://ai.google.dev/api/generate-content
 - Gemini API models: https://ai.google.dev/gemini-api/docs/models
 - Gemini API pricing: https://ai.google.dev/gemini-api/docs/pricing
+
+
+See [Gemini provider migration](docs/GEMINI_PROVIDER_MIGRATION.md) for the unified AI provider configuration.

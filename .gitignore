@@ -28,3 +28,8 @@ frontend/.vite/
 
 # Locally generated AI review queue (JSON draft store)
 data/ai_generated/question_drafts.json
+
+# Local development database
+*.db
+*.sqlite
+*.sqlite3
