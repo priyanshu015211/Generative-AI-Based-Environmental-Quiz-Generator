@@ -21,16 +21,23 @@ from src.curriculum.evs_service import (
     DEFAULT_SCHOOL_EVS_CATALOG_PATH,
     DEFAULT_COLLEGE_EVS_QUESTIONS_PATH,
     DEFAULT_COLLEGE_EVS_MANIFEST_PATH,
+    DEFAULT_SCHOOL_EVS_REGISTRY_PATH,
     find_environmental_courses,
+    find_school_evs_bundle,
+    find_school_evs_pending_scope,
     get_college_evs_options,
     get_school_evs_options,
     load_college_evs_manifest,
     load_college_evs_questions,
     load_evs_catalog,
     load_school_evs_question_bank,
+    load_school_evs_registry,
+    load_school_evs_bundles,
     select_evs_questions,
     validate_school_evs_question_bank,
 )
+from src.curriculum.evs_quality_service import derive_learner_stage
+from src.curriculum.college_evs_mapping_service import load_vtu_bcs508_bundle, build_vtu_bcs508_options
 from src.student_profile import (
     build_student_profile,
     build_school_student_profile,
@@ -59,6 +66,8 @@ SCHOOL_EVS_CATALOG_PATH = DEFAULT_SCHOOL_EVS_CATALOG_PATH
 SCHOOL_EVS_QUESTION_BANK_PATH = DEFAULT_SCHOOL_EVS_BANK_PATH
 COLLEGE_EVS_QUESTIONS_PATH = DEFAULT_COLLEGE_EVS_QUESTIONS_PATH
 COLLEGE_EVS_MANIFEST_PATH = DEFAULT_COLLEGE_EVS_MANIFEST_PATH
+SCHOOL_EVS_REGISTRY_PATH = DEFAULT_SCHOOL_EVS_REGISTRY_PATH
+COLLEGE_2022_PROFILE_PATH = PROJECT_ROOT / "data" / "curricula" / "college" / "vtu" / "be_aiml_2022_evs_profile.json"
 
 app = FastAPI(
     title="EcoQuiz AI API",
@@ -92,6 +101,11 @@ SCHOOL_EVS_VALID_QUESTIONS, SCHOOL_EVS_QUESTION_ISSUES = validate_school_evs_que
 )
 COLLEGE_EVS_MANIFEST: dict[str, Any] = load_college_evs_manifest(COLLEGE_EVS_MANIFEST_PATH)
 COLLEGE_EVS_VALID_QUESTIONS = load_college_evs_questions(COLLEGE_EVS_QUESTIONS_PATH)
+SCHOOL_EVS_REGISTRY = load_school_evs_registry(SCHOOL_EVS_REGISTRY_PATH)
+SCHOOL_EVS_BUNDLES = load_school_evs_bundles(SCHOOL_EVS_REGISTRY)
+COLLEGE_CATALOG_2022 = load_curriculum_catalog(COLLEGE_2022_PROFILE_PATH)
+VTU_BCS508_BUNDLE = load_vtu_bcs508_bundle()
+VTU_BCS508_OPTIONS = build_vtu_bcs508_options(VTU_BCS508_BUNDLE)
 
 # Quiz attempts are deliberately in-memory for this no-database milestone.
 # Restarting the API clears active attempts; progress is not persisted.
@@ -136,20 +150,30 @@ def retired_course_syllabus(semester: int, course_code: str, pathway_code: str =
 
 @app.get("/api/education/options")
 def get_education_options() -> dict[str, Any]:
-    """Return school board options and exact imported catalogue scopes."""
+    """Return profile choices and the exact EVS curriculum scopes currently imported."""
     school_options = get_school_profile_options(SCHOOL_BOARD_CATALOG)
-    school_options["loaded_evs_catalogues"] = [
-        {
-            "catalog_id": SCHOOL_EVS_CATALOG.get("catalog_id"),
-            "board_code": SCHOOL_EVS_CATALOG.get("curriculum", {}).get("board_code"),
-            "grade_code": SCHOOL_EVS_CATALOG.get("curriculum", {}).get("grade_code"),
-            "academic_session": SCHOOL_EVS_CATALOG.get("curriculum", {}).get("academic_session"),
-            "medium_of_instruction": SCHOOL_EVS_CATALOG.get("curriculum", {}).get("medium_of_instruction"),
-            "topic_count": len(SCHOOL_EVS_CATALOG.get("topics", [])),
-            "question_count": len(SCHOOL_EVS_VALID_QUESTIONS),
-            "status": "SOURCE_LINKED_PARTIAL_SCOPE",
-        }
-    ]
+    loaded_catalogues = []
+    for entry in SCHOOL_EVS_REGISTRY.get("imported_catalogues", []):
+        key = (
+            entry.get("board_code", "").upper(), entry.get("grade_code", "").upper(),
+            entry.get("academic_session", ""), entry.get("medium_of_instruction", "").casefold(),
+        )
+        bundle = SCHOOL_EVS_BUNDLES.get(key)
+        if bundle is None:
+            continue
+        cat = bundle["catalogue"]
+        loaded_catalogues.append({
+            "catalog_id": cat.get("catalog_id"), "board_code": key[0], "grade_code": key[1],
+            "academic_session": key[2], "medium_of_instruction": key[3],
+            "topic_count": len(cat.get("topics", [])),
+            "question_count": len(bundle["valid_questions"]),
+            "learner_stage": entry.get("learner_stage"),
+            "status": cat.get("catalogue_status"),
+            "learning_area": cat.get("curriculum", {}).get("learning_area"),
+            "scope_notice": cat.get("scope_notice"),
+        })
+    school_options["loaded_evs_catalogues"] = loaded_catalogues
+    school_options["pending_evs_scopes"] = SCHOOL_EVS_REGISTRY.get("pending_scopes", [])
     return {
         "education_systems": [
             {"code": "SCHOOL", "label": "School education"},
@@ -163,10 +187,21 @@ def get_education_options() -> dict[str, Any]:
                     "program_name": CATALOG.get("program", {}).get("program_name"),
                     "authority": CATALOG.get("source", {}).get("authority"),
                     "curriculum_code": CATALOG.get("curriculum", {}).get("curriculum_code"),
-                    "coverage_status": "LOADED",
-                }
+                    "coverage_status": "GENERAL_COLLEGE_EVS_PRACTICE_ONLY",
+                },
+                {
+                    "program_code": COLLEGE_CATALOG_2022.get("program", {}).get("program_code"),
+                    "program_name": COLLEGE_CATALOG_2022.get("program", {}).get("program_name"),
+                    "curriculum_code": COLLEGE_CATALOG_2022.get("curriculum", {}).get("curriculum_code"),
+                    "scheme_code": "2022", "coverage_status": "BCS508_SEMESTER_V_EVS_MAPPED",
+                    "course_code": "BCS508",
+                },
             ],
-            "scope_note": "Academic profiles retain VTU context, but the active question experience is limited to general college-level EVS practice. No non-EVS course question bank is exposed.",
+            "available_schemes": [
+                {"scheme_code": "2025", "label": "VTU B.E. AIML 2025 scheme", "scope": "General college EVS practice; no course-specific mapping in the imported profile."},
+                {"scheme_code": "2022", "label": "VTU B.E. AIML 2022 scheme", "scope": "BCS508 Environmental Studies and E-Waste Management, Semester V only."},
+            ],
+            "scope_note": "The 2025 profile provides general college-level EVS practice. University syllabus alignment is available only for the explicitly mapped BCS508 record in the 2022 scheme.",
         },
     }
 
@@ -179,48 +214,46 @@ def get_evs_options_endpoint(
     academic_session: str | None = Query(default=None, max_length=7),
     medium_of_instruction: str | None = Query(default=None, max_length=60),
     semester: int | None = Query(default=None, ge=1, le=8),
+    scheme_code: str = Query(default="2025", pattern="^(2022|2025)$"),
     pathway_code: str | None = Query(default=None, max_length=10),
 ) -> dict[str, Any]:
-    """Return only EVS topics and question counts for the selected education profile."""
+    """Return exact profile-matched EVS topics, modules, question counts and QA status."""
     if education_system == "SCHOOL":
-        expected = SCHOOL_EVS_CATALOG.get("curriculum", {})
+        bundle = find_school_evs_bundle(SCHOOL_EVS_BUNDLES, board_code, grade_code, academic_session, medium_of_instruction)
         requested = {
-            "board_code": board_code,
-            "grade_code": grade_code,
-            "academic_session": academic_session,
-            "medium_of_instruction": medium_of_instruction,
+            "board_code": board_code, "grade_code": grade_code,
+            "academic_session": academic_session, "medium_of_instruction": medium_of_instruction,
         }
-        matches = all(requested[key] == expected.get(key) for key in requested)
-        if not matches:
+        if not bundle:
+            pending = find_school_evs_pending_scope(SCHOOL_EVS_REGISTRY, board_code, grade_code, academic_session)
             return {
-                "available": False,
-                "education_system": "SCHOOL",
-                "bank_type": "SCHOOL_CURRICULUM_ALIGNED_EVS_PRACTICE",
-                "profile_scope": requested,
-                "topics": [],
-                "question_types": [],
-                "difficulties": [],
-                "question_counts": [],
-                "question_count": 0,
-                "content_note": "An EVS question bank has not yet been imported for this exact board, class, academic session and medium. The current school pilot is CBSE Class 6, 2026-27, English medium.",
+                "available": False, "education_system": "SCHOOL", "bank_type": "SCHOOL_EVS_PENDING_VERIFICATION",
+                "profile_scope": requested, "topics": [], "question_types": [], "difficulties": [],
+                "question_counts": [], "question_count": 0,
+                "coverage_status": (pending or {}).get("status", "EVS_NOT_IMPORTED"),
+                "content_note": (pending or {}).get("message", "No source-verified EVS-only catalogue exists for this exact board, class, session and medium."),
             }
-        return get_school_evs_options(
-            SCHOOL_EVS_CATALOG, SCHOOL_EVS_BANK, SCHOOL_EVS_VALID_QUESTIONS,
-            SCHOOL_EVS_QUESTION_ISSUES,
-        )
+        cat, bank = bundle["catalogue"], bundle["bank"]
+        grade_number = cat.get("curriculum", {}).get("grade_number")
+        stage = derive_learner_stage("SCHOOL", int(grade_number))
+        return get_school_evs_options(cat, bank, bundle["valid_questions"], bundle["validation_issues"], learner_stage=stage)
 
     if education_system == "UNIVERSITY":
         if semester is None or not pathway_code:
             raise HTTPException(status_code=422, detail="A saved college profile with semester and pathway is required to view college EVS options.")
+        if scheme_code == "2022":
+            if semester != 5 or pathway_code != "COMMON":
+                return {"available": False, "education_system": "UNIVERSITY", "profile_scope": {"scheme_code": "2022", "semester": semester}, "topics": [], "question_count": 0, "content_note": "The imported 2022 Scheme EVS mapping is limited to BCS508 in Semester V. Other semesters are not imported."}
+            return build_vtu_bcs508_options(VTU_BCS508_BUNDLE)
         if semester not in get_available_semesters(CATALOG):
-            raise HTTPException(status_code=422, detail="The selected semester is not available in the loaded university profile catalogue.")
+            raise HTTPException(status_code=422, detail="The selected semester is not available in the loaded VTU 2025 profile catalogue.")
         pathway_codes = {item["pathway_code"] for item in get_pathway_options_for_semester(CATALOG, semester)}
         if pathway_code not in pathway_codes:
             raise HTTPException(status_code=422, detail="The selected pathway does not belong to that semester.")
         environment_courses = find_environmental_courses(CATALOG, semester, pathway_code)
         return get_college_evs_options(
             COLLEGE_EVS_VALID_QUESTIONS, COLLEGE_EVS_MANIFEST,
-            semester=semester, environmental_courses=environment_courses,
+            semester=semester, environmental_courses=environment_courses, learner_stage="COLLEGE",
         )
 
     raise HTTPException(status_code=422, detail="Select a supported school or university education profile.")
@@ -230,70 +263,66 @@ def get_evs_options_endpoint(
 def create_school_student_profile(payload: SchoolProfileRequest) -> dict[str, Any]:
     profile, errors = build_school_student_profile(
         SCHOOL_BOARD_CATALOG,
-        board_code=payload.board_code,
-        grade_code=payload.grade_code,
+        board_code=payload.board_code, grade_code=payload.grade_code,
         academic_session=payload.academic_session,
         medium_of_instruction=payload.medium_of_instruction,
-        study_stream=payload.study_stream,
-        student_name=payload.student_name,
+        study_stream=payload.study_stream, student_name=payload.student_name,
         institution_name=payload.institution_name,
     )
     if errors or profile is None:
         raise HTTPException(status_code=422, detail=errors or ["Could not create school profile."])
-
-    expected = SCHOOL_EVS_CATALOG.get("curriculum", {})
-    requested = {
-        "board_code": payload.board_code,
-        "grade_code": payload.grade_code,
-        "academic_session": payload.academic_session,
-        "medium_of_instruction": payload.medium_of_instruction,
-    }
-    is_supported = all(requested[key] == expected.get(key) for key in requested)
-    if is_supported:
+    bundle = find_school_evs_bundle(SCHOOL_EVS_BUNDLES, payload.board_code, payload.grade_code, payload.academic_session, payload.medium_of_instruction)
+    grade_number = profile.get("grade_number")
+    learner_stage = derive_learner_stage("SCHOOL", int(grade_number))
+    if bundle:
+        cat, questions = bundle["catalogue"], bundle["valid_questions"]
         coverage = {
-            "status": "EVS_AVAILABLE",
-            "topic_count": len(SCHOOL_EVS_CATALOG.get("topics", [])),
-            "question_count": len(SCHOOL_EVS_VALID_QUESTIONS),
-            "catalog_id": SCHOOL_EVS_CATALOG.get("catalog_id"),
+            "status": "EVS_AVAILABLE", "topic_count": len(cat.get("topics", [])),
+            "question_count": len(questions), "catalog_id": cat.get("catalog_id"),
             "editorial_review_required": True,
-            "message": "An EVS-only topic catalogue and draft practice bank are available for this exact profile.",
+            "message": "A source-linked EVS topic catalogue and draft practice bank are available for this exact profile.",
         }
         profile.update({
-            "evs_catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
-            "evs_topic_count": coverage["topic_count"],
-            "evs_question_count": coverage["question_count"],
-            "evs_catalog_id": coverage["catalog_id"],
+            "evs_catalogue_status": cat.get("catalogue_status"),
+            "evs_topic_count": coverage["topic_count"], "evs_question_count": coverage["question_count"],
+            "evs_catalog_id": coverage["catalog_id"], "learner_stage": learner_stage,
         })
     else:
+        pending = find_school_evs_pending_scope(SCHOOL_EVS_REGISTRY, payload.board_code, payload.grade_code, payload.academic_session)
         coverage = {
-            "status": "EVS_NOT_IMPORTED",
-            "topic_count": 0,
-            "question_count": 0,
-            "editorial_review_required": False,
-            "message": "Your academic profile is saved, but an EVS question bank has not yet been imported for this exact selection.",
+            "status": "EVS_NOT_IMPORTED", "source_check_status": (pending or {}).get("status", "EVS_ONLY_SOURCE_REVIEW_PENDING"), "topic_count": 0,
+            "question_count": 0, "editorial_review_required": False,
+            "message": (pending or {}).get("message", "Your profile is saved, but no source-verified EVS content is imported for this selection."),
         }
+        profile["learner_stage"] = learner_stage
     return {"profile": profile, "coverage": coverage}
 
 
 @app.post("/api/profile")
 def create_student_profile(payload: StudentProfileRequest) -> dict[str, Any]:
+    catalog = COLLEGE_CATALOG_2022 if payload.scheme_code == "2022" else CATALOG
     profile, errors = build_student_profile(
-        catalog=CATALOG,
-        semester=payload.semester,
-        pathway_code=payload.pathway_code,
-        student_name=payload.student_name,
-        institution_name=payload.institution_name,
+        catalog=catalog, semester=payload.semester, pathway_code=payload.pathway_code,
+        student_name=payload.student_name, institution_name=payload.institution_name,
     )
     if errors or profile is None:
         raise HTTPException(status_code=422, detail=errors or ["Could not create profile."])
-
+    if payload.scheme_code == "2022":
+        return {
+            "profile": profile,
+            "coverage": {
+                "status": "SYLLABUS_MAPPED_EVS_AVAILABLE", "question_bank_id": VTU_BCS508_OPTIONS["bank_id"],
+                "course_code": "BCS508", "course_title": "Environmental Studies and E-Waste Management",
+                "message": "VTU B.E. AIML 2022 Scheme Semester V BCS508 has a source-linked five-module EVS catalogue and draft practice questions.",
+            },
+        }
     return {
         "profile": profile,
         "coverage": {
             "status": "GENERAL_COLLEGE_EVS_AVAILABLE",
             "question_bank_id": COLLEGE_EVS_MANIFEST.get("question_bank_id"),
             "curriculum_alignment": COLLEGE_EVS_MANIFEST.get("curriculum_alignment"),
-            "message": "General college-level EVS practice is available; it is not mapped to this university semester syllabus.",
+            "message": "General college-level EVS practice is available; it is not mapped to the VTU 2025 Semester syllabus.",
         },
     }
 
@@ -316,52 +345,56 @@ def retired_curriculum_quiz() -> dict[str, Any]:
 
 @app.post("/api/quiz/evs")
 def create_evs_quiz(payload: CreateEVSQuizRequest) -> dict[str, Any]:
-    """Create an EVS quiz from the profile-appropriate bank only."""
+    """Create an EVS quiz only from the exact board/class or university-scheme bank."""
     if payload.education_system == "SCHOOL":
-        expected = SCHOOL_EVS_CATALOG.get("curriculum", {})
-        requested = {
-            "board_code": payload.board_code,
-            "grade_code": payload.grade_code,
-            "academic_session": payload.academic_session,
-            "medium_of_instruction": payload.medium_of_instruction,
-        }
-        if not all(requested[key] == expected.get(key) for key in requested):
-            raise HTTPException(status_code=404, detail="No EVS question bank is available for that exact school profile.")
+        bundle = find_school_evs_bundle(SCHOOL_EVS_BUNDLES, payload.board_code, payload.grade_code, payload.academic_session, payload.medium_of_instruction)
+        if not bundle or bundle["validation_issues"]:
+            raise HTTPException(status_code=404, detail="No validated EVS question bank is available for that exact school profile.")
         if payload.question_type != "Mixed":
             raise HTTPException(status_code=422, detail="School EVS quizzes currently use mixed question formats.")
-        questions = SCHOOL_EVS_VALID_QUESTIONS
-        topic = next((item for item in SCHOOL_EVS_CATALOG.get("topics", []) if item.get("topic_id") == payload.topic_id), None)
-        bank_id = SCHOOL_EVS_BANK.get("question_bank_id")
-        content_notice = SCHOOL_EVS_BANK.get("content_notice")
+        cat, bank, questions = bundle["catalogue"], bundle["bank"], bundle["valid_questions"]
+        topic = next((item for item in cat.get("topics", []) if item.get("topic_id") == payload.topic_id), None)
+        bank_id = bank.get("question_bank_id")
+        content_notice = bank.get("content_notice")
+        learner_stage = derive_learner_stage("SCHOOL", int(cat.get("curriculum", {}).get("grade_number")))
         profile_context = {
             "education_system": "SCHOOL", "board_code": payload.board_code,
             "grade_code": payload.grade_code, "academic_session": payload.academic_session,
-            "medium_of_instruction": payload.medium_of_instruction,
+            "medium_of_instruction": payload.medium_of_instruction, "learner_stage": learner_stage,
         }
     elif payload.education_system == "UNIVERSITY":
         if payload.semester is None or not payload.pathway_code:
             raise HTTPException(status_code=422, detail="A saved college profile with semester and pathway is required for college EVS quizzes.")
-        questions = []
-        for raw in COLLEGE_EVS_VALID_QUESTIONS:
-            row = raw.copy()
-            row["topic_id"] = re.sub(r"[^a-z0-9]+", "-", str(row.get("topic", "")).casefold()).strip("-")
-            row["concept"] = row.get("topic")
-            row["concept_id"] = row["topic_id"]
-            questions.append(row)
-        topic = next((item for item in get_college_evs_options(questions, COLLEGE_EVS_MANIFEST)["topics"] if item["topic_id"] == payload.topic_id), None)
-        bank_id = COLLEGE_EVS_MANIFEST.get("question_bank_id")
-        content_notice = COLLEGE_EVS_MANIFEST.get("content_notice")
-        if payload.question_type == "Mixed":
-            raise HTTPException(status_code=422, detail="Choose a specific format for college EVS practice.")
-        profile_context = {
-            "education_system": "UNIVERSITY", "semester": payload.semester,
-            "pathway_code": payload.pathway_code,
-        }
-        if payload.semester not in get_available_semesters(CATALOG):
-            raise HTTPException(status_code=422, detail="The selected semester is not available in the loaded university profile catalogue.")
-        pathway_codes = {item["pathway_code"] for item in get_pathway_options_for_semester(CATALOG, payload.semester)}
-        if payload.pathway_code not in pathway_codes:
-            raise HTTPException(status_code=422, detail="The selected pathway does not belong to that semester.")
+        learner_stage = "COLLEGE"
+        if payload.scheme_code == "2022":
+            if payload.semester != 5 or payload.pathway_code != "COMMON":
+                raise HTTPException(status_code=404, detail="The imported BCS508 mapping is only available for VTU AIML 2022 Scheme Semester V.")
+            questions = VTU_BCS508_BUNDLE["questions"]
+            options = VTU_BCS508_OPTIONS
+            topic = next((item for item in options.get("topics", []) if item.get("topic_id") == payload.topic_id), None)
+            bank_id = options.get("bank_id")
+            content_notice = options.get("content_note")
+            profile_context = {"education_system": "UNIVERSITY", "scheme_code": "2022", "semester": 5, "pathway_code": "COMMON", "course_code": "BCS508", "learner_stage": learner_stage}
+        else:
+            if payload.semester not in get_available_semesters(CATALOG):
+                raise HTTPException(status_code=422, detail="The selected semester is not available in the loaded VTU 2025 profile catalogue.")
+            pathway_codes = {item["pathway_code"] for item in get_pathway_options_for_semester(CATALOG, payload.semester)}
+            if payload.pathway_code not in pathway_codes:
+                raise HTTPException(status_code=422, detail="The selected pathway does not belong to that semester.")
+            questions = []
+            for raw in COLLEGE_EVS_VALID_QUESTIONS:
+                row = raw.copy()
+                row["topic_id"] = re.sub(r"[^a-z0-9]+", "-", str(row.get("topic", "")).casefold()).strip("-")
+                row["concept"] = row.get("topic")
+                row["concept_id"] = row["topic_id"]
+                questions.append(row)
+            options = get_college_evs_options(questions, COLLEGE_EVS_MANIFEST, semester=payload.semester)
+            topic = next((item for item in options["topics"] if item["topic_id"] == payload.topic_id), None)
+            bank_id = COLLEGE_EVS_MANIFEST.get("question_bank_id")
+            content_notice = COLLEGE_EVS_MANIFEST.get("content_notice")
+            if payload.question_type == "Mixed":
+                raise HTTPException(status_code=422, detail="Choose a specific format for general college EVS practice.")
+            profile_context = {"education_system": "UNIVERSITY", "scheme_code": "2025", "semester": payload.semester, "pathway_code": payload.pathway_code, "learner_stage": learner_stage}
     else:
         raise HTTPException(status_code=422, detail="Only school and university EVS profiles are supported.")
 
@@ -370,7 +403,7 @@ def create_evs_quiz(payload: CreateEVSQuizRequest) -> dict[str, Any]:
     try:
         selected = select_evs_questions(
             questions, topic_id=payload.topic_id, preferred_difficulty=payload.difficulty,
-            count=payload.count, question_type=payload.question_type,
+            count=payload.count, question_type=payload.question_type, learner_stage=learner_stage,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -383,32 +416,26 @@ def create_evs_quiz(payload: CreateEVSQuizRequest) -> dict[str, Any]:
         stored = {**question, "question_id": question_id}
         session_questions.append(stored)
         public_questions.append({
-            "question_id": question_id,
-            "question": question["question"],
-            "type": question["type"],
-            "difficulty": question["difficulty"],
+            "question_id": question_id, "question": question["question"],
+            "type": question["type"], "difficulty": question["difficulty"],
             "options": question.get("options") or ["True", "False"],
-            "topic_id": question.get("topic_id"),
-            "topic": question.get("topic"),
-            "concept_id": question.get("concept_id"),
-            "concept": question.get("concept"),
-            "chapter_title": question.get("chapter_title"),
+            "topic_id": question.get("topic_id"), "topic": question.get("topic"),
+            "concept_id": question.get("concept_id"), "concept": question.get("concept"),
+            "chapter_title": question.get("chapter_title"), "module_number": question.get("module_number"),
         })
 
     session_metadata = {
         "mode": "EVS", "bank_id": bank_id, "topic_id": payload.topic_id,
         "topic": topic.get("topic_name") or topic.get("topic"),
-        "difficulty": payload.difficulty, "question_type": "Mixed formats" if payload.question_type == "Mixed" else payload.question_type,
+        "difficulty": payload.difficulty,
+        "question_type": "Mixed formats" if payload.question_type == "Mixed" else payload.question_type,
         "content_notice": content_notice, **profile_context,
     }
     QUIZ_SESSIONS[quiz_id] = {
         "learner_id": payload.learner_id, **session_metadata,
         "questions": session_questions, "result": None,
     }
-    return {
-        "quiz_id": quiz_id, **session_metadata,
-        "question_count": len(public_questions), "questions": public_questions,
-    }
+    return {"quiz_id": quiz_id, **session_metadata, "question_count": len(public_questions), "questions": public_questions}
 
 
 @app.post("/api/quiz", include_in_schema=False)

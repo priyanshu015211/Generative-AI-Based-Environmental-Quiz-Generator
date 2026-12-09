@@ -9,6 +9,7 @@ class StudentProfileRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
     semester: int = Field(ge=1, le=8)
+    scheme_code: Literal["2022", "2025"] = "2025"
     pathway_code: str | None = None
     student_name: str = Field(default="", max_length=100)
     institution_name: str = Field(default="", max_length=180)
@@ -77,6 +78,7 @@ class CreateEVSQuizRequest(BaseModel):
     academic_session: str | None = Field(default=None, max_length=7)
     medium_of_instruction: str | None = Field(default=None, max_length=60)
     semester: int | None = Field(default=None, ge=1, le=8)
+    scheme_code: Literal["2022", "2025"] = "2025"
     pathway_code: str | None = Field(default=None, max_length=10)
 
     @field_validator("count")

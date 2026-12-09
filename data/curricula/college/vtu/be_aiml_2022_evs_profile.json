@@ -1,0 +1,56 @@
+{
+  "catalog_schema_version": "1.0",
+  "source": {
+    "authority": "Visvesvaraya Technological University (VTU), Belagavi",
+    "source_title": "B.E. in Artificial Intelligence and Machine Learning — Scheme of Teaching and Examinations 2022",
+    "source_url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+    "catalogue_url": "https://vtu.ac.in/en/b-e-scheme-syllabus/",
+    "retrieved_on": "2026-12-09",
+    "verification_status": "VERIFIED",
+    "verification_notes": "The official VTU 2022 Scheme identifies B.E. AIML effective from academic year 2023-24 and lists BCS508 Environmental Studies and E-Waste Management in Semester V. This profile intentionally contains only the academic context needed for the EVS course and is not a complete 2022 programme catalogue."
+  },
+  "program": {
+    "program_code": "VTU-BE-AIML",
+    "program_name": "B.E. in Artificial Intelligence and Machine Learning",
+    "program_type": "UNDERGRADUATE",
+    "qualification_code": "BE",
+    "degree_name": "Bachelor of Engineering",
+    "branch_name": "Artificial Intelligence and Machine Learning",
+    "institution_code": "VTU"
+  },
+  "curriculum": {
+    "curriculum_code": "VTU-BE-AIML-2022",
+    "curriculum_name": "VTU B.E. Artificial Intelligence and Machine Learning — 2022 Scheme",
+    "scheme_code": "2022",
+    "scheme_name": "VTU B.E. AIML 2022 Scheme",
+    "academic_year": "2023-24",
+    "verification_status": "VERIFIED",
+    "profile_scope": "EVS-specific profile context for Semester V BCS508 only."
+  },
+  "academic_levels": [
+    {
+      "level_type": "SEMESTER",
+      "level_number": 5,
+      "level_label": "Semester V"
+    }
+  ],
+  "pathways": [
+    {
+      "pathway_code": "COMMON",
+      "pathway_name": "Semester V — common BCS508 Environmental Studies and E-Waste Management record."
+    }
+  ],
+  "courses": [
+    {
+      "course_code": "BCS508",
+      "course_title": "Environmental Studies and E-Waste Management",
+      "semester": 5,
+      "pathway_code": "COMMON",
+      "course_category": "HSMS",
+      "credits": 1,
+      "detailed_syllabus_status": "VERIFIED",
+      "source_url": "https://vtu.ac.in/pdf/2022common3to8/BCS508.pdf"
+    }
+  ],
+  "profile_only": true
+}

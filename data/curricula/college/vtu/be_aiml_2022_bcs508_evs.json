@@ -1,0 +1,117 @@
+{
+  "catalog_schema_version": "1.0",
+  "catalog_id": "VTU-BE-AIML-2022-BCS508-EVS",
+  "catalog_type": "UNIVERSITY_EVS_COURSE_CATALOGUE",
+  "catalogue_status": "OFFICIAL_SOURCE_VERIFIED",
+  "program": {
+    "program_code": "VTU-BE-AIML",
+    "program_name": "B.E. in Artificial Intelligence and Machine Learning",
+    "university": "Visvesvaraya Technological University"
+  },
+  "curriculum": {
+    "scheme_code": "2022",
+    "scheme_name": "VTU B.E. AIML Scheme 2022",
+    "effective_from_academic_year": "2023-24",
+    "semester": 5
+  },
+  "course": {
+    "course_code": "BCS508",
+    "course_title": "Environmental Studies and E-Waste Management",
+    "semester": 5,
+    "credits": 1,
+    "teaching_hours_per_week": "1:0:0:0",
+    "total_hours_of_pedagogy": 14,
+    "examination_type": "Theory"
+  },
+  "scope_notice": "This course-specific catalogue is valid for the VTU B.E. AIML 2022 Scheme Semester V record. Do not apply it to the 2025 Scheme profile. The detailed syllabus PDF marks BCS508 for CSE and allied streams; the 2022 B.E. AIML scheme lists BCS508 in Semester V.",
+  "sources": [
+    {
+      "source_id": "vtu_2022_aiml_scheme",
+      "source_title": "VTU — B.E. in Artificial Intelligence and Machine Learning, Scheme of Teaching and Examinations 2022",
+      "source_url": "https://vtu.ac.in/pdf/2022_3to8/38aimlsch.pdf",
+      "source_type": "OFFICIAL_VTU_SCHEME_PDF",
+      "retrieved_on": "2026-12-09",
+      "supports": [
+        "B.E. in AIML; Scheme 2022 effective academic year 2023-24",
+        "Semester V lists BCS508 Environmental Studies and E-Waste Management"
+      ],
+      "source_published_on": "2023-02-10"
+    },
+    {
+      "source_id": "vtu_2022_bcs508_official_syllabus",
+      "source_title": "VTU — BCS508 Environmental Studies and E-Waste Management detailed syllabus",
+      "source_url": "https://vtu.ac.in/pdf/2022common3to8/BCS508.pdf",
+      "source_type": "OFFICIAL_VTU_DETAILED_SYLLABUS",
+      "retrieved_on": "2026-12-09",
+      "supports": [
+        "Course code BCS508, Semester V",
+        "Five modules: Ecosystem and Sustainability; Natural resources and Energy; Environmental Pollution; Waste Management; E-Waste Management",
+        "Course outcomes on environmental issues and waste-management survey"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_number": 1,
+      "module_title": "Ecosystem and Sustainability",
+      "topics": [
+        "Ecosystem structure and types: forest, desert, wetlands, riverine and oceanic ecosystems",
+        "Sustainability: 17 Sustainable Development Goals, targets and possible actions"
+      ],
+      "topic_ids": [
+        "Sustainable Development"
+      ]
+    },
+    {
+      "module_number": 2,
+      "module_title": "Natural Resources and Energy",
+      "topics": [
+        "Water resources: availability and quality",
+        "Water-borne and water-induced diseases; fluoride in drinking water",
+        "Conventional and non-conventional energy; solar, wind and hydrogen energy"
+      ],
+      "topic_ids": [
+        "Renewable Energy",
+        "selected Water Conservation questions"
+      ]
+    },
+    {
+      "module_number": 3,
+      "module_title": "Environmental Pollution",
+      "topics": [
+        "Water pollution",
+        "Noise pollution",
+        "Air pollution: sources, impacts and preventive measures"
+      ],
+      "topic_ids": [
+        "Pollution"
+      ]
+    },
+    {
+      "module_number": 4,
+      "module_title": "Waste Management",
+      "topics": [
+        "Solid waste management: types, sources and functional elements",
+        "Biomedical waste: sources and characteristics",
+        "Solid and biomedical waste management rules"
+      ],
+      "topic_ids": [
+        "Waste Management"
+      ]
+    },
+    {
+      "module_number": 5,
+      "module_title": "E-Waste Management",
+      "topics": [
+        "E-waste composition and generation",
+        "E-waste pollutants and hazardous properties",
+        "Effects on human health and the environment",
+        "Domestic e-waste disposal and E-Waste (Management) Rules 2022"
+      ],
+      "topic_ids": [
+        "E-Waste Management"
+      ]
+    }
+  ],
+  "alignment_policy": "Only mapped question_ids are used for course-specific practice. All other college EVS questions remain general practice and are not represented as BCS508 syllabus-aligned."
+}

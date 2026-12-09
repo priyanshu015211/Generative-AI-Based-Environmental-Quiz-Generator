@@ -1,0 +1,478 @@
+{
+  "mapping_schema_version": "1.0",
+  "mapping_id": "VTU-BE-AIML-2022-BCS508-MAP",
+  "program_code": "VTU-BE-AIML",
+  "scheme_code": "2022",
+  "semester": 5,
+  "course_code": "BCS508",
+  "course_title": "Environmental Studies and E-Waste Management",
+  "source_ids": [
+    "vtu_2022_aiml_scheme",
+    "vtu_2022_bcs508_official_syllabus"
+  ],
+  "mapping_policy": "Only question records whose stated content matches the official module outline are mapped. Unmatched general-college questions remain available only in the general EVS bank.",
+  "mappings": [
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-01",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-02",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-03",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-04",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-05",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-06",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-07",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-08",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-09",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-10",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-11",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-12",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-13",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-14",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-15",
+      "module_number": 1,
+      "mapping_basis": "Question addresses sustainable development, sustainability trade-offs, SDGs, sustainable practices or actions explicitly within Module 1.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M1-ECOSYSTEM-001",
+      "module_number": 1,
+      "mapping_basis": "Original practice question written against the named BCS508 syllabus topics in the official detailed module outline.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M1-ECOSYSTEM-002",
+      "module_number": 1,
+      "mapping_basis": "Original practice question written against the named BCS508 syllabus topics in the official detailed module outline.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M1-ECOSYSTEM-003",
+      "module_number": 1,
+      "mapping_basis": "Original practice question written against the named BCS508 syllabus topics in the official detailed module outline.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-01",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-02",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-03",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-04",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-05",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-06",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-07",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-08",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-09",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-10",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-11",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-12",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-13",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-14",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-RENEWABLE-ENERGY-15",
+      "module_number": 2,
+      "mapping_basis": "Question addresses renewable/non-conventional energy, solar, wind or energy-system choices explicitly within Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WATER-CONSERVATION-02",
+      "module_number": 2,
+      "mapping_basis": "Question specifically addresses water-resource availability, groundwater depletion/recharge or water quality named in Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WATER-CONSERVATION-03",
+      "module_number": 2,
+      "mapping_basis": "Question specifically addresses water-resource availability, groundwater depletion/recharge or water quality named in Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WATER-CONSERVATION-05",
+      "module_number": 2,
+      "mapping_basis": "Question specifically addresses water-resource availability, groundwater depletion/recharge or water quality named in Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WATER-CONSERVATION-10",
+      "module_number": 2,
+      "mapping_basis": "Question specifically addresses water-resource availability, groundwater depletion/recharge or water quality named in Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WATER-CONSERVATION-11",
+      "module_number": 2,
+      "mapping_basis": "Question specifically addresses water-resource availability, groundwater depletion/recharge or water quality named in Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WATER-CONSERVATION-14",
+      "module_number": 2,
+      "mapping_basis": "Question specifically addresses water-resource availability, groundwater depletion/recharge or water quality named in Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WATER-CONSERVATION-15",
+      "module_number": 2,
+      "mapping_basis": "Question specifically addresses water-resource availability, groundwater depletion/recharge or water quality named in Module 2.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M2-WATER-001",
+      "module_number": 2,
+      "mapping_basis": "Original practice question written against the named BCS508 syllabus topics in the official detailed module outline.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M2-WATER-002",
+      "module_number": 2,
+      "mapping_basis": "Original practice question written against the named BCS508 syllabus topics in the official detailed module outline.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M2-WATER-003",
+      "module_number": 2,
+      "mapping_basis": "Original practice question written against the named BCS508 syllabus topics in the official detailed module outline.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-01",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-02",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-03",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-04",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-05",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-06",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-07",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-08",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-09",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-10",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-11",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-12",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-13",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-14",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-POLLUTION-15",
+      "module_number": 3,
+      "mapping_basis": "Question addresses air, water or noise pollution, sources, impacts or preventive measures explicitly within Module 3.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-01",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-02",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-04",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-05",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-06",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-08",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-09",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-11",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-12",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-13",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-15",
+      "module_number": 4,
+      "mapping_basis": "Question addresses source reduction, reuse, segregation, composting or solid-waste management in Module 4.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M4-BIOMEDICAL-001",
+      "module_number": 4,
+      "mapping_basis": "Original practice question written against the named BCS508 syllabus topics in the official detailed module outline.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M4-BIOMEDICAL-002",
+      "module_number": 4,
+      "mapping_basis": "Original practice question written against the named BCS508 syllabus topics in the official detailed module outline.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M4-BIOMEDICAL-003",
+      "module_number": 4,
+      "mapping_basis": "Original practice question written against the named BCS508 syllabus topics in the official detailed module outline.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-07",
+      "module_number": 5,
+      "mapping_basis": "Question explicitly addresses electronic-device/battery collection and e-waste handling in Module 5.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "COL-EVS-WASTE-MANAGEMENT-14",
+      "module_number": 5,
+      "mapping_basis": "Question explicitly addresses electronic-device/battery collection and e-waste handling in Module 5.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M5-EWASTE-001",
+      "module_number": 5,
+      "mapping_basis": "Original practice question written against the explicit e-waste module topics: generation, hazardous properties, disposal and rules.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M5-EWASTE-002",
+      "module_number": 5,
+      "mapping_basis": "Original practice question written against the explicit e-waste module topics: generation, hazardous properties, disposal and rules.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    },
+    {
+      "question_id": "VTU-BCS508-M5-EWASTE-003",
+      "module_number": 5,
+      "mapping_basis": "Original practice question written against the explicit e-waste module topics: generation, hazardous properties, disposal and rules.",
+      "mapping_status": "SOURCE_ALIGNED_DRAFT_REVIEW_REQUIRED"
+    }
+  ]
+}
