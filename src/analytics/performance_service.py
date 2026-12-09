@@ -33,6 +33,13 @@ def build_attempt_record(
                 "module_number": item.get("module_number") or session.get("module_number"),
                 "module_title": item.get("module_title") or session.get("module_title"),
                 "concept": item.get("concept"),
+                "concept_id": item.get("concept_id"),
+                "topic_id": item.get("topic_id") or session.get("topic_id"),
+                "chapter_id": item.get("chapter_id"),
+                "chapter_title": item.get("chapter_title"),
+                "education_system": item.get("education_system") or session.get("education_system"),
+                "board_code": item.get("board_code") or session.get("board_code"),
+                "grade_code": item.get("grade_code") or session.get("grade_code"),
                 "is_correct": bool(item.get("is_correct")),
             }
         )
@@ -48,6 +55,12 @@ def build_attempt_record(
         "pathway_code": session.get("pathway_code"),
         "module_number": session.get("module_number"),
         "module_title": session.get("module_title"),
+        "topic_id": session.get("topic_id"),
+        "education_system": session.get("education_system"),
+        "board_code": session.get("board_code"),
+        "grade_code": session.get("grade_code"),
+        "academic_session": session.get("academic_session"),
+        "medium_of_instruction": session.get("medium_of_instruction"),
         "difficulty": session.get("difficulty"),
         "score": result.get("score", 0),
         "total": result.get("total", len(question_results)),
@@ -236,6 +249,82 @@ def build_performance_summary(attempts: Iterable[dict[str, Any]]) -> dict[str, A
         if item["status"] == "MORE_DATA" and item["incorrect_answers"] > 0
     ]
 
+    # EVS-specific topic and concept analytics. This is the active learning domain;
+    # historical curriculum records remain separate and are no longer created by the API.
+    evs_attempts = [attempt for attempt in attempt_list if attempt.get("mode") == "EVS"]
+    evs_question_rows = [
+        row for attempt in evs_attempts for row in attempt.get("question_results", [])
+    ]
+    evs_topic_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in evs_question_rows:
+        topic_key = str(row.get("topic_id") or row.get("topic") or "environmental-studies")
+        evs_topic_groups[topic_key].append(row)
+
+    evs_topics = []
+    evs_concepts = []
+    for topic_key, topic_rows in sorted(evs_topic_groups.items()):
+        topic_label = next(
+            (row.get("topic") for row in topic_rows if row.get("topic")), topic_key.replace("-", " ").title()
+        )
+        total = len(topic_rows)
+        correct = sum(1 for row in topic_rows if row.get("is_correct"))
+        accuracy = round(correct / total * 100, 1) if total else 0.0
+        concept_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for row in topic_rows:
+            concept_key = str(row.get("concept_id") or row.get("concept") or topic_key)
+            concept_groups[concept_key].append(row)
+
+        topic_concepts = []
+        for concept_key, concept_rows in concept_groups.items():
+            concept_label = next(
+                (row.get("concept") for row in concept_rows if row.get("concept")), concept_key.replace("-", " ").title()
+            )
+            concept_total = len(concept_rows)
+            concept_correct = sum(1 for row in concept_rows if row.get("is_correct"))
+            concept_accuracy = round(concept_correct / concept_total * 100, 1) if concept_total else 0.0
+            status, status_label = _concept_status(concept_total, concept_accuracy)
+            chapter_title = next((row.get("chapter_title") for row in concept_rows if row.get("chapter_title")), None)
+            recommendation = (
+                f"Revisit {concept_label} in {topic_label}, review the explanations, and try another focused EVS quiz."
+                if status == "NEEDS_REVIEW" else
+                f"Review missed questions about {concept_label}, then practise it again."
+                if status == "DEVELOPING" else
+                "Keep this EVS concept fresh with another practice set."
+                if status == "STRONG" else
+                "There is not enough evidence to classify this concept. Try another topic quiz."
+            )
+            summary = {
+                "topic_id": topic_key, "topic": topic_label,
+                "concept_id": concept_key, "concept": concept_label,
+                "chapter_title": chapter_title,
+                "questions_answered": concept_total, "correct_answers": concept_correct,
+                "incorrect_answers": concept_total - concept_correct,
+                "accuracy_percent": concept_accuracy, "status": status,
+                "status_label": status_label, "recommendation": recommendation,
+            }
+            topic_concepts.append(summary)
+            evs_concepts.append(summary)
+
+        topic_concepts.sort(key=lambda item: (item["accuracy_percent"], item["concept"].casefold()))
+        topic_attempt_ids = {
+            attempt.get("attempt_id") for attempt in evs_attempts
+            if any(
+                str(row.get("topic_id") or row.get("topic") or "environmental-studies") == topic_key
+                for row in attempt.get("question_results", [])
+            )
+        }
+        evs_topics.append({
+            "topic_id": topic_key, "topic": topic_label,
+            "chapter_title": next((row.get("chapter_title") for row in topic_rows if row.get("chapter_title")), None),
+            "attempt_count": len(topic_attempt_ids),
+            "questions_answered": total, "correct_answers": correct,
+            "accuracy_percent": accuracy, "concepts": topic_concepts,
+        })
+
+    evs_concepts.sort(key=lambda item: (item["accuracy_percent"], item["topic"].casefold(), item["concept"].casefold()))
+    evs_weak = [item for item in evs_concepts if item["status"] == "NEEDS_REVIEW"]
+    evs_provisional = [item for item in evs_concepts if item["status"] == "MORE_DATA" and item["incorrect_answers"] > 0]
+
     recent_attempts = sorted(
         attempt_list,
         key=lambda attempt: attempt.get("completed_at", ""),
@@ -248,6 +337,7 @@ def build_performance_summary(attempts: Iterable[dict[str, Any]]) -> dict[str, A
             "label": attempt.get("course_title") or attempt.get("topic") or "Practice quiz",
             "course_code": attempt.get("course_code"),
             "module_title": attempt.get("module_title"),
+            "education_system": attempt.get("education_system"),
             "score": attempt.get("score", 0),
             "total": attempt.get("total", 0),
             "accuracy_percent": attempt.get("accuracy_percent", 0.0),
@@ -272,5 +362,12 @@ def build_performance_summary(attempts: Iterable[dict[str, Any]]) -> dict[str, A
             "provisional_concepts": provisional_concepts,
         },
         "general": _metrics(general_attempts, general_rows),
+        "evs": {
+            **_metrics(evs_attempts, evs_question_rows),
+            "topics": evs_topics,
+            "concepts": evs_concepts,
+            "weak_concepts": evs_weak,
+            "provisional_concepts": evs_provisional,
+        },
         "recent_attempts": recent,
     }

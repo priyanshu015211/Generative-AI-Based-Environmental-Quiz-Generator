@@ -61,3 +61,27 @@ class CreateCurriculumQuizRequest(BaseModel):
         if value not in {3, 4, 5}:
             raise ValueError("Question count must be 3, 4, or 5.")
         return value
+
+
+class CreateEVSQuizRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
+    education_system: Literal["SCHOOL", "UNIVERSITY"]
+    topic_id: str = Field(min_length=2, max_length=80)
+    difficulty: Literal["Easy", "Medium", "Hard"] = "Easy"
+    question_type: Literal["Mixed", "MCQ", "True/False", "Scenario-based"] = "Mixed"
+    count: int = Field(default=3, ge=3, le=5)
+    board_code: str | None = Field(default=None, max_length=30)
+    grade_code: str | None = Field(default=None, max_length=20)
+    academic_session: str | None = Field(default=None, max_length=7)
+    medium_of_instruction: str | None = Field(default=None, max_length=60)
+    semester: int | None = Field(default=None, ge=1, le=8)
+    pathway_code: str | None = Field(default=None, max_length=10)
+
+    @field_validator("count")
+    @classmethod
+    def validate_evs_count(cls, value: int) -> int:
+        if value not in {3, 4, 5}:
+            raise ValueError("Question count must be 3, 4, or 5.")
+        return value
