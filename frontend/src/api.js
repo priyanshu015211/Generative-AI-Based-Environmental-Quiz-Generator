@@ -2,6 +2,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
 
 async function request(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
     ...options,
   });
@@ -17,9 +18,10 @@ async function request(path, options = {}) {
   return payload;
 }
 
-export function buildEvsProfileContext(profile, topicId, learnerId = 'anonymous') {
+export function buildEvsProfileContext(profile, topicId) {
   if (!profile?.education_system || !topicId) throw new Error('Select an academic profile and EVS topic.');
-  const payload = { learner_id: learnerId, education_system: profile.education_system, topic_id: topicId };
+  // Learner identity is carried by an HttpOnly signed cookie, never by request JSON.
+  const payload = { education_system: profile.education_system, topic_id: topicId };
   if (profile.education_system === 'SCHOOL') {
     payload.board_code = profile.board_code;
     payload.grade_code = profile.grade_code;
@@ -55,15 +57,15 @@ export const api = {
   saveProfile: (profile) => request('/api/profile', { method: 'POST', body: JSON.stringify(profile) }),
   saveSchoolProfile: (profile) => request('/api/profile/school', { method: 'POST', body: JSON.stringify(profile) }),
   createEvsQuiz: (configuration) => request('/api/quiz/evs', { method: 'POST', body: JSON.stringify(configuration) }),
-  analyticsSummary: (learnerId) => request(`/api/analytics/summary?learner_id=${encodeURIComponent(learnerId)}`),
+  analyticsSummary: () => request('/api/analytics/summary'),
   submitQuiz: (quizId, answers) => request(`/api/quiz/${quizId}/submit`, { method: 'POST', body: JSON.stringify({ answers }) }),
   aiStatus: () => request('/api/ai/status'),
   generateEvsQuestions: (configuration) => request('/api/ai/questions/generate', { method: 'POST', body: JSON.stringify(configuration) }),
-  listQuestionDrafts: (learnerId) => request(`/api/ai/question-drafts?learner_id=${encodeURIComponent(learnerId)}`),
+  listQuestionDrafts: () => request('/api/ai/question-drafts'),
   tutorChat: (configuration) => request('/api/ai/tutor/chat', { method: 'POST', body: JSON.stringify(configuration) }),
   videoRecommendations: (configuration) => request('/api/videos/recommendations', { method: 'POST', body: JSON.stringify(configuration) }),
-  learningPlan: (learnerId, learnerStage) => {
-    const params = new URLSearchParams({ learner_id: learnerId });
+  learningPlan: (learnerStage) => {
+    const params = new URLSearchParams();
     if (learnerStage) params.set('learner_stage', learnerStage);
     return request(`/api/learning/plan?${params.toString()}`);
   },

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Download, FileCheck2, LoaderCircle, RefreshCw, Sparkles, XCircle } from 'lucide-react';
 import { api, buildEvsProfileContext } from '../api.js';
 
-export default function AIQuestionGenerator({ profile, evsOptions, learnerId, aiStatus, onNavigate }) {
+export default function AIQuestionGenerator({ profile, evsOptions, aiStatus, onNavigate }) {
   const [topicId, setTopicId] = useState('');
   const [difficulty, setDifficulty] = useState('Easy');
   const [questionType, setQuestionType] = useState('Mixed');
@@ -19,17 +19,16 @@ export default function AIQuestionGenerator({ profile, evsOptions, learnerId, ai
   }, [evsOptions, topicId, difficulty]);
 
   async function loadDrafts() {
-    if (!learnerId) return;
-    try { setDrafts((await api.listQuestionDrafts(learnerId)).drafts || []); }
+    try { setDrafts((await api.listQuestionDrafts()).drafts || []); }
     catch (loadError) { setError(loadError.message || 'Could not load saved AI drafts.'); }
   }
-  useEffect(() => { loadDrafts(); }, [learnerId]);
+  useEffect(() => { loadDrafts(); }, []);
 
   async function generate(event) {
     event.preventDefault();
     setLoading(true); setError(''); setNotice('');
     try {
-      const context = buildEvsProfileContext(profile, topicId, learnerId);
+      const context = buildEvsProfileContext(profile, topicId);
       const response = await api.generateEvsQuestions({ ...context, difficulty, question_type: questionType, count });
       setNotice(response.review_notice || 'Draft questions generated.');
       await loadDrafts();

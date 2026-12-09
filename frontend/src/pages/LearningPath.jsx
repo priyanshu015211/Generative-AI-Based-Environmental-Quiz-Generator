@@ -4,13 +4,13 @@ import { api } from '../api.js';
 
 function Bar({ value }) { const width = Math.max(0, Math.min(100, Number(value) || 0)); return <div className="performance-bar"><span style={{ width: `${width}%` }}/></div>; }
 
-export default function LearningPath({ learnerId, profile, onNavigate }) {
+export default function LearningPath({ profile, onNavigate }) {
   const [plan, setPlan] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const learnerStage = profile?.learner_stage || (profile?.education_system === 'UNIVERSITY' ? 'COLLEGE' : undefined);
-  async function load() { setLoading(true); setError(''); try { setPlan(await api.learningPlan(learnerId, learnerStage)); } catch (loadError) { setError(loadError.message || 'Could not load your learning plan.'); } finally { setLoading(false); } }
-  useEffect(() => { let active = true; api.learningPlan(learnerId, learnerStage).then((data) => { if (active) setPlan(data); }).catch((err) => { if (active) setError(err.message); }).finally(() => { if (active) setLoading(false); }); return () => { active = false; }; }, [learnerId, learnerStage]);
+  async function load() { setLoading(true); setError(''); try { setPlan(await api.learningPlan(learnerStage)); } catch (loadError) { setError(loadError.message || 'Could not load your learning plan.'); } finally { setLoading(false); } }
+  useEffect(() => { let active = true; api.learningPlan(learnerStage).then((data) => { if (active) setPlan(data); }).catch((err) => { if (active) setError(err.message); }).finally(() => { if (active) setLoading(false); }); return () => { active = false; }; }, [learnerStage]);
   if (loading) return <div className="performance-loading"><LoaderCircle className="spin" size={20}/>Building your EVS learning plan…</div>;
   return <>
     <section className="page-heading-row"><div><div className="eyebrow">PERSONALISED LEARNING / ADAPTIVE EVS</div><h1>Your learning path</h1><p className="page-lede">A guided next-step plan based on your completed EVS quizzes. Recommendations become more reliable as you practise.</p></div><button className="button button-outline" onClick={load}><RefreshCw size={15}/> Refresh plan</button></section>

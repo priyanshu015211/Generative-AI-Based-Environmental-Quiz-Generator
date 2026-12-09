@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft, ChevronRight, House, Menu, X } from 'lucide-react';
 import { api } from './api.js';
 import Sidebar from './components/Sidebar.jsx';
@@ -22,20 +22,6 @@ const PAGE_LABELS = {
   'learning-videos': 'EVS learning videos', 'learning-path': 'Personalised learning path',
 };
 
-function getOrCreateLearnerId(scope = 'general') {
-  const safeScope = String(scope || 'general').replace(/[^A-Za-z0-9._-]/g, '-').slice(0, 48) || 'general';
-  const key = `ecoquiz.learner-id.v3.${safeScope}`;
-  try {
-    const existing = localStorage.getItem(key);
-    if (existing && /^[A-Za-z0-9._:-]{3,80}$/.test(existing)) return existing;
-    const generated = globalThis.crypto?.randomUUID?.() || `browser-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    localStorage.setItem(key, generated);
-    return generated;
-  } catch {
-    return `anonymous-${safeScope}`.slice(0, 80);
-  }
-}
-
 function readSavedProfile() {
   try {
     const value = localStorage.getItem(PROFILE_STORAGE_KEY);
@@ -43,15 +29,24 @@ function readSavedProfile() {
   } catch { return null; }
 }
 
+function clearLegacyLearnerIdentifiers() {
+  try {
+    const staleKeys = [];
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key?.startsWith('ecoquiz.learner-id.v3.')) staleKeys.push(key);
+    }
+    staleKeys.forEach((key) => localStorage.removeItem(key));
+  } catch {
+    // Storage may be unavailable in privacy-restricted browser contexts.
+  }
+}
+
 function App() {
   const [view, setView] = useState('overview');
   const [viewHistory, setViewHistory] = useState([]);
   const [profileDraftSystem, setProfileDraftSystem] = useState(() => readSavedProfile()?.education_system || 'UNIVERSITY');
   const [profile, setProfile] = useState(readSavedProfile);
-  const learnerScope = profile?.education_system === 'SCHOOL'
-    ? `${profile.board_code}-${profile.grade_code}-${profile.academic_session}`
-    : profile?.program_code || profile?.curriculum_code || 'college';
-  const learnerId = useMemo(() => getOrCreateLearnerId(learnerScope), [learnerScope]);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [curriculum, setCurriculum] = useState(null);
   const [educationOptions, setEducationOptions] = useState(null);
@@ -66,6 +61,7 @@ function App() {
   const [globalError, setGlobalError] = useState('');
 
   useEffect(() => {
+    clearLegacyLearnerIdentifiers();
     let active = true;
     async function initialise() {
       try {
@@ -174,12 +170,12 @@ function App() {
               {view === 'school-curriculum' && <CurriculumView section="school-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}
               {view === 'college-curriculum' && <CurriculumView section="college-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}
               {view === 'question-bank' && <QuestionBank evsOptions={evsOptions} profile={profile} loading={evsOptionsLoading} error={evsOptionsError} onNavigate={changeView} onStartTopic={startTopicQuiz} />}
-              {view === 'quiz' && <QuizStudio options={evsOptions} optionsLoading={evsOptionsLoading} learnerId={learnerId} profile={profile} initialTopicId={activeEvsTopicId} initialDifficulty={activeDifficulty} onNavigate={changeView} />}
-              {view === 'performance' && <Performance learnerId={learnerId} profile={profile} onNavigate={changeView} />}
-              {view === 'ai-generator' && <AIQuestionGenerator profile={profile} evsOptions={evsOptions} learnerId={learnerId} aiStatus={aiStatus} onNavigate={changeView} />}
-              {view === 'ai-tutor' && <EVSTutor profile={profile} evsOptions={evsOptions} learnerId={learnerId} aiStatus={aiStatus} initialTopicId={activeEvsTopicId} onNavigate={changeView} />}
-              {view === 'learning-videos' && <LearningVideos profile={profile} evsOptions={evsOptions} learnerId={learnerId} initialTopicId={activeEvsTopicId} onNavigate={changeView} />}
-              {view === 'learning-path' && <LearningPath learnerId={learnerId} profile={profile} onNavigate={changeView} />}
+              {view === 'quiz' && <QuizStudio options={evsOptions} optionsLoading={evsOptionsLoading} profile={profile} initialTopicId={activeEvsTopicId} initialDifficulty={activeDifficulty} onNavigate={changeView} />}
+              {view === 'performance' && <Performance profile={profile} onNavigate={changeView} />}
+              {view === 'ai-generator' && <AIQuestionGenerator profile={profile} evsOptions={evsOptions} aiStatus={aiStatus} onNavigate={changeView} />}
+              {view === 'ai-tutor' && <EVSTutor profile={profile} evsOptions={evsOptions} aiStatus={aiStatus} initialTopicId={activeEvsTopicId} onNavigate={changeView} />}
+              {view === 'learning-videos' && <LearningVideos profile={profile} evsOptions={evsOptions} initialTopicId={activeEvsTopicId} onNavigate={changeView} />}
+              {view === 'learning-path' && <LearningPath profile={profile} onNavigate={changeView} />}
             </>
           )}
         </div>

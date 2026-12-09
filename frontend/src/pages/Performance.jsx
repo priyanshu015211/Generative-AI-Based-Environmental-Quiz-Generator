@@ -18,7 +18,7 @@ function AccuracyBar({ value }) {
 }
 function StatusPill({ status, label }) { return <span className={`performance-status status-${String(status || '').toLowerCase()}`}>{label || status}</span>; }
 
-export default function Performance({ learnerId, profile, onNavigate }) {
+export default function Performance({ profile, onNavigate }) {
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -27,18 +27,18 @@ export default function Performance({ learnerId, profile, onNavigate }) {
   async function loadSummary(refresh = false) {
     refresh ? setRefreshing(true) : setLoading(true);
     setError('');
-    try { setSummary(await api.analyticsSummary(learnerId)); }
+    try { setSummary(await api.analyticsSummary()); }
     catch (loadError) { setError(loadError.message || 'Could not load your EVS performance report.'); }
     finally { setLoading(false); setRefreshing(false); }
   }
 
   useEffect(() => {
     let active = true;
-    api.analyticsSummary(learnerId).then((response) => { if (active) setSummary(response); })
+    api.analyticsSummary().then((response) => { if (active) setSummary(response); })
       .catch((loadError) => { if (active) setError(loadError.message || 'Could not load your EVS performance report.'); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [learnerId]);
+  }, []);
 
   if (loading) return <div className="performance-loading"><LoaderCircle className="spin" size={20} /><span>Calculating your EVS learning progress…</span></div>;
 

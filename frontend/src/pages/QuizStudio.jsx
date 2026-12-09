@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, ArrowRight, BookOpen, CheckCircle2, ClipboardCheck, Leaf, LoaderCircle, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { api } from '../api.js';
 
-export default function QuizStudio({ profile, options, optionsLoading, learnerId, initialTopicId, initialDifficulty, onNavigate }) {
+export default function QuizStudio({ profile, options, optionsLoading, initialTopicId, initialDifficulty, onNavigate }) {
   const [topicId, setTopicId] = useState(initialTopicId || '');
   const [difficulty, setDifficulty] = useState(initialDifficulty || 'Easy');
   const [questionType, setQuestionType] = useState('Mixed');
@@ -56,7 +56,6 @@ export default function QuizStudio({ profile, options, optionsLoading, learnerId
     if (!profile || !topic || !canCreate) return;
     setLoading(true); setError(''); setResult(null); setAnswers({});
     const configuration = {
-      learner_id: learnerId,
       education_system: profile.education_system,
       topic_id: topic.topic_id,
       difficulty,

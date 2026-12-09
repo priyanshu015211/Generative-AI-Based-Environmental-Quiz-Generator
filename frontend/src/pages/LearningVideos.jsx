@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertCircle, ExternalLink, LoaderCircle, PlayCircle, Search, ShieldCheck } from 'lucide-react';
 import { api, buildEvsProfileContext } from '../api.js';
 
-export default function LearningVideos({ profile, evsOptions, learnerId, initialTopicId, onNavigate }) {
+export default function LearningVideos({ profile, evsOptions, initialTopicId, onNavigate }) {
   const [topicId, setTopicId] = useState(initialTopicId || '');
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -14,7 +14,7 @@ export default function LearningVideos({ profile, evsOptions, learnerId, initial
     event.preventDefault();
     if (!profile || !topicId) return;
     setLoading(true); setError(''); setResult(null);
-    try { setResult(await api.videoRecommendations(buildEvsProfileContext(profile, topicId, learnerId))); }
+    try { setResult(await api.videoRecommendations(buildEvsProfileContext(profile, topicId))); }
     catch (searchError) { setError(searchError.message || 'Could not load learning videos.'); }
     finally { setLoading(false); }
   }

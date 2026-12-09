@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowRight, Bot, ExternalLink, LoaderCircle, MessageCircle, Send, Sparkles } from 'lucide-react';
 import { api, buildEvsProfileContext } from '../api.js';
 
-export default function EVSTutor({ profile, evsOptions, learnerId, aiStatus, initialTopicId, onNavigate }) {
+export default function EVSTutor({ profile, evsOptions, aiStatus, initialTopicId, onNavigate }) {
   const [topicId, setTopicId] = useState('');
   const [sessionId, setSessionId] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -25,7 +25,7 @@ export default function EVSTutor({ profile, evsOptions, learnerId, aiStatus, ini
     const pending = [...messages, { role: 'user', content: prompt }];
     setMessages(pending); setLoading(true);
     try {
-      const context = buildEvsProfileContext(profile, topicId, learnerId);
+      const context = buildEvsProfileContext(profile, topicId);
       const response = await api.tutorChat({ ...context, session_id: sessionId, message: prompt });
       setSessionId(response.session_id); setSources(response.sources || []);
       setMessages([...pending, { role: 'assistant', content: response.answer }]);
