@@ -3,17 +3,24 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app.main import QUIZ_ATTEMPTS, QUIZ_SESSIONS, app
+from backend.app.main import AI_USAGE, YOUTUBE_PROJECT_USAGE, QUIZ_ATTEMPTS, QUIZ_SESSIONS, app
+from src.chatbot.evs_tutor_service import TUTOR_SESSIONS
 
 
 @pytest.fixture()
 def client():
     QUIZ_SESSIONS.clear()
     QUIZ_ATTEMPTS.clear()
+    AI_USAGE.clear()
+    YOUTUBE_PROJECT_USAGE.clear()
+    TUTOR_SESSIONS.clear()
     with TestClient(app) as test_client:
         yield test_client
     QUIZ_SESSIONS.clear()
     QUIZ_ATTEMPTS.clear()
+    AI_USAGE.clear()
+    YOUTUBE_PROJECT_USAGE.clear()
+    TUTOR_SESSIONS.clear()
 
 
 def _save_school_profile(client, **overrides):
@@ -380,3 +387,134 @@ def test_middle_school_api_rejects_hard_difficulty(client):
     })
     assert response.status_code == 422
     assert "Middle school" in response.json()["detail"]
+
+
+def test_ai_status_reports_missing_provider_keys(client, monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("EDUCATOR_REVIEW_TOKEN", raising=False)
+    response = client.get("/api/ai/status")
+    assert response.status_code == 200
+    assert response.json()["question_generation_configured"] is False
+    assert response.json()["tutor_configured"] is False
+    assert response.json()["educator_review_configured"] is False
+
+
+def test_educator_review_is_disabled_until_server_token_is_configured(client, monkeypatch):
+    monkeypatch.delenv("EDUCATOR_REVIEW_TOKEN", raising=False)
+    response = client.get("/api/ai/question-drafts/review-queue")
+    assert response.status_code == 503
+
+
+def test_ai_generation_explains_missing_api_key(client, monkeypatch):
+    monkeypatch.setattr("backend.app.main.ai_is_configured", lambda: False)
+    response = client.post("/api/ai/questions/generate", json={
+        "learner_id": "school-learner", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
+        "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
+        "medium_of_instruction": "English", "difficulty": "Easy", "question_type": "Mixed", "count": 3,
+    })
+    assert response.status_code == 503
+    assert "OPENAI_API_KEY" in response.json()["detail"]
+
+
+def test_ai_generation_creates_separate_reviewable_draft_without_activating_bank(client, monkeypatch, tmp_path):
+    from backend.app import main
+    monkeypatch.setattr(main, "ai_is_configured", lambda: True)
+    monkeypatch.setattr(main, "AI_DRAFT_STORE", __import__("src.ai_generation.draft_store", fromlist=["QuestionDraftStore"]).QuestionDraftStore(tmp_path / "drafts.json"))
+    generated = [{
+        "question": f"Which place provides habitat resources for animals number {index}?",
+        "type": "MCQ", "difficulty": "Easy",
+        "options": ["A forest", "A parking lot", "A shopping mall", "A concrete wall"],
+        "answer": "A forest", "explanation": "Forests provide food, water and shelter to many organisms.",
+        "concept": "Habitats", "cognitive_level": "UNDERSTANDING",
+    } for index in range(3)]
+    monkeypatch.setattr(main, "generate_questions", lambda *args, **kwargs: generated)
+    response = client.post("/api/ai/questions/generate", json={
+        "learner_id": "school-learner", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
+        "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
+        "medium_of_instruction": "English", "difficulty": "Easy", "question_type": "Mixed", "count": 3,
+    })
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["draft"]["status"] == "PENDING_REVIEW"
+    assert len(payload["draft"]["questions"]) == 3
+    assert payload["draft"]["questions"][0]["editorial_status"] == "AI_DRAFT_REVIEW_REQUIRED"
+    assert payload["review_notice"].find("not been added") >= 0
+    listed = client.get("/api/ai/question-drafts", params={"learner_id": "school-learner"}).json()
+    assert len(listed["drafts"]) == 1
+    question_id = payload["draft"]["questions"][0]["question_id"]
+    draft_id = payload["draft"]["draft_id"]
+    monkeypatch.setenv("EDUCATOR_REVIEW_TOKEN", "test-educator-secret")
+    unauthorized_queue = client.get("/api/ai/question-drafts/review-queue")
+    assert unauthorized_queue.status_code == 403
+    queue = client.get("/api/ai/question-drafts/review-queue", headers={"X-Educator-Token": "test-educator-secret"})
+    assert queue.status_code == 200
+    assert len(queue.json()["drafts"]) == 1
+    forbidden_review = client.post(f"/api/ai/question-drafts/{draft_id}/{question_id}/review", json={
+        "decision": "APPROVED", "reviewer_note": "Checked against topic source.",
+    })
+    assert forbidden_review.status_code == 403
+    reviewed = client.post(f"/api/ai/question-drafts/{draft_id}/{question_id}/review", headers={"X-Educator-Token": "test-educator-secret"}, json={
+        "decision": "APPROVED", "reviewer_note": "Checked against topic source.",
+    })
+    assert reviewed.status_code == 200
+    assert reviewed.json()["active_bank_updated"] is False
+    assert reviewed.json()["draft"]["questions"][0]["reviewed_by"] == "EDUCATOR_TOKEN"
+
+
+def test_tutor_requires_api_key(client, monkeypatch):
+    monkeypatch.setattr("backend.app.main.ai_is_configured", lambda: False)
+    response = client.post("/api/ai/tutor/chat", json={
+        "learner_id": "school-learner", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
+        "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
+        "medium_of_instruction": "English", "message": "What is biodiversity?",
+    })
+    assert response.status_code == 503
+
+
+def test_youtube_endpoint_returns_manual_search_fallback_without_key(client, monkeypatch):
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    response = client.post("/api/videos/recommendations", json={
+        "learner_id": "school-learner", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
+        "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
+        "medium_of_instruction": "English",
+    })
+    assert response.status_code == 200
+    assert response.json()["configured"] is False
+    assert "youtube.com/results" in response.json()["fallback_search_url"]
+
+
+def test_youtube_recommendations_are_rate_limited_when_api_is_configured(client, monkeypatch):
+    from backend.app import main
+    monkeypatch.setattr(main, "youtube_is_configured", lambda: True)
+    monkeypatch.setattr(main, "search_evs_videos", lambda *args, **kwargs: {"configured": True, "videos": []})
+    payload = {
+        "learner_id": "video-learner", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
+        "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
+        "medium_of_instruction": "English",
+    }
+    for _ in range(8):
+        assert client.post("/api/videos/recommendations", json=payload).status_code == 200
+    response = client.post("/api/videos/recommendations", json=payload)
+    assert response.status_code == 429
+
+
+def test_youtube_recommendations_obey_project_daily_budget(client, monkeypatch):
+    from backend.app import main
+    monkeypatch.setattr(main, "youtube_is_configured", lambda: True)
+    monkeypatch.setattr(main, "YOUTUBE_PROJECT_DAILY_LIMIT", 2)
+    monkeypatch.setattr(main, "search_evs_videos", lambda *args, **kwargs: {"configured": True, "videos": []})
+    payload = {
+        "learner_id": "project-budget-student", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
+        "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
+        "medium_of_instruction": "English",
+    }
+    assert client.post("/api/videos/recommendations", json=payload).status_code == 200
+    assert client.post("/api/videos/recommendations", json={**payload, "learner_id": "different-student"}).status_code == 200
+    response = client.post("/api/videos/recommendations", json={**payload, "learner_id": "third-student"})
+    assert response.status_code == 429
+
+
+def test_learning_plan_endpoint_returns_empty_plan_for_new_learner(client):
+    response = client.get("/api/learning/plan", params={"learner_id": "new-learner"})
+    assert response.status_code == 200
+    assert response.json()["empty_state"] is True

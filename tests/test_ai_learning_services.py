@@ -1,0 +1,232 @@
+import json
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from src.ai_generation.draft_store import QuestionDraftStore
+from src.ai_generation import evs_ai_service
+from src.analytics.learning_plan_service import build_personalized_learning_plan
+from src.chatbot import evs_tutor_service
+from src.video_recommendation import youtube_service
+
+
+def _context(stage="MIDDLE"):
+    return {
+        "stage_policy": {
+            "learner_stage": stage,
+            "label": "Middle school (Classes 6–8)" if stage == "MIDDLE" else "College / university",
+            "allowed_difficulties": ["Easy", "Medium"] if stage == "MIDDLE" else ["Easy", "Medium", "Hard"],
+            "recommended_question_types": ["MCQ", "True/False", "Scenario-based"],
+            "language_guidance": "Use clear, concrete, age-appropriate examples.",
+        },
+        "profile_scope": {"education_system": "SCHOOL", "board_code": "CBSE", "grade_code": "CLASS_6"},
+        "topic": {
+            "topic_id": "BIODIVERSITY_HABITATS", "topic_name": "Biodiversity and Habitats",
+            "topic_description": "Variety of living things and habitats.",
+            "concepts": [{"concept_name": "Biodiversity"}, {"concept_name": "Habitats"}],
+        },
+        "sources": [{"source_id": "ncert-source", "source_title": "NCERT reference", "source_url": "https://example.com/ncert"}],
+        "scope_note": "EVS subset based on the selected verified topic catalogue.",
+    }
+
+
+def _generated(kind="MCQ", answer="A forest"):
+    options = ["A forest", "A parking lot", "A shopping mall", "A concrete wall"] if kind != "True/False" else ["True", "False"]
+    answer = answer if kind != "True/False" else "True"
+    return {
+        "question": "Which place can provide a habitat for many different living things?",
+        "type": kind, "difficulty": "Easy", "options": options, "answer": answer,
+        "explanation": "A forest can provide food, water and shelter for many organisms.",
+        "concept": "Habitats", "cognitive_level": "UNDERSTANDING",
+    }
+
+
+def test_question_validator_accepts_valid_stage_appropriate_question():
+    result = evs_ai_service.validate_generated_questions(
+        {"questions": [_generated()]}, count=1, difficulty="Easy",
+        allowed_difficulties=["Easy", "Medium"], allowed_types=["MCQ"], concepts={"Habitats"},
+    )
+    assert result[0]["concept"] == "Habitats"
+
+
+def test_question_validator_rejects_question_outside_selected_concepts():
+    with pytest.raises(ValueError, match="concept outside"):
+        evs_ai_service.validate_generated_questions(
+            {"questions": [_generated()]}, count=1, difficulty="Easy",
+            allowed_difficulties=["Easy", "Medium"], allowed_types=["MCQ"], concepts={"Biodiversity"},
+        )
+
+
+def test_question_validator_rejects_answer_not_in_options():
+    row = _generated()
+    row["answer"] = "Something else"
+    with pytest.raises(ValueError, match="four options"):
+        evs_ai_service.validate_generated_questions(
+            {"questions": [row]}, count=1, difficulty="Easy",
+            allowed_difficulties=["Easy", "Medium"], allowed_types=["MCQ"], concepts={"Habitats"},
+        )
+
+
+def test_openai_responses_client_uses_structured_output_and_disables_response_storage(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "unit-test-key")
+    monkeypatch.setenv("OPENAI_MODEL", "gpt-4o-mini")
+    captured = {}
+
+    class FakeResponse:
+        def raise_for_status(self):
+            return None
+        def json(self):
+            return {"output_text": "{\"questions\": []}"}
+
+    class FakeClient:
+        def __init__(self, timeout):
+            captured["timeout"] = timeout
+        def __enter__(self):
+            return self
+        def __exit__(self, exc_type, exc, tb):
+            return False
+        def post(self, url, headers, json):
+            captured.update({"url": url, "headers": headers, "body": json})
+            return FakeResponse()
+
+    monkeypatch.setattr(evs_ai_service.httpx, "Client", FakeClient)
+    result = evs_ai_service.call_openai_responses("Create EVS questions", json_schema=evs_ai_service.QUESTION_SCHEMA)
+    assert result == "{\"questions\": []}"
+    assert captured["url"] == evs_ai_service.RESPONSES_URL
+    assert captured["headers"]["Authorization"] == "Bearer unit-test-key"
+    assert captured["body"]["store"] is False
+    assert captured["body"]["text"]["format"]["type"] == "json_schema"
+    assert captured["body"]["text"]["format"]["strict"] is True
+
+
+def test_prompt_includes_selected_topic_sources_and_stage_guidance():
+    prompt = evs_ai_service.build_question_prompt(_context(), difficulty="Easy", question_type="Mixed", count=3)
+    assert "Middle school" in prompt
+    assert "Biodiversity and Habitats" in prompt
+    assert "https://example.com/ncert" in prompt
+    assert "do not claim" in prompt.casefold()
+
+
+def test_draft_store_persists_review_state_in_json(tmp_path):
+    store = QuestionDraftStore(tmp_path / "drafts.json")
+    row = store.add_set(draft_id="draft-1", learner_id="learner-1", context=_context(), questions=[_generated()], generation={"count": 1})
+    assert row["status"] == "PENDING_REVIEW"
+    updated = store.review_question(draft_id="draft-1", question_id="draft-1-01", decision="APPROVED")
+    assert updated["status"] == "APPROVED_FOR_MANUAL_EXPORT"
+    payload = json.loads((tmp_path / "drafts.json").read_text())
+    assert payload[0]["questions"][0]["editorial_status"] == "APPROVED_FOR_MANUAL_EXPORT"
+    assert store.approved_questions("learner-1")[0]["answer"] == "A forest"
+
+
+def test_draft_store_lists_pending_review_queue(tmp_path):
+    store = QuestionDraftStore(tmp_path / "drafts.json")
+    store.add_set(draft_id="draft-1", learner_id="learner-1", context=_context(), questions=[_generated()], generation={})
+    assert len(store.list_pending_for_review()) == 1
+    reviewed = store.review_question(draft_id="draft-1", question_id="draft-1-01", decision="APPROVED")
+    assert reviewed["status"] == "APPROVED_FOR_MANUAL_EXPORT"
+    assert store.list_pending_for_review() == []
+
+
+def test_tutor_context_scopes_to_topic_and_keeps_short_history(monkeypatch):
+    evs_tutor_service.TUTOR_SESSIONS.clear()
+    captured = {}
+    def fake_call(prompt, json_schema=None):
+        captured["prompt"] = prompt
+        return "Habitats provide organisms with resources they need to survive."
+    monkeypatch.setattr(evs_tutor_service, "call_openai_responses", fake_call)
+    result = evs_tutor_service.ask_tutor(learner_id="student-1", session_id=None, context=_context(), message="What is a habitat?")
+    assert "Biodiversity and Habitats" in captured["prompt"]
+    assert result["answer"].startswith("Habitats")
+    assert result["message_count"] == 1
+
+
+def test_tutor_bounds_number_of_in_memory_sessions(monkeypatch):
+    evs_tutor_service.TUTOR_SESSIONS.clear()
+    monkeypatch.setattr(evs_tutor_service, "MAX_TUTOR_SESSIONS", 2)
+    monkeypatch.setattr(evs_tutor_service, "call_openai_responses", lambda prompt, json_schema=None: "An ecosystem contains living and non-living components.")
+    first = evs_tutor_service.ask_tutor(learner_id="student-1", session_id="s1", context=_context(), message="Explain ecosystems")
+    evs_tutor_service.ask_tutor(learner_id="student-1", session_id="s2", context=_context(), message="Explain habitats")
+    evs_tutor_service.ask_tutor(learner_id="student-1", session_id="s3", context=_context(), message="Explain biodiversity")
+    assert len(evs_tutor_service.TUTOR_SESSIONS) == 2
+    assert "s1" not in evs_tutor_service.TUTOR_SESSIONS
+
+
+def test_tutor_rejects_session_from_another_learner(monkeypatch):
+    evs_tutor_service.TUTOR_SESSIONS.clear()
+    monkeypatch.setattr(evs_tutor_service, "call_openai_responses", lambda prompt, json_schema=None: "Okay")
+    created = evs_tutor_service.ask_tutor(learner_id="student-1", session_id=None, context=_context(), message="Explain habitats")
+    with pytest.raises(ValueError, match="does not belong"):
+        evs_tutor_service.ask_tutor(learner_id="student-2", session_id=created["session_id"], context=_context(), message="Continue")
+
+
+def test_youtube_without_key_returns_search_fallback(monkeypatch):
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    result = youtube_service.search_evs_videos("Water conservation", learner_stage="MIDDLE")
+    assert result["configured"] is False
+    assert "youtube.com/results" in result["fallback_search_url"]
+    assert result["videos"] == []
+
+
+def test_youtube_search_uses_strict_safe_search_and_caches(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_API_KEY", "test-key")
+    youtube_service._CACHE.clear()
+    calls = []
+    class FakeResponse:
+        def raise_for_status(self):
+            return None
+        def json(self):
+            return {"items": [{"id": {"videoId": "abc123"}, "snippet": {"title": "Water cycle", "channelTitle": "School channel", "thumbnails": {"medium": {"url": "https://img.example/thumb.jpg"}}}}]}
+    def fake_get(url, params, timeout):
+        calls.append(params)
+        return FakeResponse()
+    monkeypatch.setattr(youtube_service.httpx, "get", fake_get)
+    first = youtube_service.search_evs_videos("Water conservation", learner_stage="MIDDLE")
+    second = youtube_service.search_evs_videos("Water conservation", learner_stage="MIDDLE")
+    assert calls[0]["safeSearch"] == "strict"
+    assert calls[0]["regionCode"] == "IN"
+    assert first["videos"][0]["video_id"] == "abc123"
+    assert second["cached"] is True
+    assert len(calls) == 1
+
+
+def test_learning_plan_suggests_harder_difficulty_after_consistent_high_performance():
+    attempts = []
+    for index in range(2):
+        attempts.append({
+            "attempt_id": str(index), "mode": "EVS", "topic": "Biodiversity", "topic_id": "bio",
+            "difficulty": "Easy", "learner_stage": "MIDDLE", "accuracy_percent": 100,
+            "completed_at": f"2026-12-0{index + 1}T12:00:00Z",
+            "question_results": [{"topic_id": "bio", "topic": "Biodiversity", "is_correct": True} for _ in range(3)],
+        })
+    plan = build_personalized_learning_plan(attempts)
+    assert plan["topic_recommendations"][0]["recommended_difficulty"] == "Medium"
+    assert plan["questions_answered"] == 6
+
+
+def test_learning_plan_never_suggests_disallowed_school_difficulty():
+    attempts = [{
+        "attempt_id": "1", "mode": "EVS", "topic": "Habitats", "topic_id": "habitats",
+        "difficulty": "Easy", "learner_stage": "EARLY_FOUNDATION", "accuracy_percent": 100,
+        "completed_at": "2026-12-09T10:00:00Z",
+        "question_results": [{"topic_id": "habitats", "topic": "Habitats", "is_correct": True} for _ in range(8)],
+    }]
+    plan = build_personalized_learning_plan(attempts)
+    assert plan["topic_recommendations"][0]["recommended_difficulty"] == "Easy"
+
+
+def test_learning_plan_does_not_count_future_attempts_as_active_days():
+    tomorrow = (datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat()
+    attempts = [{
+        "attempt_id": "future", "mode": "EVS", "topic": "Habitats", "topic_id": "habitats",
+        "difficulty": "Easy", "learner_stage": "MIDDLE", "accuracy_percent": 100,
+        "completed_at": f"{tomorrow}T10:00:00Z",
+        "question_results": [{"topic_id": "habitats", "topic": "Habitats", "is_correct": True}],
+    }]
+    plan = build_personalized_learning_plan(attempts)
+    assert plan["active_days_last_7"] == 0
+
+
+def test_learning_plan_empty_state():
+    plan = build_personalized_learning_plan([])
+    assert plan["empty_state"] is True
+    assert plan["questions_answered"] == 0

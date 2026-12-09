@@ -48,8 +48,11 @@ The active application does not expose or serve question banks for DAA, DBMS, Ma
 - College learners can practise the general EVS bank under the 2025 profile or the explicitly mapped BCS508 module bank under the VTU AIML 2022 Scheme Semester V profile.
 - Age-stage-aware difficulty policies, automated question-bank structural QA, topic-specific quiz creation, question formats, scoring and answer explanations.
 - Correct answers and explanations are withheld until quiz submission.
-- EVS topic/concept performance reports and recent attempt history.
-- Independent navigation pages for Academic Profile, School EVS, College EVS, EVS Question Bank, EVS Quiz Studio, and Performance, with shared Back and Home controls.
+- EVS topic/concept performance reports, recent attempt history and a rule-based personalised learning plan.
+- AI EVS question generation through the OpenAI Responses API using structured JSON output. Generated questions are saved separately as review-required drafts and never enter the active question bank automatically.
+- Topic- and learner-stage-scoped EVS tutor conversations through the OpenAI Responses API.
+- YouTube Data API v3 EVS video search with strict safe-search, India region and a six-hour in-memory result cache. Videos still require adult/educator review before recommending them to children.
+- Independent navigation pages for Academic Profile, School EVS, College EVS, EVS Question Bank, EVS Quiz Studio, AI Question Generator, EVS Tutor, Learning Videos, Personalised Learning Path and Performance, with shared Back and Home controls.
 
 ## Current active data files
 
@@ -73,9 +76,12 @@ EcoQuiz-AI/
 │   │   └── college/              # General and BCS508-mapped EVS banks
 │   └── questions.json            # General college EVS practice source
 ├── src/
-│   ├── analytics/                # EVS learner performance aggregation
+│   ├── ai_generation/            # OpenAI Responses API and JSON draft review store
+│   ├── analytics/                # EVS analytics and rule-based learning plans
+│   ├── chatbot/                  # Topic-scoped EVS tutor sessions
 │   ├── curriculum/               # EVS catalogue, quality and mapping services
-│   └── student_profile/          # School and college profile validation
+│   ├── student_profile/          # School and college profile validation
+│   └── video_recommendation/     # YouTube Data API search/cache
 ├── tests/
 ├── docs/                         # Phase 9–12 implementation notes
 └── legacy/                       # Retired non-EVS material, not served by active APIs
@@ -94,6 +100,14 @@ EcoQuiz-AI/
 | `POST /api/quiz/evs` | Create a school- or college-profile EVS quiz |
 | `POST /api/quiz/{quiz_id}/submit` | Submit a quiz and reveal review feedback |
 | `GET /api/analytics/summary` | Return learner-scoped EVS performance summary |
+| `GET /api/ai/status` | Report whether OpenAI, YouTube and educator review are configured (never returns keys) |
+| `POST /api/ai/questions/generate` | Generate topic-scoped EVS question drafts (OpenAI key required) |
+| `GET /api/ai/question-drafts?learner_id=...` | List local JSON drafts for the browser learner identifier |
+| `GET /api/ai/question-drafts/review-queue` | Educator-only pending review queue (`X-Educator-Token`) |
+| `POST /api/ai/question-drafts/{draft_id}/{question_id}/review` | Educator-only approve/reject decision; approved drafts still require controlled manual export |
+| `POST /api/ai/tutor/chat` | Topic- and learner-stage-scoped EVS tutor conversation (OpenAI key required) |
+| `POST /api/videos/recommendations` | Search YouTube for the selected EVS topic (YouTube key required; otherwise returns a search-page fallback) |
+| `GET /api/learning/plan?learner_id=...` | Return topic/concept priorities, recent accuracy trend and advisory next difficulty |
 
 Legacy non-EVS question-bank and quiz endpoints return `410 Gone` and are not part of the active application flow.
 
@@ -107,6 +121,8 @@ From the project root:
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+Copy-Item .env.example .env
+# Edit .env and add API keys only on the backend machine when you need AI/video features.
 python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
@@ -138,18 +154,47 @@ From the `frontend` directory:
 npm run build
 ```
 
-## Storage and limitations
+## AI and learning-resource configuration
+
+Copy `.env.example` to `.env` in the project root. Keep real credentials out of Git and out of frontend environment variables.
+
+- `OPENAI_API_KEY`: enables AI EVS question generation and the EVS tutor. The backend calls the OpenAI Responses API. `OPENAI_MODEL` defaults to `gpt-4o-mini` and can be changed to another model available to your API account.
+- `YOUTUBE_API_KEY`: enables YouTube Data API v3 search. Without it, the app offers a normal YouTube search link instead of pretending live recommendations were retrieved.
+- `EDUCATOR_REVIEW_TOKEN`: protects the educator-only draft review endpoints. Use a long random secret. Never put this value in the React app or expose it to students.
+- `ECOQUIZ_DRAFTS_PATH`: optional path override for the local JSON question-draft store.
+
+### AI question generation and review
+
+Question generation is constrained to the selected EVS topic, learner stage, available concepts, curriculum scope notes and source metadata (source titles/URLs). The current integration does **not** retrieve or read complete textbooks/PDFs from those URLs; it is topic/context-scoped, not a full-text RAG pipeline. The application validates output structure, selected concepts, format, answer-option consistency and requested difficulty. Validation does not prove factual correctness.
+
+All generated questions are stored in `data/ai_generated/question_drafts.json` and remain `AI_DRAFT_REVIEW_REQUIRED`. Students can download their draft JSON. An educator must set `EDUCATOR_REVIEW_TOKEN` and use the protected review queue and review endpoint (for example through FastAPI `/docs` with the `X-Educator-Token` header). An approved draft is marked `APPROVED_FOR_MANUAL_EXPORT`; it is **not** automatically placed into the active quiz bank. The review token is a local prototype control, not a substitute for educator accounts, roles, audit infrastructure or production identity management.
+
+### EVS tutor
+
+The tutor is scoped to one imported EVS topic and uses the learner-stage prompt guidance. It receives curriculum metadata and reference URLs, not the complete referenced textbook pages. Tutor messages and sessions remain in API memory; they disappear on backend restart. Do not enter names, addresses, phone numbers, school identifiers or other personal information in tutor messages. The API limits message length and caps session history, but these prototype controls are not a complete child-safety or abuse-prevention system.
+
+### YouTube recommendations
+
+The backend uses `search.list` with `type=video`, `safeSearch=strict`, India region, English relevance and embeddable-video filtering. Search results are cached in API memory for six hours. The app applies a prototype cap of eight searches per browser learner identifier per day and 80 search attempts per API process per day. YouTube documents a default quota of 100 `search.list` calls per day, with each call costing one quota unit; actual project limits must be checked in Google Cloud Console. Strict safe-search is a filter, not a guarantee that a result is suitable for a child. Adult/educator review remains necessary. See the [YouTube search.list reference](https://developers.google.com/youtube/data/reference/rest/v3/search) and [YouTube quota calculator](https://developers.google.com/youtube/data/determine_quota_cost).
+
+### Personalised learning
+
+The learning plan is deterministic and rule-based, not a trained AI prediction model. It uses completed EVS attempts to summarise topic and concept accuracy, highlight focus topics, show a recent trend and suggest one allowed difficulty step. A topic needs at least five answers before difficulty can move; 85%+ suggests one step higher and below 55% suggests one step lower. The learner-stage policy always constrains the available difficulties. Active days are counted on UTC calendar days.
+
+## Storage, privacy and production limitations
 
 - School and college profiles are stored in browser `localStorage` for this database-free stage.
-- Quiz attempts and analytics are held in FastAPI process memory and are cleared when the backend restarts.
-- The browser-local learner identifier is not authentication. There are no user accounts or multi-device synchronisation yet.
-- All imported school EVS questions are original practice drafts and require educator review; they are not official board examination questions.
-- The college 2025 bank is general practice and is not syllabus-mapped. The separate 2022 BCS508 bank is module-mapped to the official syllabus but its original practice questions still require educator review.
-- Live LLM question generation, AI tutor/chatbot, YouTube recommendations, accounts, and SQL/MySQL persistence are not implemented yet.
-- School quiz availability is currently limited to CBSE Classes 6, 9, 10 and CISCE Classes 9, 10 (English, 2026–27). Karnataka State Board remains profile-only because verified class-wise EVS content was not retrieved in this source review. Other grades are also not imported yet.
+- Quiz attempts, analytics, AI usage counters, tutor sessions, YouTube cache and YouTube quota counters are held in FastAPI process memory and are cleared when the backend restarts. The generated-question draft store is a local JSON file.
+- The browser-local learner identifier is not authentication and can be changed or spoofed. Per-learner limits are therefore prototype guardrails, not secure billing, abuse or privacy controls.
+- There are no student/parent/teacher accounts, no multi-device synchronisation and no permanent quiz analytics yet. Do not expose this current prototype publicly for children or production classroom use until proper authentication, consent, access controls, content moderation, privacy review, shared rate limiting and deployment controls are implemented.
+- All imported school EVS questions and college practice questions are original EcoQuiz practice drafts. They require educator review and are not official board/university exam questions.
+- The college 2025 bank is general practice and is not syllabus-mapped. The separate 2022 BCS508 bank is module-mapped to the official syllabus but still contains practice drafts.
+- School quiz availability is limited to CBSE Classes 6, 9, 10 and CISCE Classes 9, 10 (English, 2026–27). Karnataka State Board remains profile-only until class-wise EVS content is verified and imported. Other grades are also profile-only.
+- SQL/MySQL remains intentionally deferred until the accounts and persistent-progress phase.
+- Vite source syntax has been checked, but run `npm install` and `npm run build` locally to verify the full frontend production build.
 
 ## Curriculum provenance
 
 Every active school EVS catalogue records source identifiers and source URLs. CBSE/CISCE source-unit ordinals are catalogue identifiers only; they are not invented official chapter numbers. CBSE IX and X refer to the official 2026–27 CBSE Science curriculum environmental content; CISCE IX and X refer to the Council's April 2026 Environmental Science resource material; CBSE Class 6 retains its NCERT/CIET references. The VTU BCS508 catalogue links both the official AIML 2022 scheme and the detailed BCS508 syllabus. Source references support the scope and mapping, while EcoQuiz questions remain original practice drafts.
 
-See `docs/PHASE_9_EVS_ONLY_SCOPE.md` for the EVS-only scope; `docs/PHASE_10_EVS_QUESTION_QUALITY_AND_AGE_ADAPTATION.md`, `docs/PHASE_11_SCHOOL_EVS_CURRICULUM_EXPANSION.md`, and `docs/PHASE_12_COLLEGE_EVS_SCHEME_MAPPING.md` for the latest expansion details.
+See `docs/PHASE_9_EVS_ONLY_SCOPE.md` for the EVS-only scope; `docs/PHASE_10_EVS_QUESTION_QUALITY_AND_AGE_ADAPTATION.md`, `docs/PHASE_11_SCHOOL_EVS_CURRICULUM_EXPANSION.md`, and `docs/PHASE_12_COLLEGE_EVS_SCHEME_MAPPING.md` for Phases 10–12; and `docs/PHASE_13_AI_QUESTION_GENERATION.md`, `docs/PHASE_14_AI_EVS_TUTOR.md`, `docs/PHASE_15_YOUTUBE_LEARNING_RESOURCES.md`, and `docs/PHASE_16_PERSONALIZED_LEARNING.md` for Phases 13–16.
