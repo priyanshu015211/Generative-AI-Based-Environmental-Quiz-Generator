@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from src.validator import validate_questions
+from src.curriculum.evs_quality_service import audit_question_bank, get_stage_policy
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SCHOOL_EVS_CATALOG_PATH = (
@@ -27,6 +28,7 @@ DEFAULT_COLLEGE_EVS_QUESTIONS_PATH = PROJECT_ROOT / "data" / "questions.json"
 DEFAULT_COLLEGE_EVS_MANIFEST_PATH = (
     PROJECT_ROOT / "data" / "question_banks" / "college" / "general_evs_manifest.json"
 )
+DEFAULT_SCHOOL_EVS_REGISTRY_PATH = PROJECT_ROOT / "data" / "curricula" / "evs" / "school_evs_registry.json"
 
 ALLOWED_TYPES = {"MCQ", "True/False", "Scenario-based"}
 ALLOWED_DIFFICULTIES = {"Easy", "Medium", "Hard"}
@@ -90,6 +92,59 @@ def load_college_evs_questions(path: str | Path = DEFAULT_COLLEGE_EVS_QUESTIONS_
 
 def load_college_evs_manifest(path: str | Path = DEFAULT_COLLEGE_EVS_MANIFEST_PATH) -> dict[str, Any]:
     return _load_json(path, "College EVS question-bank manifest")
+
+
+def load_school_evs_registry(path: str | Path = DEFAULT_SCHOOL_EVS_REGISTRY_PATH) -> dict[str, Any]:
+    registry = _load_json(path, "School EVS catalogue registry")
+    if not isinstance(registry.get("imported_catalogues"), list) or not isinstance(registry.get("pending_scopes"), list):
+        raise ValueError("School EVS registry must contain imported_catalogues and pending_scopes arrays.")
+    return registry
+
+
+def load_school_evs_bundles(registry: dict[str, Any], project_root: str | Path = PROJECT_ROOT) -> dict[tuple[str, str, str, str], dict[str, Any]]:
+    """Load exact school board/class/session/medium catalogue and bank pairs."""
+    root = Path(project_root)
+    bundles: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+    for entry in registry.get("imported_catalogues", []):
+        catalogue = load_evs_catalog(root / entry["catalogue_path"])
+        bank = load_school_evs_question_bank(root / entry["question_bank_path"])
+        valid, issues = validate_school_evs_question_bank(bank, catalogue)
+        scope = catalogue.get("curriculum", {})
+        key = (
+            str(scope.get("board_code", "")).upper(),
+            str(scope.get("grade_code", "")).upper(),
+            str(scope.get("academic_session", "")),
+            str(scope.get("medium_of_instruction", "")).casefold(),
+        )
+        if key in bundles:
+            raise ValueError(f"Duplicate school EVS catalogue registration for {key}.")
+        bundles[key] = {
+            "catalogue": catalogue,
+            "bank": bank,
+            "valid_questions": valid,
+            "validation_issues": issues,
+            "registry_entry": entry,
+        }
+    return bundles
+
+
+def find_school_evs_bundle(
+    bundles: dict[tuple[str, str, str, str], dict[str, Any]],
+    board_code: str | None, grade_code: str | None, academic_session: str | None, medium_of_instruction: str | None,
+) -> dict[str, Any] | None:
+    key = (str(board_code or "").upper(), str(grade_code or "").upper(), str(academic_session or ""), str(medium_of_instruction or "").casefold())
+    return bundles.get(key)
+
+
+def find_school_evs_pending_scope(
+    registry: dict[str, Any], board_code: str | None, grade_code: str | None, academic_session: str | None,
+) -> dict[str, Any] | None:
+    for item in registry.get("pending_scopes", []):
+        if (str(item.get("board_code", "")).upper() == str(board_code or "").upper()
+            and str(item.get("grade_code", "")).upper() == str(grade_code or "").upper()
+            and item.get("academic_session") == academic_session):
+            return item
+    return None
 
 
 def validate_school_evs_question_bank(
@@ -181,6 +236,7 @@ def _slug(value: str) -> str:
 def get_school_evs_options(
     catalogue: dict[str, Any], bank: dict[str, Any], questions: list[dict[str, Any]],
     validation_issues: list[str] | None = None,
+    *, learner_stage: str | None = None,
 ) -> dict[str, Any]:
     """Build the school EVS UI options and topic counts."""
     question_counts = Counter(item.get("topic_id") for item in questions)
@@ -198,8 +254,11 @@ def get_school_evs_options(
         )
         topic_format_counts[topic_id] = {"Mixed": count}
     curriculum = catalogue.get("curriculum", {})
+    stage = learner_stage or bank.get("target_learner_stage")
+    stage_policy = get_stage_policy(stage) if stage else None
+    quality_report = audit_question_bank(questions, catalogue=catalogue)
     return {
-        "available": bool(questions) and not validation_issues,
+        "available": bool(questions) and not validation_issues and quality_report["automated_issue_count"] == 0,
         "bank_id": bank.get("question_bank_id"),
         "bank_type": "SCHOOL_CURRICULUM_ALIGNED_EVS_PRACTICE",
         "education_system": "SCHOOL",
@@ -211,9 +270,15 @@ def get_school_evs_options(
         },
         "catalog_id": catalogue.get("catalog_id"),
         "catalogue_status": catalogue.get("catalogue_status"),
+        "scope_notice": catalogue.get("scope_notice"),
+        "learning_area": curriculum.get("learning_area"),
+        "curriculum_position": curriculum.get("curriculum_position"),
+        "learner_stage": stage,
+        "difficulty_guidance": stage_policy,
+        "quality_report": quality_report,
         "topics": topics,
         "question_types": ["Mixed"],
-        "difficulties": ["Easy", "Medium"],
+        "difficulties": (stage_policy.get("allowed_difficulties", ["Easy", "Medium"]) if stage_policy else ["Easy", "Medium"]),
         "question_counts": [count for count in (3, 4, 5) if any(topic_format_counts[t].get("Mixed", 0) >= count for t in topic_format_counts)],
         "topic_format_counts": topic_format_counts,
         "question_count": len(questions),
@@ -227,6 +292,7 @@ def get_school_evs_options(
 def get_college_evs_options(
     questions: list[dict[str, Any]], manifest: dict[str, Any],
     *, semester: int | None = None, environmental_courses: list[dict[str, Any]] | None = None,
+    learner_stage: str = "COLLEGE",
 ) -> dict[str, Any]:
     """Build general college EVS options; never claim university syllabus mapping."""
     topic_items: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -252,12 +318,17 @@ def get_college_evs_options(
         )
         topic_format_counts[topic_id] = {kind: type_counts.get(kind, 0) for kind in ALLOWED_TYPES}
 
+    quality_report = audit_question_bank(questions)
+    stage_policy = get_stage_policy(learner_stage)
     return {
-        "available": bool(questions),
+        "available": bool(questions) and quality_report["automated_issue_count"] == 0,
         "bank_id": manifest.get("question_bank_id"),
         "bank_type": manifest.get("bank_type"),
         "education_system": "UNIVERSITY",
         "profile_scope": {"semester": semester},
+        "learner_stage": learner_stage,
+        "difficulty_guidance": stage_policy,
+        "quality_report": quality_report,
         "curriculum_alignment": manifest.get("curriculum_alignment"),
         "topics": topics,
         "question_types": ["MCQ", "True/False", "Scenario-based"],
@@ -274,7 +345,7 @@ def get_college_evs_options(
 def select_evs_questions(
     questions: list[dict[str, Any]], *, topic_id: str,
     preferred_difficulty: str = "Easy", count: int = 3,
-    question_type: str = "Mixed", rng: Any = None,
+    question_type: str = "Mixed", rng: Any = None, learner_stage: str | None = None,
 ) -> list[dict[str, Any]]:
     """Select a question set from one EVS topic, preferring requested difficulty."""
     if count not in {3, 4, 5}:
@@ -283,6 +354,12 @@ def select_evs_questions(
         raise ValueError("Choose a valid difficulty.")
     randomizer = rng or random
     topic_questions = [item.copy() for item in questions if item.get("topic_id") == topic_id]
+    if learner_stage:
+        stage_policy = get_stage_policy(learner_stage)
+        allowed = set(stage_policy["allowed_difficulties"])
+        if preferred_difficulty not in allowed:
+            raise ValueError(f"{stage_policy['label']} practice supports these difficulty levels: {', '.join(stage_policy['allowed_difficulties'])}.")
+        topic_questions = [item for item in topic_questions if item.get("difficulty") in allowed]
     if question_type != "Mixed":
         topic_questions = [item for item in topic_questions if item.get("type") == question_type]
     preferred = [item for item in topic_questions if item.get("difficulty") == preferred_difficulty]
@@ -293,7 +370,7 @@ def select_evs_questions(
     if len(selected) < count:
         selected.extend(other[: count - len(selected)])
     if len(selected) < count:
-        raise ValueError(f"Only {len(selected)} questions are available for the selected EVS topic and format.")
+        raise ValueError(f"Only {len(selected)} questions are available for the selected EVS topic, learner stage and format.")
     return selected
 
 

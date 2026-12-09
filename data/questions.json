@@ -11,7 +11,12 @@
       "Neon"
     ],
     "answer": "Carbon dioxide",
-    "explanation": "Carbon dioxide released by burning fossil fuels and land-use change contributes to the enhanced greenhouse effect."
+    "explanation": "Carbon dioxide released by burning fossil fuels and land-use change contributes to the enhanced greenhouse effect.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-01",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -25,7 +30,12 @@
       "Leaving lights on"
     ],
     "answer": "Using wind power",
-    "explanation": "Wind power generates electricity without direct fuel-combustion emissions during operation."
+    "explanation": "Wind power generates electricity without direct fuel-combustion emissions during operation.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-02",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -39,7 +49,12 @@
       "Measure daily weather only"
     ],
     "answer": "Reduce or prevent greenhouse-gas emissions and increase removals",
-    "explanation": "Mitigation addresses the causes of climate change; adaptation reduces harm from its impacts."
+    "explanation": "Mitigation addresses the causes of climate change; adaptation reduces harm from its impacts.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-03",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -48,7 +63,12 @@
     "question": "Weather and climate mean exactly the same thing.",
     "options": [],
     "answer": "False",
-    "explanation": "Weather describes short-term conditions; climate describes patterns over longer periods."
+    "explanation": "Weather describes short-term conditions; climate describes patterns over longer periods.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-04",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -57,7 +77,12 @@
     "question": "Reducing energy waste can help reduce greenhouse-gas emissions when energy comes from fossil fuels.",
     "options": [],
     "answer": "True",
-    "explanation": "Using less energy can reduce demand and associated emissions, depending on the energy source."
+    "explanation": "Using less energy can reduce demand and associated emissions, depending on the energy source.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-05",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -71,7 +96,12 @@
       "Increase unnecessary lighting"
     ],
     "answer": "Audit energy use and improve efficiency",
-    "explanation": "An energy audit helps identify avoidable consumption and practical efficiency measures."
+    "explanation": "An energy audit helps identify avoidable consumption and practical efficiency measures.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-06",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -85,7 +115,12 @@
       "Only domesticated animals"
     ],
     "answer": "Life at genetic, species, and ecosystem levels",
-    "explanation": "Biodiversity includes variation within species, between species, and among ecosystems."
+    "explanation": "Biodiversity includes variation within species, between species, and among ecosystems.",
+    "question_id": "COL-EVS-BIODIVERSITY-01",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -99,7 +134,12 @@
       "Stopping all seasonal change"
     ],
     "answer": "Supporting native species and ecosystem functions",
-    "explanation": "Native habitats provide food, shelter, and ecological functions for local species."
+    "explanation": "Native habitats provide food, shelter, and ecological functions for local species.",
+    "question_id": "COL-EVS-BIODIVERSITY-02",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -113,7 +153,12 @@
       "It guarantees larger habitats"
     ],
     "answer": "It can isolate populations and restrict movement",
-    "explanation": "Fragmentation can reduce connectivity, access to resources, and gene flow."
+    "explanation": "Fragmentation can reduce connectivity, access to resources, and gene flow.",
+    "question_id": "COL-EVS-BIODIVERSITY-03",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -122,7 +167,12 @@
     "question": "Pollinators can play an important role in the reproduction of many flowering plants.",
     "options": [],
     "answer": "True",
-    "explanation": "Bees, butterflies, birds, and other animals pollinate many flowering plants."
+    "explanation": "Bees, butterflies, birds, and other animals pollinate many flowering plants.",
+    "question_id": "COL-EVS-BIODIVERSITY-04",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -131,7 +181,12 @@
     "question": "An ecosystem contains only living organisms and no non-living components.",
     "options": [],
     "answer": "False",
-    "explanation": "Ecosystems include organisms and abiotic components such as water, soil, and light."
+    "explanation": "Ecosystems include organisms and abiotic components such as water, soil, and light.",
+    "question_id": "COL-EVS-BIODIVERSITY-05",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -145,7 +200,12 @@
       "Introduce any exotic species without assessment"
     ],
     "answer": "Plant a variety of locally appropriate native species",
-    "explanation": "Appropriate native planting can provide food and habitat for local organisms."
+    "explanation": "Appropriate native planting can provide food and habitat for local organisms.",
+    "question_id": "COL-EVS-BIODIVERSITY-06",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -159,7 +219,12 @@
       "Burn it in the open"
     ],
     "answer": "Reduce unnecessary use first",
-    "explanation": "Waste prevention is generally preferable to managing waste after it is created."
+    "explanation": "Waste prevention is generally preferable to managing waste after it is created.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-01",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -173,7 +238,12 @@
       "Broken electronics"
     ],
     "answer": "Fruit and vegetable scraps",
-    "explanation": "Many food scraps can be composted; batteries and electronics need specialized handling."
+    "explanation": "Many food scraps can be composted; batteries and electronics need specialized handling.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-02",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -187,7 +257,12 @@
       "They are harmless in every landfill"
     ],
     "answer": "They may contain hazardous materials and can create fire risks",
-    "explanation": "Batteries should be handled through suitable collection and recycling systems."
+    "explanation": "Batteries should be handled through suitable collection and recycling systems.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-03",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -196,7 +271,12 @@
     "question": "Reusing an item can help reduce the need to purchase a replacement.",
     "options": [],
     "answer": "True",
-    "explanation": "Reuse extends product life and may reduce material and energy demand."
+    "explanation": "Reuse extends product life and may reduce material and energy demand.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-04",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -205,7 +285,12 @@
     "question": "All materials labelled recyclable are accepted by every local recycling facility.",
     "options": [],
     "answer": "False",
-    "explanation": "Accepted materials vary by local collection rules and facility capability."
+    "explanation": "Accepted materials vary by local collection rules and facility capability.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-05",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -219,7 +304,12 @@
       "Dump scraps into a storm drain"
     ],
     "answer": "Separate food scraps for an appropriate composting system",
-    "explanation": "Segregation enables composting where facilities and safe processes are available."
+    "explanation": "Segregation enables composting where facilities and safe processes are available.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-06",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -233,7 +323,12 @@
       "Tree shade"
     ],
     "answer": "Vehicle exhaust",
-    "explanation": "Road transport can emit pollutants such as nitrogen oxides and particulate matter."
+    "explanation": "Road transport can emit pollutants such as nitrogen oxides and particulate matter.",
+    "question_id": "COL-EVS-POLLUTION-01",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -247,7 +342,12 @@
       "Guaranteed increase in drinking-water quality"
     ],
     "answer": "Eutrophication and algal blooms",
-    "explanation": "Excess nitrogen and phosphorus can promote algal growth and reduce oxygen levels."
+    "explanation": "Excess nitrogen and phosphorus can promote algal growth and reduce oxygen levels.",
+    "question_id": "COL-EVS-POLLUTION-02",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -261,7 +361,12 @@
       "It contains no inhalable material"
     ],
     "answer": "Small particles can penetrate deep into the respiratory system",
-    "explanation": "Fine particles can reach deep parts of the lungs; health effects depend on exposure and composition."
+    "explanation": "Fine particles can reach deep parts of the lungs; health effects depend on exposure and composition.",
+    "question_id": "COL-EVS-POLLUTION-03",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -270,7 +375,12 @@
     "question": "Noise pollution can affect human well-being.",
     "options": [],
     "answer": "True",
-    "explanation": "Excessive noise can disturb sleep, communication, and well-being."
+    "explanation": "Excessive noise can disturb sleep, communication, and well-being.",
+    "question_id": "COL-EVS-POLLUTION-04",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -279,7 +389,12 @@
     "question": "Diluting a pollutant always makes its environmental impact disappear.",
     "options": [],
     "answer": "False",
-    "explanation": "Dilution does not remove the pollutant and may still leave harmful concentrations or effects."
+    "explanation": "Dilution does not remove the pollutant and may still leave harmful concentrations or effects.",
+    "question_id": "COL-EVS-POLLUTION-05",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -293,7 +408,12 @@
       "Push the waste downstream"
     ],
     "answer": "Report it to the appropriate local authority and avoid contact",
-    "explanation": "Reporting suspected pollution and avoiding exposure are safer responses."
+    "explanation": "Reporting suspected pollution and avoiding exposure are safer responses.",
+    "question_id": "COL-EVS-POLLUTION-06",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -307,7 +427,12 @@
       "Natural gas"
     ],
     "answer": "Solar energy",
-    "explanation": "Solar energy is replenished by sunlight."
+    "explanation": "Solar energy is replenished by sunlight.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-01",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -321,7 +446,12 @@
       "It means energy is never lost"
     ],
     "answer": "Storage can supply energy when sunlight is unavailable",
-    "explanation": "Storage can shift some electricity from high-generation periods to periods with less sunlight."
+    "explanation": "Storage can shift some electricity from high-generation periods to periods with less sunlight.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-02",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -335,7 +465,12 @@
       "Ignoring construction and disposal"
     ],
     "answer": "Its full life cycle, including materials, land, and end-of-life management",
-    "explanation": "Life-cycle assessment considers impacts across stages, not only operation."
+    "explanation": "Life-cycle assessment considers impacts across stages, not only operation.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-03",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -344,7 +479,12 @@
     "question": "Wind turbines generate electricity by harnessing wind energy.",
     "options": [],
     "answer": "True",
-    "explanation": "Wind turns turbine blades, driving a generator."
+    "explanation": "Wind turns turbine blades, driving a generator.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-04",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -353,7 +493,12 @@
     "question": "Renewable energy technologies have no environmental impacts at any stage.",
     "options": [],
     "answer": "False",
-    "explanation": "They can have impacts from materials, manufacturing, land use, operation, and disposal."
+    "explanation": "They can have impacts from materials, manufacturing, land use, operation, and disposal.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-05",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -367,7 +512,12 @@
       "Remove all electrical protection"
     ],
     "answer": "Assess roof suitability, energy use, costs, and safety",
-    "explanation": "A feasibility assessment helps determine whether a system is appropriate and safe."
+    "explanation": "A feasibility assessment helps determine whether a system is appropriate and safe.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-06",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -381,7 +531,12 @@
       "Ignoring pipe leaks"
     ],
     "answer": "Repairing leaking taps",
-    "explanation": "Fixing leaks prevents water loss."
+    "explanation": "Fixing leaks prevents water loss.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-01",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -395,7 +550,12 @@
       "Releasing sewage into rivers"
     ],
     "answer": "Collecting and storing rainwater for suitable uses",
-    "explanation": "Collected rainwater can be used for suitable non-potable purposes or treated where appropriate."
+    "explanation": "Collected rainwater can be used for suitable non-potable purposes or treated where appropriate.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-02",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -409,7 +569,12 @@
       "It removes all water-quality risks"
     ],
     "answer": "The aquifer water level can decline",
-    "explanation": "If withdrawals exceed replenishment, stored groundwater can decrease."
+    "explanation": "If withdrawals exceed replenishment, stored groundwater can decrease.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-03",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -418,7 +583,12 @@
     "question": "Turning off the tap while brushing can reduce water use.",
     "options": [],
     "answer": "True",
-    "explanation": "Avoiding unnecessary running water reduces consumption."
+    "explanation": "Avoiding unnecessary running water reduces consumption.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-04",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -427,7 +597,12 @@
     "question": "Water that looks clear is always safe to drink without treatment.",
     "options": [],
     "answer": "False",
-    "explanation": "Some biological and chemical contaminants are not visible."
+    "explanation": "Some biological and chemical contaminants are not visible.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-05",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -441,7 +616,12 @@
       "Ignore leaks in irrigation pipes"
     ],
     "answer": "Water at cooler times and use efficient irrigation",
-    "explanation": "Timing and efficient irrigation can reduce evaporation and unnecessary water use."
+    "explanation": "Timing and efficient irrigation can reduce evaporation and unnecessary water use.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-06",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -455,7 +635,12 @@
       "Preventing all technological change"
     ],
     "answer": "Not compromising future generations' ability to meet their needs",
-    "explanation": "The widely used definition balances present needs with the needs of future generations."
+    "explanation": "The widely used definition balances present needs with the needs of future generations.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-01",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -469,7 +654,12 @@
       "Designing products that cannot be repaired"
     ],
     "answer": "Repairing and reusing products to extend their life",
-    "explanation": "Circular approaches aim to keep products and materials in use and reduce waste."
+    "explanation": "Circular approaches aim to keep products and materials in use and reduce waste.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-02",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -483,7 +673,12 @@
       "Environmental impacts never affect people"
     ],
     "answer": "A decision may create trade-offs across these dimensions",
-    "explanation": "Sustainable development considers connected outcomes and trade-offs across dimensions."
+    "explanation": "Sustainable development considers connected outcomes and trade-offs across dimensions.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-03",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -492,7 +687,12 @@
     "question": "Public transport can reduce per-person transport emissions when it replaces individual car trips.",
     "options": [],
     "answer": "True",
-    "explanation": "The impact depends on occupancy, vehicle type, and the trips replaced."
+    "explanation": "The impact depends on occupancy, vehicle type, and the trips replaced.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-04",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -501,7 +701,12 @@
     "question": "A product's environmental impact is determined only by its use phase.",
     "options": [],
     "answer": "False",
-    "explanation": "Materials, manufacturing, transport, use, and disposal can all contribute."
+    "explanation": "Materials, manufacturing, transport, use, and disposal can all contribute.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-05",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -515,7 +720,12 @@
       "Encourage littering"
     ],
     "answer": "Provide reusable serviceware and a return or washing system",
-    "explanation": "A well-managed reuse system can reduce disposable waste."
+    "explanation": "A well-managed reuse system can reduce disposable waste.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-06",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -529,7 +739,12 @@
       "Collecting rainwater"
     ],
     "answer": "Burning coal, oil, and gas",
-    "explanation": "Fossil-fuel combustion releases carbon dioxide."
+    "explanation": "Fossil-fuel combustion releases carbon dioxide.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-07",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -543,7 +758,12 @@
       "Capturing carbon dioxide at an industrial source"
     ],
     "answer": "Designing flood-resilient drainage systems",
-    "explanation": "Adaptation reduces harm from climate impacts; mitigation reduces emissions or increases removals."
+    "explanation": "Adaptation reduces harm from climate impacts; mitigation reduces emissions or increases removals.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-08",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -552,7 +772,12 @@
     "question": "The greenhouse effect is a natural process, but human activities can strengthen it.",
     "options": [],
     "answer": "True",
-    "explanation": "Human-added greenhouse gases trap more heat in the atmosphere."
+    "explanation": "Human-added greenhouse gases trap more heat in the atmosphere.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-09",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -561,7 +786,12 @@
     "question": "One unusually cold day disproves the long-term trend of global warming.",
     "options": [],
     "answer": "False",
-    "explanation": "Climate trends are assessed over long periods, not from one day's weather."
+    "explanation": "Climate trends are assessed over long periods, not from one day's weather.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-10",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -570,7 +800,12 @@
     "question": "Climate mitigation and climate adaptation mean exactly the same thing.",
     "options": [],
     "answer": "False",
-    "explanation": "Mitigation addresses causes; adaptation addresses risks and impacts."
+    "explanation": "Mitigation addresses causes; adaptation addresses risks and impacts.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-11",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -584,7 +819,12 @@
       "Make several unnecessary trips"
     ],
     "answer": "Walk, cycle, or use suitable public transport",
-    "explanation": "Choosing lower-emission travel options can reduce transport emissions."
+    "explanation": "Choosing lower-emission travel options can reduce transport emissions.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-12",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -598,7 +838,12 @@
       "Keep outdoor activities unchanged during extreme heat"
     ],
     "answer": "Create a heat-safety plan and improve shading and ventilation",
-    "explanation": "These actions help reduce exposure to heat, an adaptation measure."
+    "explanation": "These actions help reduce exposure to heat, an adaptation measure.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-13",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -612,7 +857,12 @@
       "Buy more equipment before assessing demand"
     ],
     "answer": "Measure energy use and identify efficiency improvements",
-    "explanation": "An energy assessment identifies practical ways to reduce consumption."
+    "explanation": "An energy assessment identifies practical ways to reduce consumption.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-14",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Climate Change",
@@ -626,7 +876,12 @@
       "Remove all permeable surfaces"
     ],
     "answer": "Protect floodplains and improve drainage using risk assessments",
-    "explanation": "Risk-informed land use and drainage can reduce flood impacts."
+    "explanation": "Risk-informed land use and drainage can reduce flood impacts.",
+    "question_id": "COL-EVS-CLIMATE-CHANGE-15",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -640,7 +895,12 @@
       "Cover the entire garden with concrete"
     ],
     "answer": "Grow diverse flowering native plants",
-    "explanation": "Suitable flowering plants can provide food and habitat for pollinators."
+    "explanation": "Suitable flowering plants can provide food and habitat for pollinators.",
+    "question_id": "COL-EVS-BIODIVERSITY-07",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -654,7 +914,12 @@
       "Guarantee that no species will decline"
     ],
     "answer": "Connect separated habitats and support movement",
-    "explanation": "Habitat corridors can improve connectivity between areas used by wildlife."
+    "explanation": "Habitat corridors can improve connectivity between areas used by wildlife.",
+    "question_id": "COL-EVS-BIODIVERSITY-08",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -663,7 +928,12 @@
     "question": "A variety of native plants can provide food and shelter for different organisms.",
     "options": [],
     "answer": "True",
-    "explanation": "Different native plants can support different local species."
+    "explanation": "Different native plants can support different local species.",
+    "question_id": "COL-EVS-BIODIVERSITY-09",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -672,7 +942,12 @@
     "question": "An invasive species can sometimes compete with native species for resources.",
     "options": [],
     "answer": "True",
-    "explanation": "Some introduced species spread and compete with native organisms, although impacts vary by species and place."
+    "explanation": "Some introduced species spread and compete with native organisms, although impacts vary by species and place.",
+    "question_id": "COL-EVS-BIODIVERSITY-10",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -681,7 +956,12 @@
     "question": "Protecting only one species always protects every other species in its ecosystem.",
     "options": [],
     "answer": "False",
-    "explanation": "Conservation often needs to consider habitats, ecological relationships, and many species."
+    "explanation": "Conservation often needs to consider habitats, ecological relationships, and many species.",
+    "question_id": "COL-EVS-BIODIVERSITY-11",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -695,7 +975,12 @@
       "Seal the whole area with concrete"
     ],
     "answer": "Plant suitable native species and provide habitat",
-    "explanation": "Locally suitable vegetation can improve habitat availability."
+    "explanation": "Locally suitable vegetation can improve habitat availability.",
+    "question_id": "COL-EVS-BIODIVERSITY-12",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -709,7 +994,12 @@
       "Ignore habitat connectivity"
     ],
     "answer": "Assess ecological impacts and consider safe wildlife crossings or alternative routes",
-    "explanation": "Planning can reduce fragmentation through assessment and suitable connectivity measures."
+    "explanation": "Planning can reduce fragmentation through assessment and suitable connectivity measures.",
+    "question_id": "COL-EVS-BIODIVERSITY-13",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -723,7 +1013,12 @@
       "Replace all plants with pavement"
     ],
     "answer": "Restore a variety of suitable flowering plants",
-    "explanation": "Flowering plants can provide food resources for butterflies and other pollinators."
+    "explanation": "Flowering plants can provide food resources for butterflies and other pollinators.",
+    "question_id": "COL-EVS-BIODIVERSITY-14",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Biodiversity",
@@ -737,7 +1032,12 @@
       "Choosing plants known to become invasive locally"
     ],
     "answer": "Local ecology, site conditions, and native-species suitability",
-    "explanation": "Planting plans should suit local conditions and avoid increasing invasive-species risks."
+    "explanation": "Planting plans should suit local conditions and avoid increasing invasive-species risks.",
+    "question_id": "COL-EVS-BIODIVERSITY-15",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -751,7 +1051,12 @@
       "A reusable cloth bag"
     ],
     "answer": "An unwanted mobile phone",
-    "explanation": "Electronics require suitable collection and recycling rather than ordinary mixed disposal."
+    "explanation": "Electronics require suitable collection and recycling rather than ordinary mixed disposal.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-07",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -765,7 +1070,12 @@
       "Littering in public spaces"
     ],
     "answer": "Preventing waste at the source",
-    "explanation": "Preventing waste avoids the impacts associated with producing and managing discarded materials."
+    "explanation": "Preventing waste avoids the impacts associated with producing and managing discarded materials.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-08",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -774,7 +1084,12 @@
     "question": "Separating recyclable materials from food waste can help waste processing.",
     "options": [],
     "answer": "True",
-    "explanation": "Segregation can reduce contamination and improve recovery where systems accept the materials."
+    "explanation": "Segregation can reduce contamination and improve recovery where systems accept the materials.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-09",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -783,7 +1098,12 @@
     "question": "Batteries should be placed in compost because they break down naturally with food scraps.",
     "options": [],
     "answer": "False",
-    "explanation": "Batteries need appropriate collection and handling and should not be composted."
+    "explanation": "Batteries need appropriate collection and handling and should not be composted.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-10",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -792,7 +1112,12 @@
     "question": "Recycling alone can eliminate the need to reduce unnecessary consumption.",
     "options": [],
     "answer": "False",
-    "explanation": "Reducing and reusing are also important because recycling has limits and impacts."
+    "explanation": "Reducing and reusing are also important because recycling has limits and impacts.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-11",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -806,7 +1131,12 @@
       "Encourage attendees to leave cups on the ground"
     ],
     "answer": "Introduce reusable cups with a return and washing system",
-    "explanation": "A managed reuse system can reduce single-use cup waste."
+    "explanation": "A managed reuse system can reduce single-use cup waste.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-12",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -820,7 +1150,12 @@
       "Throw the bin into a drain"
     ],
     "answer": "Improve labelled waste segregation and explain it to users",
-    "explanation": "Clear sorting guidance can reduce contamination of recyclable paper."
+    "explanation": "Clear sorting guidance can reduce contamination of recyclable paper.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-13",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -834,7 +1169,12 @@
       "Throw it into a lake"
     ],
     "answer": "Use an authorized e-waste or battery collection channel",
-    "explanation": "Electronics and batteries need suitable collection and treatment."
+    "explanation": "Electronics and batteries need suitable collection and treatment.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-14",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Waste Management",
@@ -848,7 +1188,12 @@
       "Stop recording quantities discarded"
     ],
     "answer": "Track leftovers and adjust purchasing and portion planning",
-    "explanation": "Tracking waste helps identify avoidable surplus and improve planning."
+    "explanation": "Tracking waste helps identify avoidable surplus and improve planning.",
+    "question_id": "COL-EVS-WASTE-MANAGEMENT-15",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -862,7 +1207,12 @@
       "Leave plastic bags near waterways"
     ],
     "answer": "Dispose of waste in appropriate bins",
-    "explanation": "Waste can be carried from storm drains into streams and other water bodies."
+    "explanation": "Waste can be carried from storm drains into streams and other water bodies.",
+    "question_id": "COL-EVS-POLLUTION-07",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -876,7 +1226,12 @@
       "A building's floor number"
     ],
     "answer": "Air Quality Index (AQI)",
-    "explanation": "AQI summarizes air-quality conditions using relevant pollutant measurements under a defined system."
+    "explanation": "AQI summarizes air-quality conditions using relevant pollutant measurements under a defined system.",
+    "question_id": "COL-EVS-POLLUTION-08",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -885,7 +1240,12 @@
     "question": "Some pollutants can enter rivers when rain washes waste and chemicals from land into drains.",
     "options": [],
     "answer": "True",
-    "explanation": "Runoff can carry pollutants into water bodies."
+    "explanation": "Runoff can carry pollutants into water bodies.",
+    "question_id": "COL-EVS-POLLUTION-09",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -894,7 +1254,12 @@
     "question": "If a river has no visible rubbish, its water must be safe to drink.",
     "options": [],
     "answer": "False",
-    "explanation": "Microbes and dissolved chemical contaminants may be invisible."
+    "explanation": "Microbes and dissolved chemical contaminants may be invisible.",
+    "question_id": "COL-EVS-POLLUTION-10",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -903,7 +1268,12 @@
     "question": "Reducing pollution at its source can prevent some environmental harm before it occurs.",
     "options": [],
     "answer": "True",
-    "explanation": "Source reduction can limit the release of harmful substances into the environment."
+    "explanation": "Source reduction can limit the release of harmful substances into the environment.",
+    "question_id": "COL-EVS-POLLUTION-11",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -917,7 +1287,12 @@
       "Burn the wrappers beside visitors"
     ],
     "answer": "Use available bins and encourage responsible disposal",
-    "explanation": "Proper disposal helps prevent litter and its spread by wind or water."
+    "explanation": "Proper disposal helps prevent litter and its spread by wind or water.",
+    "question_id": "COL-EVS-POLLUTION-12",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -931,7 +1306,12 @@
       "Dump household waste into the same outlet"
     ],
     "answer": "Avoid contact and report it to the appropriate authority",
-    "explanation": "Avoiding exposure and reporting suspected pollution is safer than direct investigation."
+    "explanation": "Avoiding exposure and reporting suspected pollution is safer than direct investigation.",
+    "question_id": "COL-EVS-POLLUTION-13",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -945,7 +1325,12 @@
       "Ignore local air-quality alerts"
     ],
     "answer": "Use local air-quality guidance to plan outdoor activities and investigate exposure-reduction measures",
-    "explanation": "Using air-quality information can support safer activity planning."
+    "explanation": "Using air-quality information can support safer activity planning.",
+    "question_id": "COL-EVS-POLLUTION-14",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Pollution",
@@ -959,7 +1344,12 @@
       "Remove all shoreline vegetation without assessment"
     ],
     "answer": "Reduce excess nutrient runoff from farms and developed areas",
-    "explanation": "Excess nutrients can contribute to eutrophication and algal blooms."
+    "explanation": "Excess nutrients can contribute to eutrophication and algal blooms.",
+    "question_id": "COL-EVS-POLLUTION-15",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -973,7 +1363,12 @@
       "A petrol engine"
     ],
     "answer": "Photovoltaic solar panels",
-    "explanation": "Photovoltaic cells convert light into electrical energy."
+    "explanation": "Photovoltaic cells convert light into electrical energy.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-07",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -987,7 +1382,12 @@
       "It removes all environmental trade-offs"
     ],
     "answer": "Their output patterns can complement one another",
-    "explanation": "Different sources may produce energy under different conditions, although planning and grid management remain important."
+    "explanation": "Different sources may produce energy under different conditions, although planning and grid management remain important.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-08",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -996,7 +1396,12 @@
     "question": "Solar panels can generate electricity without burning fuel during operation.",
     "options": [],
     "answer": "True",
-    "explanation": "Photovoltaic panels produce electricity from sunlight without on-site fuel combustion."
+    "explanation": "Photovoltaic panels produce electricity from sunlight without on-site fuel combustion.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-09",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -1005,7 +1410,12 @@
     "question": "Wind and solar output can vary with weather and time of day.",
     "options": [],
     "answer": "True",
-    "explanation": "Their output depends on conditions such as wind speed and available sunlight."
+    "explanation": "Their output depends on conditions such as wind speed and available sunlight.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-10",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -1014,7 +1424,12 @@
     "question": "A renewable energy project should be assessed for materials, land use, and end-of-life impacts as well as operation.",
     "options": [],
     "answer": "True",
-    "explanation": "Considering the full life cycle gives a more complete understanding of impacts."
+    "explanation": "Considering the full life cycle gives a more complete understanding of impacts.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-11",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -1028,7 +1443,12 @@
       "Remove all maintenance access"
     ],
     "answer": "Assess roof condition, energy demand, costs, and safety",
-    "explanation": "A feasibility assessment helps establish whether a system is appropriate and safe."
+    "explanation": "A feasibility assessment helps establish whether a system is appropriate and safe.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-12",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -1042,7 +1462,12 @@
       "Avoiding any assessment of local conditions"
     ],
     "answer": "A suitable mix of generation sources and storage or grid options",
-    "explanation": "Resource and demand assessment can help planners compare suitable energy-system options."
+    "explanation": "Resource and demand assessment can help planners compare suitable energy-system options.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-13",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -1056,7 +1481,12 @@
       "Ignore energy consumption"
     ],
     "answer": "Review energy use and improve efficiency where practical",
-    "explanation": "Reducing unnecessary consumption can lower energy demand before system sizing."
+    "explanation": "Reducing unnecessary consumption can lower energy demand before system sizing.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-14",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Renewable Energy",
@@ -1070,7 +1500,12 @@
       "Ignore local land and habitat conditions"
     ],
     "answer": "Assess ecological and community impacts and compare alternative sites",
-    "explanation": "Renewable energy projects still benefit from careful siting and impact assessment."
+    "explanation": "Renewable energy projects still benefit from careful siting and impact assessment.",
+    "question_id": "COL-EVS-RENEWABLE-ENERGY-15",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -1084,7 +1519,12 @@
       "A pipe with an uncontrolled leak"
     ],
     "answer": "A suitable low-flow tap aerator",
-    "explanation": "Appropriate aerators can reduce flow while maintaining useful tap performance."
+    "explanation": "Appropriate aerators can reduce flow while maintaining useful tap performance.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-07",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -1098,7 +1538,12 @@
       "The number of taps in a building"
     ],
     "answer": "Water used directly and indirectly to produce goods or services",
-    "explanation": "A water footprint considers water use across activities and supply chains, depending on the method used."
+    "explanation": "A water footprint considers water use across activities and supply chains, depending on the method used.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-08",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -1107,7 +1552,12 @@
     "question": "Fixing leaking pipes can reduce avoidable water loss.",
     "options": [],
     "answer": "True",
-    "explanation": "Repairing leaks can prevent continuous water loss."
+    "explanation": "Repairing leaks can prevent continuous water loss.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-09",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -1116,7 +1566,12 @@
     "question": "Rainwater should always be used for drinking without treatment or quality checks.",
     "options": [],
     "answer": "False",
-    "explanation": "Suitability depends on collection conditions, water quality, and appropriate treatment."
+    "explanation": "Suitability depends on collection conditions, water quality, and appropriate treatment.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-10",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -1125,7 +1580,12 @@
     "question": "Groundwater use that persistently exceeds recharge can reduce groundwater storage.",
     "options": [],
     "answer": "True",
-    "explanation": "Withdrawals above replenishment can cause groundwater levels to decline over time."
+    "explanation": "Withdrawals above replenishment can cause groundwater levels to decline over time.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-11",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -1139,7 +1599,12 @@
       "Leave more taps running"
     ],
     "answer": "Report and repair the leaks promptly",
-    "explanation": "Prompt repairs reduce avoidable water loss."
+    "explanation": "Prompt repairs reduce avoidable water loss.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-12",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -1153,7 +1618,12 @@
       "Water paved surfaces instead"
     ],
     "answer": "Use collected rainwater for suitable non-potable irrigation with safe system management",
-    "explanation": "Rainwater harvesting can substitute for some non-potable uses when managed appropriately."
+    "explanation": "Rainwater harvesting can substitute for some non-potable uses when managed appropriately.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-13",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -1167,7 +1637,12 @@
       "Ignore irrigation and sanitation use"
     ],
     "answer": "Measure consumption by area and inspect for leaks",
-    "explanation": "Measurement can identify high-use areas and opportunities for saving water."
+    "explanation": "Measurement can identify high-use areas and opportunities for saving water.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-14",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Water Conservation",
@@ -1181,7 +1656,12 @@
       "Assume groundwater supply is unlimited"
     ],
     "answer": "Assess extraction and recharge and improve water-use efficiency",
-    "explanation": "Monitoring and efficiency measures can help address withdrawals that exceed replenishment."
+    "explanation": "Monitoring and efficiency measures can help address withdrawals that exceed replenishment.",
+    "question_id": "COL-EVS-WATER-CONSERVATION-15",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -1195,7 +1675,12 @@
       "Taking multiple unnecessary trips"
     ],
     "answer": "Walking or cycling for suitable short trips",
-    "explanation": "Walking and cycling can reduce resource use and transport emissions for suitable journeys."
+    "explanation": "Walking and cycling can reduce resource use and transport emissions for suitable journeys.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-07",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -1209,7 +1694,12 @@
       "Assuming every trade-off is irrelevant"
     ],
     "answer": "Considering environmental, social, and economic effects together",
-    "explanation": "Sustainable development involves interconnected environmental, social, and economic considerations."
+    "explanation": "Sustainable development involves interconnected environmental, social, and economic considerations.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-08",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -1218,7 +1708,12 @@
     "question": "Repairing an item can sometimes extend its useful life and reduce waste.",
     "options": [],
     "answer": "True",
-    "explanation": "Repair can keep products in use longer and avoid some replacement purchases."
+    "explanation": "Repair can keep products in use longer and avoid some replacement purchases.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-09",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -1227,7 +1722,12 @@
     "question": "A sustainable decision should ignore how benefits and costs affect different groups of people.",
     "options": [],
     "answer": "False",
-    "explanation": "Social impacts and distributional effects matter in sustainability decisions."
+    "explanation": "Social impacts and distributional effects matter in sustainability decisions.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-10",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -1236,7 +1736,12 @@
     "question": "A product's full life-cycle impacts may include raw materials, manufacturing, transport, use, and disposal.",
     "options": [],
     "answer": "True",
-    "explanation": "Life-cycle thinking considers environmental impacts across multiple stages of a product's life."
+    "explanation": "Life-cycle thinking considers environmental impacts across multiple stages of a product's life.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-11",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -1250,7 +1755,12 @@
       "Encourage littering after events"
     ],
     "answer": "Offer reusable serviceware with a collection and washing plan",
-    "explanation": "A well-managed reuse system can reduce disposable waste."
+    "explanation": "A well-managed reuse system can reduce disposable waste.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-12",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "RECALL",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -1264,7 +1774,12 @@
       "Choose projects solely by appearance"
     ],
     "answer": "Measure energy, water, and waste use to identify high-impact actions",
-    "explanation": "Baseline measurements help prioritize practical improvements and track progress."
+    "explanation": "Baseline measurements help prioritize practical improvements and track progress.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-13",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -1278,7 +1793,12 @@
       "Promote unnecessary car trips"
     ],
     "answer": "Share practical walking, cycling, and public-transport options",
-    "explanation": "Accessible information can help people consider lower-impact travel options suited to their circumstances."
+    "explanation": "Accessible information can help people consider lower-impact travel options suited to their circumstances.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-14",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "APPLICATION",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   },
   {
     "topic": "Sustainable Development",
@@ -1292,6 +1812,11 @@
       "Assume wetlands have no ecological value"
     ],
     "answer": "Assess alternatives and environmental and social impacts before decisions",
-    "explanation": "Balanced planning examines trade-offs, alternatives, and impacts on people and ecosystems."
+    "explanation": "Balanced planning examines trade-offs, alternatives, and impacts on people and ecosystems.",
+    "question_id": "COL-EVS-SUSTAINABLE-DEVELOPMENT-15",
+    "learner_stage": "COLLEGE",
+    "cognitive_level": "ANALYSIS",
+    "editorial_status": "REVIEW_RECOMMENDED",
+    "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
   }
 ]
