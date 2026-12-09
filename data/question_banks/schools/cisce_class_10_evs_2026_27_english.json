@@ -1,0 +1,571 @@
+{
+  "question_bank_schema_version": "1.1",
+  "question_bank_id": "ECOQUIZ-CISCE-CLASS-10-EVS-2026-27-EN",
+  "catalog_id": "CISCE-CLASS-10-EVS-2026-27-EN",
+  "board_code": "CISCE",
+  "grade_code": "CLASS_10",
+  "academic_session": "2026-27",
+  "medium_of_instruction": "English",
+  "target_learner_stage": "SECONDARY",
+  "difficulty_guidance": [
+    "Medium",
+    "Hard"
+  ],
+  "question_bank_status": "DRAFT_REVIEW_REQUIRED",
+  "content_notice": "Original EcoQuiz practice drafts mapped to source-linked environmental topics. Automated structural checks do not replace educator review.",
+  "questions": [
+    {
+      "question_id": "CISCE10-EVS-TRIPLE_PLANETARY_CRISIS_LINKS-Q01",
+      "topic_id": "TRIPLE_PLANETARY_CRISIS_LINKS",
+      "topic": "Interlinkages Between the Triple Planetary Crisis",
+      "chapter_id": "CISCE10-EVS-TOPIC-01",
+      "chapter_number": null,
+      "chapter_title": "Topic 1 — Interlinkages Between the Triple Planetary Crisis",
+      "concept_id": "CRISIS_INTERCONNECTIONS",
+      "concept": "Crisis Interconnections",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which set represents the three linked planetary crises?",
+      "options": [
+        "Climate change, pollution and biodiversity loss",
+        "Soil, sunlight and tides",
+        "Roads, buildings and bridges",
+        "Wind, rain and gravity"
+      ],
+      "answer": "Climate change, pollution and biodiversity loss",
+      "explanation": "The resource material examines the links among these three crises.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "RECALL",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-TRIPLE_PLANETARY_CRISIS_LINKS-Q02",
+      "topic_id": "TRIPLE_PLANETARY_CRISIS_LINKS",
+      "topic": "Interlinkages Between the Triple Planetary Crisis",
+      "chapter_id": "CISCE10-EVS-TOPIC-01",
+      "chapter_number": null,
+      "chapter_title": "Topic 1 — Interlinkages Between the Triple Planetary Crisis",
+      "concept_id": "FOOD_WATER_SECURITY",
+      "concept": "Food and Water Security",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "The triple planetary crisis can affect food security, water security and livelihoods.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material lists food and water security and socio-economic effects.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-TRIPLE_PLANETARY_CRISIS_LINKS-Q03",
+      "topic_id": "TRIPLE_PLANETARY_CRISIS_LINKS",
+      "topic": "Interlinkages Between the Triple Planetary Crisis",
+      "chapter_id": "CISCE10-EVS-TOPIC-01",
+      "chapter_number": null,
+      "chapter_title": "Topic 1 — Interlinkages Between the Triple Planetary Crisis",
+      "concept_id": "SOCIOECONOMIC_IMPACTS",
+      "concept": "Socio-economic Impacts",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A flood damages crops, pollutes a local water source and displaces families. Why should the response be coordinated?",
+      "options": [
+        "The event creates connected environmental and socio-economic effects",
+        "Each effect is completely unrelated",
+        "Only the road surface matters",
+        "The effects end when rainfall stops"
+      ],
+      "answer": "The event creates connected environmental and socio-economic effects",
+      "explanation": "Environmental crises can have connected effects on ecosystems, food, water and communities.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-ENVIRONMENTAL_POLLUTION-Q01",
+      "topic_id": "ENVIRONMENTAL_POLLUTION",
+      "topic": "Addressing Environmental Pollution",
+      "chapter_id": "CISCE10-EVS-TOPIC-02",
+      "chapter_number": null,
+      "chapter_title": "Topic 2 — Addressing Environmental Pollution",
+      "concept_id": "POLLUTION_PREVENTION",
+      "concept": "Pollution Prevention",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which action is an example of preventing pollution at source?",
+      "options": [
+        "Treating or controlling an industrial discharge before it enters a river",
+        "Dumping waste into a storm drain",
+        "Burning mixed plastic in an open area",
+        "Leaving chemical containers beside a stream"
+      ],
+      "answer": "Treating or controlling an industrial discharge before it enters a river",
+      "explanation": "Pollution prevention and control address sources before contaminants spread.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-ENVIRONMENTAL_POLLUTION-Q02",
+      "topic_id": "ENVIRONMENTAL_POLLUTION",
+      "topic": "Addressing Environmental Pollution",
+      "chapter_id": "CISCE10-EVS-TOPIC-02",
+      "chapter_number": null,
+      "chapter_title": "Topic 2 — Addressing Environmental Pollution",
+      "concept_id": "WASTE_PLASTIC_POLLUTION",
+      "concept": "Waste and Plastic Pollution",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Plastic waste can contribute to pollution in rivers and oceans.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material includes waste and plastic pollution among environmental concerns.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-ENVIRONMENTAL_POLLUTION-Q03",
+      "topic_id": "ENVIRONMENTAL_POLLUTION",
+      "topic": "Addressing Environmental Pollution",
+      "chapter_id": "CISCE10-EVS-TOPIC-02",
+      "chapter_number": null,
+      "chapter_title": "Topic 2 — Addressing Environmental Pollution",
+      "concept_id": "AIR_WATER_POLLUTION",
+      "concept": "Air and Water Pollution",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A neighbourhood has repeated open dumping near a lake. What combined response is appropriate?",
+      "options": [
+        "Improve waste collection, prevent dumping and monitor effects on water and land",
+        "Move the dumping area closer to the lake",
+        "Cover waste with soil without assessing hazards",
+        "Ignore the site if it is out of sight"
+      ],
+      "answer": "Improve waste collection, prevent dumping and monitor effects on water and land",
+      "explanation": "The topic covers pollution and practical prevention and response measures.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-BIODIVERSITY_LOSS-Q01",
+      "topic_id": "BIODIVERSITY_LOSS",
+      "topic": "Addressing Biodiversity Loss",
+      "chapter_id": "CISCE10-EVS-TOPIC-03",
+      "chapter_number": null,
+      "chapter_title": "Topic 3 — Addressing Biodiversity Loss",
+      "concept_id": "BIODIVERSITY_CONSERVATION",
+      "concept": "Biodiversity Conservation",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which action is most directly aimed at reducing habitat-related biodiversity loss?",
+      "options": [
+        "Protecting and restoring connected native habitats",
+        "Increasing fragmentation of natural areas",
+        "Introducing non-native species without assessment",
+        "Removing all vegetation along rivers"
+      ],
+      "answer": "Protecting and restoring connected native habitats",
+      "explanation": "Habitat protection and restoration can support species and ecosystem integrity.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-BIODIVERSITY_LOSS-Q02",
+      "topic_id": "BIODIVERSITY_LOSS",
+      "topic": "Addressing Biodiversity Loss",
+      "chapter_id": "CISCE10-EVS-TOPIC-03",
+      "chapter_number": null,
+      "chapter_title": "Topic 3 — Addressing Biodiversity Loss",
+      "concept_id": "BIODIVERSITY_DRIVERS",
+      "concept": "Drivers of Biodiversity Loss",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Biodiversity loss can reduce the resilience and functioning of ecosystems.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material treats biodiversity loss as a major planetary crisis.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-BIODIVERSITY_LOSS-Q03",
+      "topic_id": "BIODIVERSITY_LOSS",
+      "topic": "Addressing Biodiversity Loss",
+      "chapter_id": "CISCE10-EVS-TOPIC-03",
+      "chapter_number": null,
+      "chapter_title": "Topic 3 — Addressing Biodiversity Loss",
+      "concept_id": "NATURE_BASED_SOLUTIONS",
+      "concept": "Nature-based Solutions",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A wetland is proposed for conversion to a commercial site. Which evidence is most important for decision-making?",
+      "options": [
+        "Biodiversity, ecosystem function and community-use assessments",
+        "Only the land sale price",
+        "Only the number of construction workers",
+        "Only the distance to a bus stop"
+      ],
+      "answer": "Biodiversity, ecosystem function and community-use assessments",
+      "explanation": "Assessment should consider ecological and social value before habitat conversion.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-CLIMATE_CHANGE-Q01",
+      "topic_id": "CLIMATE_CHANGE",
+      "topic": "Addressing Climate Change",
+      "chapter_id": "CISCE10-EVS-TOPIC-04",
+      "chapter_number": null,
+      "chapter_title": "Topic 4 — Addressing Climate Change",
+      "concept_id": "CLIMATE_MITIGATION",
+      "concept": "Climate Mitigation",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which action is an example of climate mitigation?",
+      "options": [
+        "Reducing greenhouse-gas emissions through cleaner energy and efficiency",
+        "Moving people after a flood without reducing future risk",
+        "Measuring rainfall only",
+        "Increasing unnecessary fuel use"
+      ],
+      "answer": "Reducing greenhouse-gas emissions through cleaner energy and efficiency",
+      "explanation": "Mitigation addresses the causes of climate change by reducing emissions or increasing removals.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-CLIMATE_CHANGE-Q02",
+      "topic_id": "CLIMATE_CHANGE",
+      "topic": "Addressing Climate Change",
+      "chapter_id": "CISCE10-EVS-TOPIC-04",
+      "chapter_number": null,
+      "chapter_title": "Topic 4 — Addressing Climate Change",
+      "concept_id": "CLIMATE_ADAPTATION",
+      "concept": "Climate Adaptation",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Climate adaptation includes measures that help communities prepare for climate impacts.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Adaptation and resilience actions are part of the Class X topic.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-CLIMATE_CHANGE-Q03",
+      "topic_id": "CLIMATE_CHANGE",
+      "topic": "Addressing Climate Change",
+      "chapter_id": "CISCE10-EVS-TOPIC-04",
+      "chapter_number": null,
+      "chapter_title": "Topic 4 — Addressing Climate Change",
+      "concept_id": "CLIMATE_IMPACTS",
+      "concept": "Climate Impacts",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A coastal settlement faces increasing flood risk. Which plan best supports adaptation?",
+      "options": [
+        "Improve risk-informed planning, early warning and resilient infrastructure",
+        "Ignore hazard maps",
+        "Build critical facilities in the highest-risk zone without safeguards",
+        "Remove all coastal vegetation"
+      ],
+      "answer": "Improve risk-informed planning, early warning and resilient infrastructure",
+      "explanation": "The resource material includes disaster preparedness, early warning and resilient infrastructure.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-SOCIAL_ECONOMIC_SYSTEMS-Q01",
+      "topic_id": "SOCIAL_ECONOMIC_SYSTEMS",
+      "topic": "Redesigning Social and Economic Systems",
+      "chapter_id": "CISCE10-EVS-TOPIC-05",
+      "chapter_number": null,
+      "chapter_title": "Topic 5 — Redesigning Social and Economic Systems",
+      "concept_id": "CIRCULAR_ECONOMY",
+      "concept": "Circular Economy",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "What is a defining idea of a circular economy?",
+      "options": [
+        "Keeping products and materials in use and reducing waste",
+        "Using materials once and discarding them immediately",
+        "Increasing extraction regardless of need",
+        "Preventing product repair"
+      ],
+      "answer": "Keeping products and materials in use and reducing waste",
+      "explanation": "Circular-economy approaches aim to reduce waste and keep resources in use.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-SOCIAL_ECONOMIC_SYSTEMS-Q02",
+      "topic_id": "SOCIAL_ECONOMIC_SYSTEMS",
+      "topic": "Redesigning Social and Economic Systems",
+      "chapter_id": "CISCE10-EVS-TOPIC-05",
+      "chapter_number": null,
+      "chapter_title": "Topic 5 — Redesigning Social and Economic Systems",
+      "concept_id": "SUSTAINABLE_CITIES",
+      "concept": "Sustainable Cities",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "City planning can influence resource use, waste generation and environmental quality.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material discusses redesigning social and economic systems, including sustainable cities.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-SOCIAL_ECONOMIC_SYSTEMS-Q03",
+      "topic_id": "SOCIAL_ECONOMIC_SYSTEMS",
+      "topic": "Redesigning Social and Economic Systems",
+      "chapter_id": "CISCE10-EVS-TOPIC-05",
+      "chapter_number": null,
+      "chapter_title": "Topic 5 — Redesigning Social and Economic Systems",
+      "concept_id": "SUSTAINABLE_AGRICULTURE",
+      "concept": "Sustainable Agriculture",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A city wants to reduce waste while supporting livelihoods. Which approach is strongest?",
+      "options": [
+        "Design a circular system that supports repair, reuse, recycling and fair participation",
+        "Send all waste to an unmanaged site",
+        "Ban repair businesses",
+        "Focus only on increasing packaging"
+      ],
+      "answer": "Design a circular system that supports repair, reuse, recycling and fair participation",
+      "explanation": "The topic connects economic systems with resource efficiency and sustainability.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-SUSTAINABLE_INNOVATIONS-Q01",
+      "topic_id": "SUSTAINABLE_INNOVATIONS",
+      "topic": "Sustainable Practices and Innovations",
+      "chapter_id": "CISCE10-EVS-TOPIC-06",
+      "chapter_number": null,
+      "chapter_title": "Topic 6 — Sustainable Practices and Innovations",
+      "concept_id": "SUSTAINABLE_INNOVATION",
+      "concept": "Sustainable Innovation",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which is an example of a nature-based solution?",
+      "options": [
+        "Restoring wetlands to support water regulation and habitat",
+        "Replacing every green space with concrete",
+        "Dumping waste into a forest",
+        "Removing streamside vegetation"
+      ],
+      "answer": "Restoring wetlands to support water regulation and habitat",
+      "explanation": "Nature-based solutions use or restore natural processes to address societal challenges.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-SUSTAINABLE_INNOVATIONS-Q02",
+      "topic_id": "SUSTAINABLE_INNOVATIONS",
+      "topic": "Sustainable Practices and Innovations",
+      "chapter_id": "CISCE10-EVS-TOPIC-06",
+      "chapter_number": null,
+      "chapter_title": "Topic 6 — Sustainable Practices and Innovations",
+      "concept_id": "COMMUNITY_ACTION",
+      "concept": "Community Initiatives",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Community initiatives can contribute to local environmental improvement.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material includes local action, youth engagement and community initiatives.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-SUSTAINABLE_INNOVATIONS-Q03",
+      "topic_id": "SUSTAINABLE_INNOVATIONS",
+      "topic": "Sustainable Practices and Innovations",
+      "chapter_id": "CISCE10-EVS-TOPIC-06",
+      "chapter_number": null,
+      "chapter_title": "Topic 6 — Sustainable Practices and Innovations",
+      "concept_id": "TRADITIONAL_KNOWLEDGE",
+      "concept": "Traditional Knowledge",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A village wants to reduce local heat and improve biodiversity. Which option should be assessed?",
+      "options": [
+        "Native tree cover and other locally suitable nature-based measures",
+        "More bare paved surfaces without shade",
+        "Removing all vegetation beside streams",
+        "Burning organic waste openly"
+      ],
+      "answer": "Native tree cover and other locally suitable nature-based measures",
+      "explanation": "Locally appropriate nature-based actions can address more than one environmental challenge.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-GREEN_SKILLS-Q01",
+      "topic_id": "GREEN_SKILLS",
+      "topic": "Green Skills Development",
+      "chapter_id": "CISCE10-EVS-TOPIC-07",
+      "chapter_number": null,
+      "chapter_title": "Topic 7 — Green Skills Development",
+      "concept_id": "GREEN_SKILLS",
+      "concept": "Green Skills",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which skill is useful when planning a school environmental improvement project?",
+      "options": [
+        "Collecting data and evaluating possible actions",
+        "Guessing results without evidence",
+        "Avoiding teamwork",
+        "Ignoring feedback"
+      ],
+      "answer": "Collecting data and evaluating possible actions",
+      "explanation": "Environmental work benefits from observation, data gathering and practical planning.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-GREEN_SKILLS-Q02",
+      "topic_id": "GREEN_SKILLS",
+      "topic": "Green Skills Development",
+      "chapter_id": "CISCE10-EVS-TOPIC-07",
+      "chapter_number": null,
+      "chapter_title": "Topic 7 — Green Skills Development",
+      "concept_id": "SUSTAINABLE_HABITS",
+      "concept": "Sustainable Habits",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Sustainable habits can be applied in everyday life.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material includes sustainable habits and green skills in practice.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE10-EVS-GREEN_SKILLS-Q03",
+      "topic_id": "GREEN_SKILLS",
+      "topic": "Green Skills Development",
+      "chapter_id": "CISCE10-EVS-TOPIC-07",
+      "chapter_number": null,
+      "chapter_title": "Topic 7 — Green Skills Development",
+      "concept_id": "ENVIRONMENTAL_AWARENESS",
+      "concept": "Environmental Awareness",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A student group reports that its campus waste campaign worked. What evidence would make the claim stronger?",
+      "options": [
+        "Compare measured waste quantities before and after the campaign",
+        "Use only photographs of the launch event",
+        "Count social media likes only",
+        "Assume success without checking results"
+      ],
+      "answer": "Compare measured waste quantities before and after the campaign",
+      "explanation": "Monitoring and evaluation help show whether an environmental action produced measurable improvements.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    }
+  ]
+}

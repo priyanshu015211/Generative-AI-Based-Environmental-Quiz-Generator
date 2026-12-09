@@ -1,0 +1,413 @@
+{
+  "question_bank_schema_version": "1.1",
+  "question_bank_id": "ECOQUIZ-CBSE-CLASS-9-EVS-2026-27-EN",
+  "catalog_id": "CBSE-CLASS-9-EVS-2026-27-EN",
+  "board_code": "CBSE",
+  "grade_code": "CLASS_9",
+  "academic_session": "2026-27",
+  "medium_of_instruction": "English",
+  "target_learner_stage": "SECONDARY",
+  "difficulty_guidance": [
+    "Medium",
+    "Hard"
+  ],
+  "question_bank_status": "DRAFT_REVIEW_REQUIRED",
+  "content_notice": "Original EcoQuiz practice drafts mapped to source-linked environmental topics. Automated structural checks do not replace educator review.",
+  "questions": [
+    {
+      "question_id": "CBSE9-EVS-ORGANISMS_ECOSYSTEMS-Q01",
+      "topic_id": "ORGANISMS_ECOSYSTEMS",
+      "topic": "Organisms and Ecosystems",
+      "chapter_id": "CBSE9-SCI-CG4",
+      "chapter_number": null,
+      "chapter_title": "CG 4 — Organisms and their Environment",
+      "concept_id": "ECOSYSTEM_LEVELS",
+      "concept": "Ecosystems and Biomes",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which statement best describes an ecosystem?",
+      "options": [
+        "A system where organisms interact with one another and with non-living surroundings",
+        "A place containing only animals",
+        "A collection of rocks with no living organisms",
+        "A place where only one species can live"
+      ],
+      "answer": "A system where organisms interact with one another and with non-living surroundings",
+      "explanation": "An ecosystem includes interacting organisms and physical conditions.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-ORGANISMS_ECOSYSTEMS-Q02",
+      "topic_id": "ORGANISMS_ECOSYSTEMS",
+      "topic": "Organisms and Ecosystems",
+      "chapter_id": "CBSE9-SCI-CG4",
+      "chapter_number": null,
+      "chapter_title": "CG 4 — Organisms and their Environment",
+      "concept_id": "ORGANISM_ENVIRONMENT",
+      "concept": "Organism–Environment Links",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Organisms and their environment can influence one another.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Interactions between organisms and environmental conditions are part of ecological organisation.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-ORGANISMS_ECOSYSTEMS-Q03",
+      "topic_id": "ORGANISMS_ECOSYSTEMS",
+      "topic": "Organisms and Ecosystems",
+      "chapter_id": "CBSE9-SCI-CG4",
+      "chapter_number": null,
+      "chapter_title": "CG 4 — Organisms and their Environment",
+      "concept_id": "ECOLOGICAL_ROLES",
+      "concept": "Ecological Roles",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A wetland area is drained and replaced with a paved site. Which environmental change should be assessed first?",
+      "options": [
+        "Changes to habitat and ecosystem functions",
+        "Only the new paint colour",
+        "Whether the pavement is smooth",
+        "The number of road signs"
+      ],
+      "answer": "Changes to habitat and ecosystem functions",
+      "explanation": "The change may affect organisms, habitat and ecological processes.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-EARTH_SPHERES-Q01",
+      "topic_id": "EARTH_SPHERES",
+      "topic": "Earth’s Interconnected Spheres",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "EARTH_SPHERES",
+      "concept": "Earth Spheres",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which set contains Earth system spheres named in the CBSE learning content?",
+      "options": [
+        "Biosphere, geosphere, hydrosphere, cryosphere and atmosphere",
+        "Only oceans and deserts",
+        "Only plants and animals",
+        "Only mountains and rivers"
+      ],
+      "answer": "Biosphere, geosphere, hydrosphere, cryosphere and atmosphere",
+      "explanation": "The curriculum names these five interacting spheres.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-EARTH_SPHERES-Q02",
+      "topic_id": "EARTH_SPHERES",
+      "topic": "Earth’s Interconnected Spheres",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "SYSTEM_INTERACTIONS",
+      "concept": "Earth System Interactions",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "A change in one Earth sphere can affect other spheres.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Earth is described as an interconnected system.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-EARTH_SPHERES-Q03",
+      "topic_id": "EARTH_SPHERES",
+      "topic": "Earth’s Interconnected Spheres",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "HUMAN_IMPACT_EARTH",
+      "concept": "Human Impact on Earth Systems",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A long dry period reduces water in a lake. Which linked Earth system components may be affected?",
+      "options": [
+        "Hydrosphere and the organisms that depend on it",
+        "Only the colour of nearby rocks",
+        "Only the length of roads",
+        "No other component"
+      ],
+      "answer": "Hydrosphere and the organisms that depend on it",
+      "explanation": "Water availability can affect habitats and the organisms in the biosphere.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-BIOGEOCHEMICAL_CYCLES-Q01",
+      "topic_id": "BIOGEOCHEMICAL_CYCLES",
+      "topic": "Biogeochemical Cycles",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "WATER_CYCLE",
+      "concept": "Water Cycle",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which process returns water vapour from plant leaves to the atmosphere?",
+      "options": [
+        "Transpiration",
+        "Combustion of metal",
+        "Magnetic attraction",
+        "Rock crystallisation"
+      ],
+      "answer": "Transpiration",
+      "explanation": "Transpiration is one process involved in the movement of water through the environment.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-BIOGEOCHEMICAL_CYCLES-Q02",
+      "topic_id": "BIOGEOCHEMICAL_CYCLES",
+      "topic": "Biogeochemical Cycles",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "CARBON_CYCLE",
+      "concept": "Carbon Cycle",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Carbon can move between living organisms and non-living parts of the environment.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The carbon cycle transfers carbon between biotic and abiotic environments.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-BIOGEOCHEMICAL_CYCLES-Q03",
+      "topic_id": "BIOGEOCHEMICAL_CYCLES",
+      "topic": "Biogeochemical Cycles",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "CARBON_CYCLE",
+      "concept": "Carbon Cycle",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A forest is cleared and burned. Which biogeochemical-cycle effect should be considered?",
+      "options": [
+        "Changes to carbon storage and movement between vegetation, soil and air",
+        "Only a change in the shape of leaves",
+        "No effect on any environmental cycle",
+        "Only a change in moonlight"
+      ],
+      "answer": "Changes to carbon storage and movement between vegetation, soil and air",
+      "explanation": "Removing and burning vegetation changes carbon stored in biomass and released to the atmosphere.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-SOLAR_ENERGY_CLIMATE-Q01",
+      "topic_id": "SOLAR_ENERGY_CLIMATE",
+      "topic": "Solar Energy, Heating and Climate",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "DIFFERENTIAL_HEATING",
+      "concept": "Differential Heating",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Unequal heating of Earth’s surface can help create which phenomenon?",
+      "options": [
+        "Air movement and local breezes",
+        "The disappearance of gravity",
+        "The stopping of the water cycle",
+        "The formation of new minerals overnight"
+      ],
+      "answer": "Air movement and local breezes",
+      "explanation": "Differential heating can drive air movement and phenomena such as land and sea breezes.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-SOLAR_ENERGY_CLIMATE-Q02",
+      "topic_id": "SOLAR_ENERGY_CLIMATE",
+      "topic": "Solar Energy, Heating and Climate",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "ATMOSPHERE_CLIMATE",
+      "concept": "Atmosphere and Climate",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "The atmosphere influences weather and climate on Earth.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The curriculum links atmospheric processes with weather and climate.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-SOLAR_ENERGY_CLIMATE-Q03",
+      "topic_id": "SOLAR_ENERGY_CLIMATE",
+      "topic": "Solar Energy, Heating and Climate",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "DIFFERENTIAL_HEATING",
+      "concept": "Differential Heating",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A coastal town experiences a daytime sea breeze. Which mechanism best explains it?",
+      "options": [
+        "Land and water heat at different rates, creating pressure differences",
+        "The ocean has no effect on nearby air",
+        "The Moon directly heats the shoreline",
+        "The soil stops solar radiation"
+      ],
+      "answer": "Land and water heat at different rates, creating pressure differences",
+      "explanation": "Differential heating between land and water can produce local breezes.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-HUMAN_ENVIRONMENTAL_IMPACT-Q01",
+      "topic_id": "HUMAN_ENVIRONMENTAL_IMPACT",
+      "topic": "Human Impact on the Environment",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "ENVIRONMENTAL_CHANGE",
+      "concept": "Environmental Change",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which action is an example of considering human impact on Earth systems?",
+      "options": [
+        "Assessing how resource use affects water, land and living systems",
+        "Ignoring changes to natural resources",
+        "Measuring only the colour of buildings",
+        "Removing all environmental observations"
+      ],
+      "answer": "Assessing how resource use affects water, land and living systems",
+      "explanation": "The learning content asks students to identify human impacts on Earth systems.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-HUMAN_ENVIRONMENTAL_IMPACT-Q02",
+      "topic_id": "HUMAN_ENVIRONMENTAL_IMPACT",
+      "topic": "Human Impact on the Environment",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "RESOURCE_PRESSURE",
+      "concept": "Resource Pressure",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Human activities can influence the components and processes of Earth systems.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The CBSE Science learning outcomes explicitly include human impact on Earth systems.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE9-EVS-HUMAN_ENVIRONMENTAL_IMPACT-Q03",
+      "topic_id": "HUMAN_ENVIRONMENTAL_IMPACT",
+      "topic": "Human Impact on the Environment",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "concept_id": "RESOURCE_PRESSURE",
+      "concept": "Resource Pressure",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A town plans to remove vegetation near a stream for construction. What should planners examine?",
+      "options": [
+        "Possible effects on habitat, soil, water flow and nearby organisms",
+        "Only the number of construction vehicles",
+        "Only the building colour",
+        "Whether the stream name is short"
+      ],
+      "answer": "Possible effects on habitat, soil, water flow and nearby organisms",
+      "explanation": "Assessing connected Earth system impacts is more appropriate than considering only the construction activity.",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    }
+  ]
+}

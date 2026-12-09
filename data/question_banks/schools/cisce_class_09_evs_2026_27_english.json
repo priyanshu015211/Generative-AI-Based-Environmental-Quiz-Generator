@@ -1,0 +1,650 @@
+{
+  "question_bank_schema_version": "1.1",
+  "question_bank_id": "ECOQUIZ-CISCE-CLASS-9-EVS-2026-27-EN",
+  "catalog_id": "CISCE-CLASS-9-EVS-2026-27-EN",
+  "board_code": "CISCE",
+  "grade_code": "CLASS_9",
+  "academic_session": "2026-27",
+  "medium_of_instruction": "English",
+  "target_learner_stage": "SECONDARY",
+  "difficulty_guidance": [
+    "Medium",
+    "Hard"
+  ],
+  "question_bank_status": "DRAFT_REVIEW_REQUIRED",
+  "content_notice": "Original EcoQuiz practice drafts mapped to source-linked environmental topics. Automated structural checks do not replace educator review.",
+  "questions": [
+    {
+      "question_id": "CISCE9-EVS-OUR_PLANET_EARTH-Q01",
+      "topic_id": "OUR_PLANET_EARTH",
+      "topic": "Our Planet Earth",
+      "chapter_id": "CISCE9-EVS-TOPIC-01",
+      "chapter_number": null,
+      "chapter_title": "Topic 1 — Our Planet Earth",
+      "concept_id": "EARTH_COMPONENTS",
+      "concept": "Earth Components",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which Earth sphere includes rivers, lakes and oceans?",
+      "options": [
+        "Hydrosphere",
+        "Lithosphere",
+        "Cryosphere",
+        "Atmosphere"
+      ],
+      "answer": "Hydrosphere",
+      "explanation": "The hydrosphere includes water on and beneath Earth’s surface.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "RECALL",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-OUR_PLANET_EARTH-Q02",
+      "topic_id": "OUR_PLANET_EARTH",
+      "topic": "Our Planet Earth",
+      "chapter_id": "CISCE9-EVS-TOPIC-01",
+      "chapter_number": null,
+      "chapter_title": "Topic 1 — Our Planet Earth",
+      "concept_id": "BIO_ABIOTIC",
+      "concept": "Biotic and Abiotic Components",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Living organisms are part of the biosphere.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The biosphere includes living organisms and the regions where life exists.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-OUR_PLANET_EARTH-Q03",
+      "topic_id": "OUR_PLANET_EARTH",
+      "topic": "Our Planet Earth",
+      "chapter_id": "CISCE9-EVS-TOPIC-01",
+      "chapter_number": null,
+      "chapter_title": "Topic 1 — Our Planet Earth",
+      "concept_id": "NATURAL_CYCLES",
+      "concept": "Natural Cycles",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A forest is cleared on a hillside. Which linked environmental effects should be investigated?",
+      "options": [
+        "Changes to habitat, soil stability and water movement",
+        "Only the colour of the tree stumps",
+        "Only the number of nearby buildings",
+        "No changes beyond the forest boundary"
+      ],
+      "answer": "Changes to habitat, soil stability and water movement",
+      "explanation": "The topic emphasises interactions among Earth components and human-environment relationships.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-DIVERSITY_OF_LIFE-Q01",
+      "topic_id": "DIVERSITY_OF_LIFE",
+      "topic": "Diversity of Life",
+      "chapter_id": "CISCE9-EVS-TOPIC-02",
+      "chapter_number": null,
+      "chapter_title": "Topic 2 — Diversity of Life",
+      "concept_id": "ECOSYSTEM_SERVICES",
+      "concept": "Ecosystem Services",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which is an example of a regulating ecosystem service?",
+      "options": [
+        "Wetlands helping to reduce flood impacts",
+        "A plastic bag being manufactured",
+        "A road being widened",
+        "A machine using electricity"
+      ],
+      "answer": "Wetlands helping to reduce flood impacts",
+      "explanation": "Regulating services include processes that help moderate environmental conditions.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-DIVERSITY_OF_LIFE-Q02",
+      "topic_id": "DIVERSITY_OF_LIFE",
+      "topic": "Diversity of Life",
+      "chapter_id": "CISCE9-EVS-TOPIC-02",
+      "chapter_number": null,
+      "chapter_title": "Topic 2 — Diversity of Life",
+      "concept_id": "CARRYING_CAPACITY",
+      "concept": "Carrying Capacity",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Carrying capacity describes the level of population or activity an ecosystem can support without damaging its balance.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The CISCE resource material introduces carrying capacity and threshold levels.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-DIVERSITY_OF_LIFE-Q03",
+      "topic_id": "DIVERSITY_OF_LIFE",
+      "topic": "Diversity of Life",
+      "chapter_id": "CISCE9-EVS-TOPIC-02",
+      "chapter_number": null,
+      "chapter_title": "Topic 2 — Diversity of Life",
+      "concept_id": "ECOSYSTEM_SERVICES",
+      "concept": "Ecosystem Services",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A lake receives more nutrient pollution and algae spread rapidly. Which ecosystem service may be affected?",
+      "options": [
+        "Water purification and habitat support",
+        "The colour of nearby road signs",
+        "The speed of passing vehicles",
+        "The number of city buildings"
+      ],
+      "answer": "Water purification and habitat support",
+      "explanation": "Pollution can affect ecosystem functions and the services people rely on.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-INDIA_ENVIRONMENTAL_HERITAGE-Q01",
+      "topic_id": "INDIA_ENVIRONMENTAL_HERITAGE",
+      "topic": "India’s Environmental Heritage",
+      "chapter_id": "CISCE9-EVS-TOPIC-03",
+      "chapter_number": null,
+      "chapter_title": "Topic 3 — India’s Environmental Heritage",
+      "concept_id": "AGRICULTURAL_DIVERSITY",
+      "concept": "Agricultural Diversity",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Why is agricultural diversity important to environmental resilience?",
+      "options": [
+        "Different crops and livestock can be suited to different local conditions",
+        "It requires every region to grow only one crop",
+        "It removes the need to conserve soil",
+        "It prevents all weather variation"
+      ],
+      "answer": "Different crops and livestock can be suited to different local conditions",
+      "explanation": "The resource material links agricultural diversity with local livelihoods and resilience.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-INDIA_ENVIRONMENTAL_HERITAGE-Q02",
+      "topic_id": "INDIA_ENVIRONMENTAL_HERITAGE",
+      "topic": "India’s Environmental Heritage",
+      "chapter_id": "CISCE9-EVS-TOPIC-03",
+      "chapter_number": null,
+      "chapter_title": "Topic 3 — India’s Environmental Heritage",
+      "concept_id": "BIOCULTURAL_DIVERSITY",
+      "concept": "Bio-cultural Diversity",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Cultural practices and livelihoods can be connected with local biodiversity and climate.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material discusses cultural connections with climate and biodiversity.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-INDIA_ENVIRONMENTAL_HERITAGE-Q03",
+      "topic_id": "INDIA_ENVIRONMENTAL_HERITAGE",
+      "topic": "India’s Environmental Heritage",
+      "chapter_id": "CISCE9-EVS-TOPIC-03",
+      "chapter_number": null,
+      "chapter_title": "Topic 3 — India’s Environmental Heritage",
+      "concept_id": "TRADITIONAL_WATER_PRACTICES",
+      "concept": "Traditional Environmental Practices",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A village is documenting a traditional water-harvesting practice. What should the study record?",
+      "options": [
+        "How the practice works, local conditions and how it supports water use",
+        "Only the age of the village signboard",
+        "Only the colour of storage tanks",
+        "The number of vehicles in the village"
+      ],
+      "answer": "How the practice works, local conditions and how it supports water use",
+      "explanation": "The topic connects traditional knowledge with water conservation and environmental heritage.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-NEED_TO_GREED-Q01",
+      "topic_id": "NEED_TO_GREED",
+      "topic": "Need to Greed: Trajectory of Human Development",
+      "chapter_id": "CISCE9-EVS-TOPIC-04",
+      "chapter_number": null,
+      "chapter_title": "Topic 4 — Need to Greed: Trajectory of Human Development",
+      "concept_id": "URBANISATION",
+      "concept": "Urbanisation",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which activity is most directly associated with urbanisation?",
+      "options": [
+        "Expansion of towns and cities",
+        "Formation of clouds",
+        "Natural pollination",
+        "Rock weathering only"
+      ],
+      "answer": "Expansion of towns and cities",
+      "explanation": "Urbanisation describes the growth and expansion of urban areas.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "RECALL",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-NEED_TO_GREED-Q02",
+      "topic_id": "NEED_TO_GREED",
+      "topic": "Need to Greed: Trajectory of Human Development",
+      "chapter_id": "CISCE9-EVS-TOPIC-04",
+      "chapter_number": null,
+      "chapter_title": "Topic 4 — Need to Greed: Trajectory of Human Development",
+      "concept_id": "INDUSTRIALISATION",
+      "concept": "Industrialisation",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Industrialisation and urbanisation can change how people use land, water and other resources.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material examines the trajectory of human development and its environmental effects.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-NEED_TO_GREED-Q03",
+      "topic_id": "NEED_TO_GREED",
+      "topic": "Need to Greed: Trajectory of Human Development",
+      "chapter_id": "CISCE9-EVS-TOPIC-04",
+      "chapter_number": null,
+      "chapter_title": "Topic 4 — Need to Greed: Trajectory of Human Development",
+      "concept_id": "RESOURCE_EXPLORATION",
+      "concept": "Resource Exploration",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A proposed mine may affect a forest and nearby settlements. What assessment is appropriate?",
+      "options": [
+        "Review resource benefits alongside ecological and community impacts",
+        "Approve it without collecting information",
+        "Consider only the distance to the nearest road",
+        "Ignore water and land effects"
+      ],
+      "answer": "Review resource benefits alongside ecological and community impacts",
+      "explanation": "Resource exploration should be considered in the context of environmental and social impacts.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-UNSUSTAINABLE_DEVELOPMENT-Q01",
+      "topic_id": "UNSUSTAINABLE_DEVELOPMENT",
+      "topic": "Consequences of Unsustainable Development",
+      "chapter_id": "CISCE9-EVS-TOPIC-05",
+      "chapter_number": null,
+      "chapter_title": "Topic 5 — Consequences of Unsustainable Development",
+      "concept_id": "ENVIRONMENTAL_DEGRADATION",
+      "concept": "Environmental Degradation",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which result can follow from unsustainable resource use?",
+      "options": [
+        "Environmental degradation and pressure on livelihoods",
+        "Automatic restoration of all habitats",
+        "Permanent improvement in air and water quality",
+        "No effect on communities"
+      ],
+      "answer": "Environmental degradation and pressure on livelihoods",
+      "explanation": "Unsustainable development can create environmental, social and economic consequences.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-UNSUSTAINABLE_DEVELOPMENT-Q02",
+      "topic_id": "UNSUSTAINABLE_DEVELOPMENT",
+      "topic": "Consequences of Unsustainable Development",
+      "chapter_id": "CISCE9-EVS-TOPIC-05",
+      "chapter_number": null,
+      "chapter_title": "Topic 5 — Consequences of Unsustainable Development",
+      "concept_id": "LIVELIHOOD_IMPACT",
+      "concept": "Livelihood Impacts",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Environmental degradation can affect biodiversity and local livelihoods.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material connects biodiversity, climate and livelihoods with unsustainable development.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-UNSUSTAINABLE_DEVELOPMENT-Q03",
+      "topic_id": "UNSUSTAINABLE_DEVELOPMENT",
+      "topic": "Consequences of Unsustainable Development",
+      "chapter_id": "CISCE9-EVS-TOPIC-05",
+      "chapter_number": null,
+      "chapter_title": "Topic 5 — Consequences of Unsustainable Development",
+      "concept_id": "BIODIVERSITY_IMPACT",
+      "concept": "Biodiversity Impacts",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A new development may create jobs but reduce access to a community wetland. What should decision-makers compare?",
+      "options": [
+        "Economic benefits alongside ecological and social costs and alternatives",
+        "Only the project launch date",
+        "Only the number of machines used",
+        "Only the height of the buildings"
+      ],
+      "answer": "Economic benefits alongside ecological and social costs and alternatives",
+      "explanation": "Balanced assessment considers environmental, social and economic outcomes.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-TRIPLE_PLANETARY_CRISIS-Q01",
+      "topic_id": "TRIPLE_PLANETARY_CRISIS",
+      "topic": "Introduction to the Triple Planetary Crisis",
+      "chapter_id": "CISCE9-EVS-TOPIC-06",
+      "chapter_number": null,
+      "chapter_title": "Topic 6 — Introduction to the Triple Planetary Crisis",
+      "concept_id": "CLIMATE_CRISIS",
+      "concept": "Climate Change",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which three issues make up the triple planetary crisis?",
+      "options": [
+        "Climate change, pollution and biodiversity loss",
+        "Earthquakes, tides and eclipses",
+        "Soil, rocks and minerals",
+        "Wind, sunlight and gravity"
+      ],
+      "answer": "Climate change, pollution and biodiversity loss",
+      "explanation": "The CISCE resource material defines the crisis through these three connected issues.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "RECALL",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-TRIPLE_PLANETARY_CRISIS-Q02",
+      "topic_id": "TRIPLE_PLANETARY_CRISIS",
+      "topic": "Introduction to the Triple Planetary Crisis",
+      "chapter_id": "CISCE9-EVS-TOPIC-06",
+      "chapter_number": null,
+      "chapter_title": "Topic 6 — Introduction to the Triple Planetary Crisis",
+      "concept_id": "POLLUTION_CRISIS",
+      "concept": "Pollution",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "The three parts of the triple planetary crisis can interact and reinforce one another.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material explains their interconnections and feedback effects.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-TRIPLE_PLANETARY_CRISIS-Q03",
+      "topic_id": "TRIPLE_PLANETARY_CRISIS",
+      "topic": "Introduction to the Triple Planetary Crisis",
+      "chapter_id": "CISCE9-EVS-TOPIC-06",
+      "chapter_number": null,
+      "chapter_title": "Topic 6 — Introduction to the Triple Planetary Crisis",
+      "concept_id": "BIODIVERSITY_CRISIS",
+      "concept": "Biodiversity Loss",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A polluted river harms fish and local fishing livelihoods. Which linked crisis dimensions are visible?",
+      "options": [
+        "Pollution, biodiversity loss and social-economic impacts",
+        "Only changes in transport",
+        "Only a natural seasonal cycle",
+        "Only a change in building design"
+      ],
+      "answer": "Pollution, biodiversity loss and social-economic impacts",
+      "explanation": "Environmental pressures can affect ecosystems and dependent communities.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-SUSTAINABLE_SOCIETY-Q01",
+      "topic_id": "SUSTAINABLE_SOCIETY",
+      "topic": "Transition to a Sustainable Society",
+      "chapter_id": "CISCE9-EVS-TOPIC-07",
+      "chapter_number": null,
+      "chapter_title": "Topic 7 — Transition to a Sustainable Society",
+      "concept_id": "SDGS",
+      "concept": "Sustainable Development Goals",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "What is a central purpose of the Sustainable Development Goals?",
+      "options": [
+        "Guide action on connected social, economic and environmental challenges",
+        "Replace all local environmental laws",
+        "Focus only on industrial output",
+        "Prevent communities from measuring progress"
+      ],
+      "answer": "Guide action on connected social, economic and environmental challenges",
+      "explanation": "The goals provide a shared framework for sustainable development.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-SUSTAINABLE_SOCIETY-Q02",
+      "topic_id": "SUSTAINABLE_SOCIETY",
+      "topic": "Transition to a Sustainable Society",
+      "chapter_id": "CISCE9-EVS-TOPIC-07",
+      "chapter_number": null,
+      "chapter_title": "Topic 7 — Transition to a Sustainable Society",
+      "concept_id": "ENVIRONMENT_ETHICS",
+      "concept": "Environmental Ethics",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Environmental ethics includes considering responsibilities towards people and nature.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Environmental ethics examines how people should relate to the environment.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-SUSTAINABLE_SOCIETY-Q03",
+      "topic_id": "SUSTAINABLE_SOCIETY",
+      "topic": "Transition to a Sustainable Society",
+      "chapter_id": "CISCE9-EVS-TOPIC-07",
+      "chapter_number": null,
+      "chapter_title": "Topic 7 — Transition to a Sustainable Society",
+      "concept_id": "SUSTAINABLE_ECONOMY",
+      "concept": "Sustainable Economy",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A community wants economic development without damaging a nearby wetland. Which approach is most consistent with sustainability?",
+      "options": [
+        "Compare alternatives and include ecological and community impacts in planning",
+        "Ignore wetland impacts until after construction",
+        "Measure only short-term revenue",
+        "Assume all development has the same effects"
+      ],
+      "answer": "Compare alternatives and include ecological and community impacts in planning",
+      "explanation": "Sustainable development considers environmental and social factors alongside economic needs.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-SUSTAINABLE_HANDPRINT-Q01",
+      "topic_id": "SUSTAINABLE_HANDPRINT",
+      "topic": "Sustainable Handprint Actions in Home, Schools and Neighbourhood",
+      "chapter_id": "CISCE9-EVS-TOPIC-08",
+      "chapter_number": null,
+      "chapter_title": "Topic 8 — Sustainable Handprint Actions in Home, Schools and Neighbourhood",
+      "concept_id": "HANDPRINT_ACTIONS",
+      "concept": "Handprint Actions",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which action is an example of a positive environmental handprint?",
+      "options": [
+        "A school measures waste and reduces it through a planned project",
+        "A student leaves taps running",
+        "A class mixes batteries with food scraps",
+        "A group removes all trees from a site"
+      ],
+      "answer": "A school measures waste and reduces it through a planned project",
+      "explanation": "Handprint actions are constructive steps that improve environmental outcomes.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-SUSTAINABLE_HANDPRINT-Q02",
+      "topic_id": "SUSTAINABLE_HANDPRINT",
+      "topic": "Sustainable Handprint Actions in Home, Schools and Neighbourhood",
+      "chapter_id": "CISCE9-EVS-TOPIC-08",
+      "chapter_number": null,
+      "chapter_title": "Topic 8 — Sustainable Handprint Actions in Home, Schools and Neighbourhood",
+      "concept_id": "ENVIRONMENT_AUDITS",
+      "concept": "Environmental Audits",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "A school can use a water audit to understand where water is being used.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The resource material suggests practical monitoring tools, including water budgeting and audits.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CISCE9-EVS-SUSTAINABLE_HANDPRINT-Q03",
+      "topic_id": "SUSTAINABLE_HANDPRINT",
+      "topic": "Sustainable Handprint Actions in Home, Schools and Neighbourhood",
+      "chapter_id": "CISCE9-EVS-TOPIC-08",
+      "chapter_number": null,
+      "chapter_title": "Topic 8 — Sustainable Handprint Actions in Home, Schools and Neighbourhood",
+      "concept_id": "LOCAL_ACTION_PLANNING",
+      "concept": "Local Action Planning",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "Students notice litter around a public park. What is the best first step for a local action plan?",
+      "options": [
+        "Survey the issue, collect relevant information and identify feasible actions",
+        "Guess the cause and avoid collecting evidence",
+        "Move the waste to another public area",
+        "Wait without recording the problem"
+      ],
+      "answer": "Survey the issue, collect relevant information and identify feasible actions",
+      "explanation": "The topic emphasises problem-solving, data gathering, action planning and local action.",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "catalog_schema_version": "1.1",
+  "catalog_id": "CBSE-CLASS-9-EVS-2026-27-EN",
+  "catalog_type": "EVS_TOPIC_CONCEPT_CATALOGUE",
+  "catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+  "curriculum": {
+    "board_code": "CBSE",
+    "board_name": "Central Board of Secondary Education",
+    "grade_code": "CLASS_9",
+    "grade_number": 9,
+    "grade_label": "Class 9",
+    "academic_session": "2026-27",
+    "medium_of_instruction": "English",
+    "learning_area": "Environmental learning within integrated Science",
+    "curriculum_position": "CROSS_CURRICULAR_WITHIN_SCIENCE",
+    "textbook_series": "CBSE Science Curriculum 2026–27 (secondary stage)",
+    "source_session_note": "Official curriculum document identifies academic session 2026-27."
+  },
+  "scope_notice": "This is an EVS-only subset of environmental competencies and learning content explicitly present in the CBSE Class IX Science curriculum. It is not a separate standalone EVS subject and does not reproduce the complete Science curriculum.",
+  "sources": [
+    {
+      "source_id": "cbse_class9_science_2026_27",
+      "source_title": "CBSE Secondary Curriculum 2026–27 — Science, Class IX",
+      "source_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+      "source_type": "OFFICIAL_CBSE_CURRICULUM_PDF",
+      "retrieved_on": "2026-12-09",
+      "supports": [
+        "CG 4: interconnectedness between organisms and their environment",
+        "C 4.3: biological organisation from organisms to ecosystems and biomes",
+        "Earth as a System: Energy, Matter & Life; Earth spheres, solar energy and differential heating",
+        "Water, carbon, nitrogen and oxygen biogeochemical cycles",
+        "Human impact on Earth system"
+      ],
+      "source_published_on": "2026-27"
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "ORGANISMS_ECOSYSTEMS",
+      "topic_name": "Organisms and Ecosystems",
+      "topic_description": "How living organisms interact with each other and with non-living parts of their surroundings.",
+      "chapter_id": "CBSE9-SCI-CG4",
+      "chapter_number": null,
+      "chapter_title": "CG 4 — Organisms and their Environment",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "concepts": [
+        {
+          "concept_id": "ECOSYSTEM_LEVELS",
+          "concept_name": "Ecosystems and Biomes",
+          "learning_outcome": "Relate ecological organisation from organisms to ecosystems and biomes."
+        },
+        {
+          "concept_id": "ECOLOGICAL_ROLES",
+          "concept_name": "Ecological Roles",
+          "learning_outcome": "Identify how organisms contribute to ecosystem processes."
+        },
+        {
+          "concept_id": "ORGANISM_ENVIRONMENT",
+          "concept_name": "Organism–Environment Links",
+          "learning_outcome": "Explain interdependence between living organisms and their environment."
+        }
+      ]
+    },
+    {
+      "topic_id": "EARTH_SPHERES",
+      "topic_name": "Earth’s Interconnected Spheres",
+      "topic_description": "Explore interactions among the biosphere, geosphere, hydrosphere, cryosphere and atmosphere.",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "concepts": [
+        {
+          "concept_id": "EARTH_SPHERES",
+          "concept_name": "Earth Spheres",
+          "learning_outcome": "Name the major Earth spheres and describe how they interact."
+        },
+        {
+          "concept_id": "SYSTEM_INTERACTIONS",
+          "concept_name": "Earth System Interactions",
+          "learning_outcome": "Explain how a change in one Earth sphere can affect another."
+        },
+        {
+          "concept_id": "HUMAN_IMPACT_EARTH",
+          "concept_name": "Human Impact on Earth Systems",
+          "learning_outcome": "Identify ways human activity affects Earth system components."
+        }
+      ]
+    },
+    {
+      "topic_id": "BIOGEOCHEMICAL_CYCLES",
+      "topic_name": "Biogeochemical Cycles",
+      "topic_description": "Understand how water and key elements circulate between living and non-living parts of Earth.",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "concepts": [
+        {
+          "concept_id": "WATER_CYCLE",
+          "concept_name": "Water Cycle",
+          "learning_outcome": "Describe how water moves through the environment."
+        },
+        {
+          "concept_id": "CARBON_CYCLE",
+          "concept_name": "Carbon Cycle",
+          "learning_outcome": "Explain how carbon moves among organisms, air, water and land."
+        },
+        {
+          "concept_id": "NITROGEN_OXYGEN_CYCLES",
+          "concept_name": "Nitrogen and Oxygen Cycles",
+          "learning_outcome": "Recognise the role of nutrient and gas cycles in environmental balance."
+        }
+      ]
+    },
+    {
+      "topic_id": "SOLAR_ENERGY_CLIMATE",
+      "topic_name": "Solar Energy, Heating and Climate",
+      "topic_description": "Investigate how solar energy interacts with Earth’s surface and atmosphere and influences environmental conditions.",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "concepts": [
+        {
+          "concept_id": "SOLAR_RADIATION",
+          "concept_name": "Solar Radiation",
+          "learning_outcome": "Describe solar energy as an input to the Earth system."
+        },
+        {
+          "concept_id": "DIFFERENTIAL_HEATING",
+          "concept_name": "Differential Heating",
+          "learning_outcome": "Explain how unequal heating contributes to air movement and local weather patterns."
+        },
+        {
+          "concept_id": "ATMOSPHERE_CLIMATE",
+          "concept_name": "Atmosphere and Climate",
+          "learning_outcome": "Relate atmospheric processes to weather and climate."
+        }
+      ]
+    },
+    {
+      "topic_id": "HUMAN_ENVIRONMENTAL_IMPACT",
+      "topic_name": "Human Impact on the Environment",
+      "topic_description": "Consider human activities as influences on interconnected environmental systems.",
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "chapter_number": null,
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "concepts": [
+        {
+          "concept_id": "RESOURCE_PRESSURE",
+          "concept_name": "Resource Pressure",
+          "learning_outcome": "Identify how human use of resources can change environmental systems."
+        },
+        {
+          "concept_id": "ENVIRONMENTAL_CHANGE",
+          "concept_name": "Environmental Change",
+          "learning_outcome": "Connect human activity with changes in Earth system components."
+        },
+        {
+          "concept_id": "SUSTAINABLE_ACTION",
+          "concept_name": "Responsible Environmental Actions",
+          "learning_outcome": "Suggest actions that reduce negative environmental effects."
+        }
+      ]
+    }
+  ],
+  "source_units": [
+    {
+      "chapter_id": "CBSE9-SCI-CG4",
+      "textbook_code": null,
+      "textbook_title": "CBSE Science Curriculum 2026–27 (secondary stage)",
+      "chapter_title": "CG 4 — Organisms and their Environment",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 1,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CBSE9-SCI-EARTH-SYSTEM",
+      "textbook_code": null,
+      "textbook_title": "CBSE Science Curriculum 2026–27 (secondary stage)",
+      "chapter_title": "Earth as a System: Energy, Matter & Life",
+      "source_ids": [
+        "cbse_class9_science_2026_27"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 2,
+      "source_unit_type": "curriculum_unit"
+    }
+  ]
+}

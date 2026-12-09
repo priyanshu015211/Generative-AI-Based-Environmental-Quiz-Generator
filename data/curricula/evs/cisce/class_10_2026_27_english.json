@@ -1,0 +1,324 @@
+{
+  "catalog_schema_version": "1.1",
+  "catalog_id": "CISCE-CLASS-10-EVS-2026-27-EN",
+  "catalog_type": "EVS_TOPIC_CONCEPT_CATALOGUE",
+  "catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+  "curriculum": {
+    "board_code": "CISCE",
+    "board_name": "Council for the Indian School Certificate Examinations",
+    "grade_code": "CLASS_10",
+    "grade_number": 10,
+    "grade_label": "Class 10",
+    "academic_session": "2026-27",
+    "medium_of_instruction": "English",
+    "learning_area": "Environmental Science",
+    "curriculum_position": "CISCE_ENVIRONMENTAL_SCIENCE_RESOURCE_MATERIAL",
+    "textbook_series": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+    "source_session_note": "Profile matching uses the current 2026-27 school-session selector. The CISCE source itself is dated April 2026 and is identified as resource material."
+  },
+  "scope_notice": "This catalogue follows the Class X topic structure in the CISCE Environmental Science resource material dated April 2026. It is treated as source-linked resource material; school adoption and any later CISCE revision should be confirmed by the institution.",
+  "sources": [
+    {
+      "source_id": "cisce_environmental_science_resource_2026",
+      "source_title": "CISCE — Environmental Science: Resource Material for Classes IX–X",
+      "source_url": "https://cisce.org/wp-content/uploads/2026/04/Resource-Material-for-EVS-Classes-IX-X.pdf",
+      "source_type": "OFFICIAL_CISCE_RESOURCE_MATERIAL",
+      "retrieved_on": "2026-12-09",
+      "supports": [
+        "Class X topics, sub-topics, learning outcomes and scope details",
+        "Interlinkages between the Triple Planetary Crisis",
+        "Addressing Environmental Pollution",
+        "Addressing Biodiversity Loss",
+        "Addressing Climate Change",
+        "Redesigning Social and Economic Systems",
+        "Sustainable Practices and Innovations",
+        "Green Skills Development"
+      ],
+      "source_published_on": "2026-04"
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "TRIPLE_PLANETARY_CRISIS_LINKS",
+      "topic_name": "Interlinkages Between the Triple Planetary Crisis",
+      "topic_description": "Connections between pollution, climate change, biodiversity loss and effects on ecosystems and people.",
+      "chapter_id": "CISCE10-EVS-TOPIC-01",
+      "chapter_number": null,
+      "chapter_title": "Topic 1 — Interlinkages Between the Triple Planetary Crisis",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "CRISIS_INTERCONNECTIONS",
+          "concept_name": "Crisis Interconnections",
+          "learning_outcome": "Explain how pollution, climate change and biodiversity loss interact."
+        },
+        {
+          "concept_id": "FOOD_WATER_SECURITY",
+          "concept_name": "Food and Water Security",
+          "learning_outcome": "Analyse how environmental crises can affect food and water security."
+        },
+        {
+          "concept_id": "SOCIOECONOMIC_IMPACTS",
+          "concept_name": "Socio-economic Impacts",
+          "learning_outcome": "Identify social and economic effects of environmental degradation."
+        }
+      ]
+    },
+    {
+      "topic_id": "ENVIRONMENTAL_POLLUTION",
+      "topic_name": "Addressing Environmental Pollution",
+      "topic_description": "Pollution prevention and responses involving air, water, land, waste and plastics.",
+      "chapter_id": "CISCE10-EVS-TOPIC-02",
+      "chapter_number": null,
+      "chapter_title": "Topic 2 — Addressing Environmental Pollution",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "AIR_WATER_POLLUTION",
+          "concept_name": "Air and Water Pollution",
+          "learning_outcome": "Identify major sources and impacts of air and water pollution."
+        },
+        {
+          "concept_id": "WASTE_PLASTIC_POLLUTION",
+          "concept_name": "Waste and Plastic Pollution",
+          "learning_outcome": "Explain how waste and plastics enter and affect the environment."
+        },
+        {
+          "concept_id": "POLLUTION_PREVENTION",
+          "concept_name": "Pollution Prevention",
+          "learning_outcome": "Compare preventive and corrective approaches to pollution."
+        }
+      ]
+    },
+    {
+      "topic_id": "BIODIVERSITY_LOSS",
+      "topic_name": "Addressing Biodiversity Loss",
+      "topic_description": "Drivers of biodiversity loss and approaches to biodiversity protection.",
+      "chapter_id": "CISCE10-EVS-TOPIC-03",
+      "chapter_number": null,
+      "chapter_title": "Topic 3 — Addressing Biodiversity Loss",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "BIODIVERSITY_DRIVERS",
+          "concept_name": "Drivers of Biodiversity Loss",
+          "learning_outcome": "Identify pressures that contribute to biodiversity decline."
+        },
+        {
+          "concept_id": "BIODIVERSITY_CONSERVATION",
+          "concept_name": "Biodiversity Conservation",
+          "learning_outcome": "Evaluate approaches for protecting species and habitats."
+        },
+        {
+          "concept_id": "NATURE_BASED_SOLUTIONS",
+          "concept_name": "Nature-based Solutions",
+          "learning_outcome": "Recognise how nature-based approaches can support conservation."
+        }
+      ]
+    },
+    {
+      "topic_id": "CLIMATE_CHANGE",
+      "topic_name": "Addressing Climate Change",
+      "topic_description": "Climate impacts, mitigation, adaptation and resilience actions.",
+      "chapter_id": "CISCE10-EVS-TOPIC-04",
+      "chapter_number": null,
+      "chapter_title": "Topic 4 — Addressing Climate Change",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "CLIMATE_IMPACTS",
+          "concept_name": "Climate Impacts",
+          "learning_outcome": "Identify climate-related risks for people and ecosystems."
+        },
+        {
+          "concept_id": "CLIMATE_MITIGATION",
+          "concept_name": "Climate Mitigation",
+          "learning_outcome": "Describe actions that reduce greenhouse-gas emissions."
+        },
+        {
+          "concept_id": "CLIMATE_ADAPTATION",
+          "concept_name": "Climate Adaptation",
+          "learning_outcome": "Explain adaptation and resilience measures for climate risks."
+        }
+      ]
+    },
+    {
+      "topic_id": "SOCIAL_ECONOMIC_SYSTEMS",
+      "topic_name": "Redesigning Social and Economic Systems",
+      "topic_description": "Greener and more circular approaches to industry, agriculture, transport and cities.",
+      "chapter_id": "CISCE10-EVS-TOPIC-05",
+      "chapter_number": null,
+      "chapter_title": "Topic 5 — Redesigning Social and Economic Systems",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "CIRCULAR_ECONOMY",
+          "concept_name": "Circular Economy",
+          "learning_outcome": "Explain approaches that keep resources in use and reduce waste."
+        },
+        {
+          "concept_id": "SUSTAINABLE_CITIES",
+          "concept_name": "Sustainable Cities",
+          "learning_outcome": "Identify city planning practices that reduce environmental pressures."
+        },
+        {
+          "concept_id": "SUSTAINABLE_AGRICULTURE",
+          "concept_name": "Sustainable Agriculture",
+          "learning_outcome": "Recognise environmental considerations in agriculture and food systems."
+        }
+      ]
+    },
+    {
+      "topic_id": "SUSTAINABLE_INNOVATIONS",
+      "topic_name": "Sustainable Practices and Innovations",
+      "topic_description": "Traditional knowledge, nature-based solutions, innovations and community action.",
+      "chapter_id": "CISCE10-EVS-TOPIC-06",
+      "chapter_number": null,
+      "chapter_title": "Topic 6 — Sustainable Practices and Innovations",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "TRADITIONAL_KNOWLEDGE",
+          "concept_name": "Traditional Knowledge",
+          "learning_outcome": "Identify environmentally relevant traditional practices."
+        },
+        {
+          "concept_id": "SUSTAINABLE_INNOVATION",
+          "concept_name": "Sustainable Innovation",
+          "learning_outcome": "Evaluate practical innovations for environmental improvement."
+        },
+        {
+          "concept_id": "COMMUNITY_ACTION",
+          "concept_name": "Community Initiatives",
+          "learning_outcome": "Describe how youth and communities can contribute to sustainability."
+        }
+      ]
+    },
+    {
+      "topic_id": "GREEN_SKILLS",
+      "topic_name": "Green Skills Development",
+      "topic_description": "Sustainable habits, practical environmental skills and responsible participation.",
+      "chapter_id": "CISCE10-EVS-TOPIC-07",
+      "chapter_number": null,
+      "chapter_title": "Topic 7 — Green Skills Development",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "GREEN_SKILLS",
+          "concept_name": "Green Skills",
+          "learning_outcome": "Identify skills relevant to environmental protection and sustainable work."
+        },
+        {
+          "concept_id": "SUSTAINABLE_HABITS",
+          "concept_name": "Sustainable Habits",
+          "learning_outcome": "Apply environmentally responsible habits in everyday life."
+        },
+        {
+          "concept_id": "ENVIRONMENTAL_AWARENESS",
+          "concept_name": "Environmental Awareness",
+          "learning_outcome": "Communicate environmental issues using accurate information."
+        }
+      ]
+    }
+  ],
+  "source_units": [
+    {
+      "chapter_id": "CISCE10-EVS-TOPIC-01",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 1 — Interlinkages Between the Triple Planetary Crisis",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 1,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE10-EVS-TOPIC-02",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 2 — Addressing Environmental Pollution",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 2,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE10-EVS-TOPIC-03",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 3 — Addressing Biodiversity Loss",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 3,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE10-EVS-TOPIC-04",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 4 — Addressing Climate Change",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 4,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE10-EVS-TOPIC-05",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 5 — Redesigning Social and Economic Systems",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 5,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE10-EVS-TOPIC-06",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 6 — Sustainable Practices and Innovations",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 6,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE10-EVS-TOPIC-07",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 7 — Green Skills Development",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 7,
+      "source_unit_type": "curriculum_unit"
+    }
+  ]
+}

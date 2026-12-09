@@ -1,0 +1,365 @@
+{
+  "catalog_schema_version": "1.1",
+  "catalog_id": "CISCE-CLASS-9-EVS-2026-27-EN",
+  "catalog_type": "EVS_TOPIC_CONCEPT_CATALOGUE",
+  "catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+  "curriculum": {
+    "board_code": "CISCE",
+    "board_name": "Council for the Indian School Certificate Examinations",
+    "grade_code": "CLASS_9",
+    "grade_number": 9,
+    "grade_label": "Class 9",
+    "academic_session": "2026-27",
+    "medium_of_instruction": "English",
+    "learning_area": "Environmental Science",
+    "curriculum_position": "CISCE_ENVIRONMENTAL_SCIENCE_RESOURCE_MATERIAL",
+    "textbook_series": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+    "source_session_note": "Profile matching uses the current 2026-27 school-session selector. The CISCE source itself is dated April 2026 and is identified as resource material."
+  },
+  "scope_notice": "This catalogue follows the Class IX topic structure in the CISCE Environmental Science resource material dated April 2026. It is treated as source-linked resource material; school adoption and any later CISCE revision should be confirmed by the institution.",
+  "sources": [
+    {
+      "source_id": "cisce_environmental_science_resource_2026",
+      "source_title": "CISCE — Environmental Science: Resource Material for Classes IX–X",
+      "source_url": "https://cisce.org/wp-content/uploads/2026/04/Resource-Material-for-EVS-Classes-IX-X.pdf",
+      "source_type": "OFFICIAL_CISCE_RESOURCE_MATERIAL",
+      "retrieved_on": "2026-12-09",
+      "supports": [
+        "Class IX topics, sub-topics, learning outcomes and scope details",
+        "Our Planet Earth",
+        "Diversity of Life",
+        "India’s Environmental Heritage",
+        "Need to Greed: Trajectory of Human Development",
+        "Consequences of Unsustainable Development",
+        "Introduction to Triple Planetary Crisis",
+        "Transition to a Sustainable Society",
+        "Sustainable Handprint Actions in Home, Schools and Neighbourhood"
+      ],
+      "source_published_on": "2026-04"
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "OUR_PLANET_EARTH",
+      "topic_name": "Our Planet Earth",
+      "topic_description": "Earth’s environmental components, their interactions and natural cycles.",
+      "chapter_id": "CISCE9-EVS-TOPIC-01",
+      "chapter_number": null,
+      "chapter_title": "Topic 1 — Our Planet Earth",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "EARTH_COMPONENTS",
+          "concept_name": "Earth Components",
+          "learning_outcome": "Identify the major spheres of Earth and their interactions."
+        },
+        {
+          "concept_id": "BIO_ABIOTIC",
+          "concept_name": "Biotic and Abiotic Components",
+          "learning_outcome": "Describe interactions between living and non-living ecosystem components."
+        },
+        {
+          "concept_id": "NATURAL_CYCLES",
+          "concept_name": "Natural Cycles",
+          "learning_outcome": "Explain how natural cycles support life on Earth."
+        }
+      ]
+    },
+    {
+      "topic_id": "DIVERSITY_OF_LIFE",
+      "topic_name": "Diversity of Life",
+      "topic_description": "Biodiversity, ecosystem services, species relationships and carrying capacity.",
+      "chapter_id": "CISCE9-EVS-TOPIC-02",
+      "chapter_number": null,
+      "chapter_title": "Topic 2 — Diversity of Life",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "BIODIVERSITY",
+          "concept_name": "Biodiversity",
+          "learning_outcome": "Explain biodiversity at different levels."
+        },
+        {
+          "concept_id": "ECOSYSTEM_SERVICES",
+          "concept_name": "Ecosystem Services",
+          "learning_outcome": "Identify provisioning, regulating and supporting ecosystem services."
+        },
+        {
+          "concept_id": "CARRYING_CAPACITY",
+          "concept_name": "Carrying Capacity",
+          "learning_outcome": "Describe the meaning of ecosystem carrying capacity."
+        }
+      ]
+    },
+    {
+      "topic_id": "INDIA_ENVIRONMENTAL_HERITAGE",
+      "topic_name": "India’s Environmental Heritage",
+      "topic_description": "India’s bio-cultural and agricultural diversity and traditional knowledge linked with nature.",
+      "chapter_id": "CISCE9-EVS-TOPIC-03",
+      "chapter_number": null,
+      "chapter_title": "Topic 3 — India’s Environmental Heritage",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "BIOCULTURAL_DIVERSITY",
+          "concept_name": "Bio-cultural Diversity",
+          "learning_outcome": "Describe links between culture, livelihoods and biodiversity."
+        },
+        {
+          "concept_id": "AGRICULTURAL_DIVERSITY",
+          "concept_name": "Agricultural Diversity",
+          "learning_outcome": "Recognise the role of crop and livestock diversity in resilient farming."
+        },
+        {
+          "concept_id": "TRADITIONAL_WATER_PRACTICES",
+          "concept_name": "Traditional Environmental Practices",
+          "learning_outcome": "Identify traditional practices related to water and resource conservation."
+        }
+      ]
+    },
+    {
+      "topic_id": "NEED_TO_GREED",
+      "topic_name": "Need to Greed: Trajectory of Human Development",
+      "topic_description": "How industrialisation, urbanisation and resource use have changed human-environment relationships.",
+      "chapter_id": "CISCE9-EVS-TOPIC-04",
+      "chapter_number": null,
+      "chapter_title": "Topic 4 — Need to Greed: Trajectory of Human Development",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "INDUSTRIALISATION",
+          "concept_name": "Industrialisation",
+          "learning_outcome": "Identify environmental pressures linked to industrial growth."
+        },
+        {
+          "concept_id": "URBANISATION",
+          "concept_name": "Urbanisation",
+          "learning_outcome": "Explain how urban growth can affect land, water and ecosystems."
+        },
+        {
+          "concept_id": "RESOURCE_EXPLORATION",
+          "concept_name": "Resource Exploration",
+          "learning_outcome": "Describe environmental considerations in resource extraction."
+        }
+      ]
+    },
+    {
+      "topic_id": "UNSUSTAINABLE_DEVELOPMENT",
+      "topic_name": "Consequences of Unsustainable Development",
+      "topic_description": "Environmental, social and economic consequences of unsustainable development.",
+      "chapter_id": "CISCE9-EVS-TOPIC-05",
+      "chapter_number": null,
+      "chapter_title": "Topic 5 — Consequences of Unsustainable Development",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "ENVIRONMENTAL_DEGRADATION",
+          "concept_name": "Environmental Degradation",
+          "learning_outcome": "Identify forms of degradation caused by unsustainable activity."
+        },
+        {
+          "concept_id": "BIODIVERSITY_IMPACT",
+          "concept_name": "Biodiversity Impacts",
+          "learning_outcome": "Explain how unsustainable development can affect biodiversity."
+        },
+        {
+          "concept_id": "LIVELIHOOD_IMPACT",
+          "concept_name": "Livelihood Impacts",
+          "learning_outcome": "Connect ecosystem change with livelihoods and well-being."
+        }
+      ]
+    },
+    {
+      "topic_id": "TRIPLE_PLANETARY_CRISIS",
+      "topic_name": "Introduction to the Triple Planetary Crisis",
+      "topic_description": "The interlinked challenges of climate change, pollution and biodiversity loss.",
+      "chapter_id": "CISCE9-EVS-TOPIC-06",
+      "chapter_number": null,
+      "chapter_title": "Topic 6 — Introduction to the Triple Planetary Crisis",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "CLIMATE_CRISIS",
+          "concept_name": "Climate Change",
+          "learning_outcome": "Recognise climate change as one part of the triple planetary crisis."
+        },
+        {
+          "concept_id": "POLLUTION_CRISIS",
+          "concept_name": "Pollution",
+          "learning_outcome": "Identify how pollution affects people and ecosystems."
+        },
+        {
+          "concept_id": "BIODIVERSITY_CRISIS",
+          "concept_name": "Biodiversity Loss",
+          "learning_outcome": "Explain why biodiversity loss is an interconnected global challenge."
+        }
+      ]
+    },
+    {
+      "topic_id": "SUSTAINABLE_SOCIETY",
+      "topic_name": "Transition to a Sustainable Society",
+      "topic_description": "Sustainable development, environmental ethics and collective action.",
+      "chapter_id": "CISCE9-EVS-TOPIC-07",
+      "chapter_number": null,
+      "chapter_title": "Topic 7 — Transition to a Sustainable Society",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "SDGS",
+          "concept_name": "Sustainable Development Goals",
+          "learning_outcome": "Relate sustainability goals to environmental action."
+        },
+        {
+          "concept_id": "ENVIRONMENT_ETHICS",
+          "concept_name": "Environmental Ethics",
+          "learning_outcome": "Consider ethical responsibilities towards people and nature."
+        },
+        {
+          "concept_id": "SUSTAINABLE_ECONOMY",
+          "concept_name": "Sustainable Economy",
+          "learning_outcome": "Recognise how economic choices can support or harm sustainability."
+        }
+      ]
+    },
+    {
+      "topic_id": "SUSTAINABLE_HANDPRINT",
+      "topic_name": "Sustainable Handprint Actions in Home, Schools and Neighbourhood",
+      "topic_description": "Practical local actions, observation and monitoring to improve environmental conditions.",
+      "chapter_id": "CISCE9-EVS-TOPIC-08",
+      "chapter_number": null,
+      "chapter_title": "Topic 8 — Sustainable Handprint Actions in Home, Schools and Neighbourhood",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "concepts": [
+        {
+          "concept_id": "HANDPRINT_ACTIONS",
+          "concept_name": "Handprint Actions",
+          "learning_outcome": "Distinguish constructive actions that improve environmental outcomes."
+        },
+        {
+          "concept_id": "ENVIRONMENT_AUDITS",
+          "concept_name": "Environmental Audits",
+          "learning_outcome": "Use simple energy, water or waste audits to monitor environmental performance."
+        },
+        {
+          "concept_id": "LOCAL_ACTION_PLANNING",
+          "concept_name": "Local Action Planning",
+          "learning_outcome": "Identify a local issue and plan a measurable improvement."
+        }
+      ]
+    }
+  ],
+  "source_units": [
+    {
+      "chapter_id": "CISCE9-EVS-TOPIC-01",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 1 — Our Planet Earth",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 1,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE9-EVS-TOPIC-02",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 2 — Diversity of Life",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 2,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE9-EVS-TOPIC-03",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 3 — India’s Environmental Heritage",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 3,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE9-EVS-TOPIC-04",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 4 — Need to Greed: Trajectory of Human Development",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 4,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE9-EVS-TOPIC-05",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 5 — Consequences of Unsustainable Development",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 5,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE9-EVS-TOPIC-06",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 6 — Introduction to the Triple Planetary Crisis",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 6,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE9-EVS-TOPIC-07",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 7 — Transition to a Sustainable Society",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 7,
+      "source_unit_type": "curriculum_unit"
+    },
+    {
+      "chapter_id": "CISCE9-EVS-TOPIC-08",
+      "textbook_code": null,
+      "textbook_title": "CISCE Environmental Science — Resource Material for Classes IX–X (April 2026)",
+      "chapter_title": "Topic 8 — Sustainable Handprint Actions in Home, Schools and Neighbourhood",
+      "source_ids": [
+        "cisce_environmental_science_resource_2026"
+      ],
+      "alignment_note": "This is an official curriculum unit/topic reference, not an invented textbook chapter.",
+      "source_unit_number": 8,
+      "source_unit_type": "curriculum_unit"
+    }
+  ]
+}

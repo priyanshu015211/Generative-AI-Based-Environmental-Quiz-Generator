@@ -1,0 +1,291 @@
+{
+  "registry_schema_version": "1.0",
+  "purpose": "Exact-scope registry for EVS-only school curriculum data. Profile options are broader than content coverage.",
+  "imported_catalogues": [
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_6",
+      "academic_session": "2026-27",
+      "medium_of_instruction": "English",
+      "catalogue_path": "data/curricula/evs/cbse/class_06_2026_27_english.json",
+      "question_bank_path": "data/question_banks/schools/cbse_class_06_evs_2026_27_english.json",
+      "catalog_id": "CBSE-CLASS-6-EVS-2026-27-EN",
+      "catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+      "question_count": 36,
+      "topic_count": 6,
+      "learner_stage": "MIDDLE"
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_9",
+      "academic_session": "2026-27",
+      "medium_of_instruction": "English",
+      "catalogue_path": "data/curricula/evs/cbse/class_09_2026_27_english.json",
+      "question_bank_path": "data/question_banks/schools/cbse_class_09_evs_2026_27_english.json",
+      "catalog_id": "CBSE-CLASS-9-EVS-2026-27-EN",
+      "catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+      "question_count": 15,
+      "topic_count": 5,
+      "learner_stage": "SECONDARY"
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_10",
+      "academic_session": "2026-27",
+      "medium_of_instruction": "English",
+      "catalogue_path": "data/curricula/evs/cbse/class_10_2026_27_english.json",
+      "question_bank_path": "data/question_banks/schools/cbse_class_10_evs_2026_27_english.json",
+      "catalog_id": "CBSE-CLASS-10-EVS-2026-27-EN",
+      "catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+      "question_count": 12,
+      "topic_count": 4,
+      "learner_stage": "SECONDARY"
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_9",
+      "academic_session": "2026-27",
+      "medium_of_instruction": "English",
+      "catalogue_path": "data/curricula/evs/cisce/class_09_2026_27_english.json",
+      "question_bank_path": "data/question_banks/schools/cisce_class_09_evs_2026_27_english.json",
+      "catalog_id": "CISCE-CLASS-9-EVS-2026-27-EN",
+      "catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+      "question_count": 24,
+      "topic_count": 8,
+      "learner_stage": "SECONDARY"
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_10",
+      "academic_session": "2026-27",
+      "medium_of_instruction": "English",
+      "catalogue_path": "data/curricula/evs/cisce/class_10_2026_27_english.json",
+      "question_bank_path": "data/question_banks/schools/cisce_class_10_evs_2026_27_english.json",
+      "catalog_id": "CISCE-CLASS-10-EVS-2026-27-EN",
+      "catalogue_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+      "question_count": 21,
+      "topic_count": 7,
+      "learner_stage": "SECONDARY"
+    }
+  ],
+  "pending_scopes": [
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_1",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_2",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_3",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_4",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_5",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_7",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_8",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_11",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CBSE",
+      "grade_code": "CLASS_12",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_1",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_2",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_3",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_4",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_5",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_6",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_7",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_8",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_11",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "CISCE",
+      "grade_code": "CLASS_12",
+      "academic_session": "2026-27",
+      "status": "EVS_ONLY_SOURCE_REVIEW_PENDING",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_1",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_2",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_3",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_4",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_5",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_6",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_7",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_8",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_9",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "CLASS_10",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "PUC_I",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "grade_code": "PUC_II",
+      "academic_session": "2026-27",
+      "status": "OFFICIAL_PORTAL_CHECKED_CLASSWISE_EVS_CONTENT_NOT_RETRIEVED",
+      "message": "No source-verified EVS-only topic catalogue is loaded for this exact class and session. Profile support does not imply syllabus or question-bank availability."
+    }
+  ],
+  "coverage_note": "CBSE Class IX and X content is an environmental subset within Science. CISCE Class IX and X content follows the April 2026 Environmental Science resource material. Karnataka class-wise EVS content was not imported because the official textbook portal did not expose a verified chapter-level source in this review."
+}

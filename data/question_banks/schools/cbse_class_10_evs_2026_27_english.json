@@ -1,0 +1,334 @@
+{
+  "question_bank_schema_version": "1.1",
+  "question_bank_id": "ECOQUIZ-CBSE-CLASS-10-EVS-2026-27-EN",
+  "catalog_id": "CBSE-CLASS-10-EVS-2026-27-EN",
+  "board_code": "CBSE",
+  "grade_code": "CLASS_10",
+  "academic_session": "2026-27",
+  "medium_of_instruction": "English",
+  "target_learner_stage": "SECONDARY",
+  "difficulty_guidance": [
+    "Medium",
+    "Hard"
+  ],
+  "question_bank_status": "DRAFT_REVIEW_REQUIRED",
+  "content_notice": "Original EcoQuiz practice drafts mapped to source-linked environmental topics. Automated structural checks do not replace educator review.",
+  "questions": [
+    {
+      "question_id": "CBSE10-EVS-ECOSYSTEMS_ENV_PROBLEMS-Q01",
+      "topic_id": "ECOSYSTEMS_ENV_PROBLEMS",
+      "topic": "Ecosystems and Environmental Problems",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "ECOSYSTEM",
+      "concept": "Ecosystems",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "An ecosystem includes which combination?",
+      "options": [
+        "Living organisms and the non-living environment",
+        "Only plants",
+        "Only soil and rocks",
+        "Only human-made buildings"
+      ],
+      "answer": "Living organisms and the non-living environment",
+      "explanation": "Ecosystems include biotic and abiotic components.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-ECOSYSTEMS_ENV_PROBLEMS-Q02",
+      "topic_id": "ECOSYSTEMS_ENV_PROBLEMS",
+      "topic": "Ecosystems and Environmental Problems",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "HUMAN_ECOSYSTEM_IMPACT",
+      "concept": "Human Impact",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Changes to an ecosystem can affect organisms that depend on it.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Environmental problems can affect ecosystem conditions and the organisms within them.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-ECOSYSTEMS_ENV_PROBLEMS-Q03",
+      "topic_id": "ECOSYSTEMS_ENV_PROBLEMS",
+      "topic": "Ecosystems and Environmental Problems",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "ENVIRONMENTAL_PROBLEMS",
+      "concept": "Environmental Problems",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A pond receives untreated waste and fish begin dying. Which issue is most directly illustrated?",
+      "options": [
+        "An environmental problem affecting an ecosystem",
+        "An increase in natural resources",
+        "A harmless change in water colour",
+        "A change in the seasons only"
+      ],
+      "answer": "An environmental problem affecting an ecosystem",
+      "explanation": "Pollution can disrupt an ecosystem and affect organisms.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-OZONE_DEPLETION-Q01",
+      "topic_id": "OZONE_DEPLETION",
+      "topic": "Ozone Layer Depletion",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "OZONE_LAYER",
+      "concept": "Ozone Layer",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "The ozone layer is important because it helps absorb much of which radiation?",
+      "options": [
+        "Ultraviolet radiation",
+        "Radio waves",
+        "Visible green light only",
+        "Sound waves"
+      ],
+      "answer": "Ultraviolet radiation",
+      "explanation": "Stratospheric ozone absorbs much of the Sun’s harmful ultraviolet radiation.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-OZONE_DEPLETION-Q02",
+      "topic_id": "OZONE_DEPLETION",
+      "topic": "Ozone Layer Depletion",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "OZONE_DEPLETION",
+      "concept": "Ozone Depletion",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Ozone layer depletion is an environmental problem.",
+      "options": [],
+      "answer": "True",
+      "explanation": "Ozone depletion is explicitly listed in the Class X Natural Resources unit.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-OZONE_DEPLETION-Q03",
+      "topic_id": "OZONE_DEPLETION",
+      "topic": "Ozone Layer Depletion",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "OZONE_PROTECTION",
+      "concept": "Ozone Protection",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A student is preparing a report about ozone depletion. Which topic belongs in the report?",
+      "options": [
+        "How changes in stratospheric ozone affect exposure to ultraviolet radiation",
+        "How tides are caused by the Moon",
+        "How rocks become magnetic",
+        "How sound travels through water"
+      ],
+      "answer": "How changes in stratospheric ozone affect exposure to ultraviolet radiation",
+      "explanation": "This connects ozone depletion with its environmental significance.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-WASTE_PRODUCTION_SOLUTIONS-Q01",
+      "topic_id": "WASTE_PRODUCTION_SOLUTIONS",
+      "topic": "Waste Production and Solutions",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "WASTE_PREVENTION",
+      "concept": "Waste Prevention",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which choice best follows the idea of reducing waste at its source?",
+      "options": [
+        "Avoiding unnecessary single-use items",
+        "Buying extra disposable packaging",
+        "Mixing all waste together",
+        "Throwing reusable items away"
+      ],
+      "answer": "Avoiding unnecessary single-use items",
+      "explanation": "Preventing avoidable waste reduces the amount requiring later treatment.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-WASTE_PRODUCTION_SOLUTIONS-Q02",
+      "topic_id": "WASTE_PRODUCTION_SOLUTIONS",
+      "topic": "Waste Production and Solutions",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "WASTE_SOLUTIONS",
+      "concept": "Waste Solutions",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Waste production and possible solutions are included in the Class X Natural Resources unit.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The official unit specifically includes waste production and its solutions.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-WASTE_PRODUCTION_SOLUTIONS-Q03",
+      "topic_id": "WASTE_PRODUCTION_SOLUTIONS",
+      "topic": "Waste Production and Solutions",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "WASTE_SOLUTIONS",
+      "concept": "Waste Solutions",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A school generates large amounts of paper waste. Which plan best addresses the problem?",
+      "options": [
+        "Reduce unnecessary printing, reuse suitable paper and segregate recyclable material",
+        "Burn all paper beside the school",
+        "Mix paper with food waste and leave it uncovered",
+        "Send all paper into a storm drain"
+      ],
+      "answer": "Reduce unnecessary printing, reuse suitable paper and segregate recyclable material",
+      "explanation": "Prevention, reuse and appropriate recycling are practical waste solutions.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-BIODEGRADABLE_NONBIODEGRADABLE-Q01",
+      "topic_id": "BIODEGRADABLE_NONBIODEGRADABLE",
+      "topic": "Biodegradable and Non-biodegradable Materials",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "BIODEGRADABLE",
+      "concept": "Biodegradable Materials",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "question": "Which item is generally biodegradable under suitable natural conditions?",
+      "options": [
+        "Fruit peel",
+        "Glass bottle",
+        "Aluminium can",
+        "Synthetic plastic wrapper"
+      ],
+      "answer": "Fruit peel",
+      "explanation": "Organic food waste can be decomposed by microorganisms under suitable conditions.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-BIODEGRADABLE_NONBIODEGRADABLE-Q02",
+      "topic_id": "BIODEGRADABLE_NONBIODEGRADABLE",
+      "topic": "Biodegradable and Non-biodegradable Materials",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "MATERIAL_IMPACT",
+      "concept": "Material and Environmental Impact",
+      "type": "True/False",
+      "difficulty": "Medium",
+      "question": "Biodegradable and non-biodegradable materials can behave differently after disposal.",
+      "options": [],
+      "answer": "True",
+      "explanation": "The Class X unit includes both categories, which differ in their breakdown behaviour.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "UNDERSTANDING",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    },
+    {
+      "question_id": "CBSE10-EVS-BIODEGRADABLE_NONBIODEGRADABLE-Q03",
+      "topic_id": "BIODEGRADABLE_NONBIODEGRADABLE",
+      "topic": "Biodegradable and Non-biodegradable Materials",
+      "chapter_id": "CBSE10-SCI-UNIT-V",
+      "chapter_number": null,
+      "chapter_title": "Unit V — Natural Resources",
+      "concept_id": "NON_BIODEGRADABLE",
+      "concept": "Non-biodegradable Materials",
+      "type": "Scenario-based",
+      "difficulty": "Hard",
+      "question": "A littered area contains food scraps and plastic wrappers. Why is separating them useful?",
+      "options": [
+        "They have different breakdown characteristics and may need different handling",
+        "They should always be burned together",
+        "Both materials disappear at the same speed",
+        "Sorting makes environmental assessment impossible"
+      ],
+      "answer": "They have different breakdown characteristics and may need different handling",
+      "explanation": "The categories require different management because they persist and decompose differently.",
+      "source_ids": [
+        "cbse_class10_science_2026_27"
+      ],
+      "learner_stage": "SECONDARY",
+      "cognitive_level": "APPLICATION",
+      "editorial_status": "DRAFT_REVIEW_REQUIRED",
+      "content_origin": "ORIGINAL_ECOQUIZ_PRACTICE"
+    }
+  ]
+}
