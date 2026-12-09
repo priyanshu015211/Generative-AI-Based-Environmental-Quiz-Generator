@@ -39,6 +39,15 @@ export const api = {
     request('/api/profile', { method: 'POST', body: JSON.stringify(profile) }),
   saveSchoolProfile: (profile) =>
     request('/api/profile/school', { method: 'POST', body: JSON.stringify(profile) }),
+  schoolCurriculum: ({ boardCode, gradeCode, academicSession, medium }) => {
+    const params = new URLSearchParams({
+      board_code: boardCode,
+      grade_code: gradeCode,
+      academic_session: academicSession,
+      medium_of_instruction: medium,
+    });
+    return request(`/api/school-curriculum?${params.toString()}`);
+  },
   quizOptions: () => request('/api/quiz/options'),
   curriculumQuestionBankOptions: () => request('/api/question-bank/options'),
   createCurriculumQuiz: (configuration) =>

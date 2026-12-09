@@ -674,3 +674,68 @@ h1 { margin: 11px 0 8px; color: #1d3c2e; font: 800 clamp(27px, 3vw, 35px)/1.18 '
 .school-content-pending .button { margin-top: 8px; }
 
 .school-open-practice-note { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 17px; padding: 13px 15px; border: 1px solid #eee5d2; border-radius: 11px; background: #fbf8ef; color: #8a744c; font-size: 11px; line-height: 1.6; }
+
+/* Phase 8 — source-linked CBSE Class 6 curriculum explorer */
+.school-catalogue-loading { display: flex; align-items: center; gap: 10px; margin: 18px 0; padding: 15px; border: 1px solid #e8eee4; border-radius: 12px; color: #547b56; font-size: 12px; }
+.school-curriculum-status-success { color: #4f8055; background: #f2f8ef; }
+.school-curriculum-status-success strong { color: #315a38; }
+.school-curriculum-status-success p { color: #657b68; }
+.school-catalogue-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 19px 0 4px; }
+.school-catalogue-stats > div { display: flex; flex-direction: column; gap: 5px; padding: 13px; border: 1px solid #e8eee5; border-radius: 11px; background: #fbfcfa; }
+.school-catalogue-stats strong { color: #315a38; font: 800 22px/1 'Manrope', sans-serif; }
+.school-catalogue-stats span { color: #7a867b; font-size: 10px; }
+.school-subject-explorer { display: grid; grid-template-columns: minmax(190px, .78fr) minmax(0, 1.5fr); gap: 16px; margin: 20px 0; }
+.school-subject-picker { display: flex; flex-direction: column; gap: 7px; }
+.school-subject-picker > .eyebrow { margin: 2px 0 5px; }
+.school-subject-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 11px; border: 1px solid #e8eee7; border-radius: 10px; background: #fff; color: #314437; text-align: left; cursor: pointer; }
+.school-subject-option.selected { border-color: #78a77a; background: #f4faf2; box-shadow: inset 0 0 0 1px #78a77a; }
+.school-subject-option > span { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.school-subject-option strong { font-size: 11px; }
+.school-subject-option small { color: #7d887d; font-size: 10px; }
+.school-subject-option em { flex: 0 0 auto; color: #778479; font-size: 9px; font-style: normal; }
+.school-subject-detail { min-width: 0; padding: 16px; border: 1px solid #e8eee7; border-radius: 13px; background: #fff; }
+.school-subject-title { padding-bottom: 13px; border-bottom: 1px solid #edf0eb; }
+.school-subject-title h4 { margin: 5px 0; color: #2c4032; font: 800 18px/1.25 'Manrope', sans-serif; }
+.school-subject-title p { margin: 5px 0 10px; color: #7b867c; font-size: 11px; }
+.school-chapter-list { display: flex; flex-direction: column; gap: 7px; margin-top: 13px; }
+.school-chapter-item { overflow: hidden; border: 1px solid #edf0eb; border-radius: 9px; background: #fcfdfb; }
+.school-chapter-item summary { display: flex; align-items: center; gap: 10px; padding: 10px; list-style: none; cursor: pointer; }
+.school-chapter-item summary::-webkit-details-marker { display: none; }
+.school-chapter-item summary > span:nth-child(2) { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.school-chapter-item summary strong { color: #3a4a3d; font-size: 11px; }
+.school-chapter-item summary small { color: #879187; font-size: 9px; }
+.school-chapter-item ul, .school-supplementary-activities ul { margin: 0; padding: 0 14px 12px 43px; color: #6e7b70; font-size: 10px; line-height: 1.7; }
+.school-chapter-note { margin: 10px 12px 13px; color: #83744f; font-size: 10px; line-height: 1.6; }
+.school-supplementary-activities { margin-top: 13px; padding: 12px; border-radius: 9px; background: #f7f9f5; }
+.school-supplementary-activities > strong { display: block; margin-bottom: 8px; color: #536653; font-size: 10px; }
+.school-supplementary-activities ul { padding-left: 18px; padding-bottom: 0; }
+.school-catalogue-note, .school-catalogue-warning { color: #87744b; font-size: 10px; line-height: 1.65; }
+.school-language-policy, .school-framework-card { margin: 17px 0; padding: 15px; border: 1px solid #e8eee6; border-radius: 12px; background: #fbfcfa; }
+.school-framework-heading { display: flex; align-items: center; gap: 8px; color: #426847; }
+.school-framework-heading strong { font-size: 12px; }
+.school-framework-heading span { margin-left: auto; color: #79847b; font-size: 9px; }
+.school-language-books { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.school-language-books > span { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border: 1px solid #e8eee6; border-radius: 9px; background: #fff; }
+.school-language-books strong { color: #425743; font-size: 10px; }
+.school-language-books small { color: #818c82; font-size: 9px; }
+.school-language-policy > p, .school-framework-card > p { margin: 9px 0 0; color: #778177; font-size: 10px; line-height: 1.65; }
+.school-framework-components { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+.school-framework-components > div { min-width: 0; padding: 11px; border: 1px solid #e8eee6; border-radius: 9px; background: #fff; }
+.school-framework-components > div > strong { display: block; color: #3e5841; font-size: 10px; line-height: 1.5; }
+.school-framework-components > div > span { display: block; margin-top: 5px; color: #7c887d; font-size: 9px; }
+.school-framework-components ul { max-height: 180px; overflow: auto; margin: 8px 0 0; padding-left: 15px; color: #6e7b70; font-size: 9px; line-height: 1.6; }
+.school-curriculum-status-warning { color: #88734c; background: #fbf8ef; }
+.school-curriculum-status-warning strong { color: #655538; }
+.school-curriculum-status-warning p { color: #7e735d; }
+.school-catalogue-sources { align-items: flex-start; flex-direction: column; }
+.school-catalogue-sources a { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; }
+.school-catalogue-warning { margin: 8px 0; padding-left: 11px; border-left: 2px solid #e7d9b8; }
+
+@media (max-width: 760px) {
+  .school-subject-explorer { grid-template-columns: 1fr; }
+  .school-subject-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .school-subject-picker > .eyebrow { grid-column: 1 / -1; }
+  .school-subject-option { min-width: 0; align-items: flex-start; flex-direction: column; }
+  .school-catalogue-stats { grid-template-columns: 1fr 1fr 1fr; }
+  .school-framework-components { grid-template-columns: 1fr; }
+}

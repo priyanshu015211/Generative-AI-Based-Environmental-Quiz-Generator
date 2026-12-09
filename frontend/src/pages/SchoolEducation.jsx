@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, ArrowRight, BookOpen, CheckCircle2, GraduationCap, LoaderCircle, School, ShieldCheck, X } from 'lucide-react';
+import { AlertCircle, ArrowRight, BadgeCheck, BookOpen, BookText, CheckCircle2, ExternalLink, GraduationCap, Layers3, LoaderCircle, School, ShieldCheck, X } from 'lucide-react';
 import { api } from '../api.js';
 
 const STREAM_LABELS = {
@@ -55,7 +55,9 @@ export function SchoolProfileForm({ educationOptions, profile, onSaved }) {
         institution_name: institutionName.trim(),
       });
       onSaved(response.profile);
-      setNotice('School profile saved in this browser. Subject and chapter data will appear after verified curriculum import.');
+      setNotice(response.coverage?.status === 'PARTIALLY_IMPORTED'
+        ? `School profile saved. A partial curriculum reference catalogue is available with ${response.coverage.subject_count} subject records.`
+        : 'School profile saved in this browser. A verified subject catalogue is not yet available for this exact selection.');
     } catch (saveError) {
       setError(saveError.message || 'Could not save the school profile.');
     } finally {
@@ -144,11 +146,44 @@ export function SchoolProfileForm({ educationOptions, profile, onSaved }) {
 }
 
 export function SchoolProfilePreview({ profile, onEdit, onClearProfile }) {
+  const [catalogue, setCatalogue] = useState(null);
+  const [selectedSubjectCode, setSelectedSubjectCode] = useState('');
+  const [loadingCatalogue, setLoadingCatalogue] = useState(true);
+  const [catalogueError, setCatalogueError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    setLoadingCatalogue(true);
+    setCatalogue(null);
+    setCatalogueError('');
+    api.schoolCurriculum({
+      boardCode: profile.board_code,
+      gradeCode: profile.grade_code,
+      academicSession: profile.academic_session,
+      medium: profile.medium_of_instruction,
+    })
+      .then((data) => {
+        if (!active) return;
+        setCatalogue(data);
+        setSelectedSubjectCode(data.subjects?.[0]?.subject_code || '');
+      })
+      .catch((loadError) => {
+        if (active) setCatalogueError(loadError.message || 'No matching school curriculum catalogue is available.');
+      })
+      .finally(() => { if (active) setLoadingCatalogue(false); });
+    return () => { active = false; };
+  }, [profile.board_code, profile.grade_code, profile.academic_session, profile.medium_of_instruction]);
+
+  const selectedSubject = catalogue?.subjects?.find((subject) => subject.subject_code === selectedSubjectCode)
+    || catalogue?.subjects?.[0]
+    || null;
+  const chapterCount = (catalogue?.subjects || []).reduce((total, subject) => total + (subject.chapters?.length || 0), 0);
+
   return (
     <section className="panel school-profile-preview">
       <div className="panel-heading">
         <div><div className="eyebrow">SCHOOL LEARNING PATH / PROFILE</div><h3>{profile.board_short_name} · {profile.level_label}</h3></div>
-        <span className="syllabus-status review">Subject catalogue pending</span>
+        <span className={`syllabus-status ${catalogue ? 'available' : 'review'}`}>{catalogue ? 'Partial catalogue' : 'Catalogue status'}</span>
       </div>
       <div className="school-profile-identity">
         <div className="school-profile-icon"><School size={25} /></div>
@@ -162,12 +197,127 @@ export function SchoolProfilePreview({ profile, onEdit, onClearProfile }) {
         {profile.study_stream_label && <div><span>STREAM</span><strong>{profile.study_stream_label}</strong></div>}
         {profile.institution_name && <div><span>SCHOOL</span><strong>{profile.institution_name}</strong></div>}
       </div>
-      <div className="school-curriculum-status">
-        <BookOpen size={19} />
-        <div><strong>School profile is active. Subject catalogue is not imported yet.</strong><p>Board-specific subjects, chapters, concepts and question banks will be enabled after the official class-wise curriculum is reviewed and added. The VTU course bank will not be shown as school content.</p></div>
-      </div>
+
+      {loadingCatalogue && (
+        <div className="school-catalogue-loading"><LoaderCircle className="spin" size={18} /> Loading the matching school curriculum reference catalogue…</div>
+      )}
+
+      {!loadingCatalogue && !catalogue && (
+        <div className="school-curriculum-status">
+          <BookOpen size={19} />
+          <div><strong>Curriculum catalogue not imported for this selection.</strong><p>{catalogueError || 'The current school pilot covers CBSE Class 6, 2026–27, English medium. Other board, class, session and medium combinations will be added after source verification.'}</p></div>
+        </div>
+      )}
+
+      {catalogue && (
+        <>
+          <div className="school-catalogue-stats">
+            <div><strong>{catalogue.subjects?.length || 0}</strong><span>Subject records</span></div>
+            <div><strong>{chapterCount}</strong><span>Chapter / unit records</span></div>
+            <div><strong>{catalogue.cross_curricular_frameworks?.length || 0}</strong><span>Cross-curricular frameworks</span></div>
+          </div>
+          <div className="school-curriculum-status school-curriculum-status-success">
+            <BadgeCheck size={19} />
+            <div><strong>Partial source-linked catalogue loaded</strong><p>{catalogue.curriculum?.scope_note} Chapter/activity lists shown below reflect only the records imported from the cited NCERT/CIET references.</p></div>
+          </div>
+
+          <div className="school-subject-explorer">
+            <div className="school-subject-picker">
+              <div className="eyebrow">SUBJECTS / TEXTBOOKS</div>
+              {catalogue.subjects.map((subject) => (
+                <button
+                  type="button"
+                  key={subject.subject_code}
+                  className={`school-subject-option ${selectedSubject?.subject_code === subject.subject_code ? 'selected' : ''}`}
+                  onClick={() => setSelectedSubjectCode(subject.subject_code)}
+                  aria-pressed={selectedSubject?.subject_code === subject.subject_code}
+                >
+                  <span><strong>{subject.subject_name}</strong><small>{subject.textbook_title}</small></span>
+                  <em>{subject.chapters?.length ? `${subject.chapters.length} units` : 'Reference'}</em>
+                </button>
+              ))}
+            </div>
+
+            {selectedSubject && (
+              <div className="school-subject-detail">
+                <div className="school-subject-title">
+                  <div className="eyebrow">{selectedSubject.subject_category?.replaceAll('_', ' ') || 'SUBJECT'}</div>
+                  <h4>{selectedSubject.subject_name}</h4>
+                  <p>Textbook: <strong>{selectedSubject.textbook_title}</strong></p>
+                  <span className={`syllabus-status ${selectedSubject.chapters?.length ? 'available' : 'review'}`}>
+                    {selectedSubject.chapters?.length ? selectedSubject.record_status.replaceAll('_', ' ').toLowerCase() : 'Textbook reference only'}
+                  </span>
+                </div>
+                {selectedSubject.chapters?.length > 0 ? (
+                  <div className="school-chapter-list">
+                    {selectedSubject.chapters.map((chapter) => (
+                      <details className="school-chapter-item" key={`${selectedSubject.subject_code}-${chapter.chapter_number}`}>
+                        <summary>
+                          <span className="module-number">{String(chapter.chapter_number).padStart(2, '0')}</span>
+                          <span><strong>{chapter.chapter_title}</strong><small>{chapter.learning_activity_references?.length || 0} CIET activity references</small></span>
+                        </summary>
+                        {chapter.learning_activity_references?.length > 0 ? (
+                          <ul>{chapter.learning_activity_references.map((activity, index) => <li key={`${activity.title_as_listed}-${index}`}>{activity.title_as_listed}</li>)}</ul>
+                        ) : (
+                          <p className="school-chapter-note">{chapter.activity_index_note || 'No detailed activity references have been imported for this chapter.'}</p>
+                        )}
+                      </details>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="school-chapter-note">The official Grade 6 textbook is referenced, but chapter-level content has not yet been imported or reviewed for this subject.</div>
+                )}
+                {(selectedSubject.supplementary_learning_activity_references || []).length > 0 && (
+                  <div className="school-supplementary-activities">
+                    <strong>Supplementary grammar and composition activities</strong>
+                    <ul>{selectedSubject.supplementary_learning_activity_references.map((activity) => <li key={activity.title_as_listed}>{activity.title_as_listed}</li>)}</ul>
+                  </div>
+                )}
+                {(selectedSubject.notes || []).map((note) => <p className="school-catalogue-note" key={note}>{note}</p>)}
+              </div>
+            )}
+          </div>
+
+          <div className="school-language-policy">
+            <div className="school-framework-heading"><BookText size={17} /><strong>Language textbook references and school selection</strong></div>
+            <div className="school-language-books">
+              {(catalogue.language_textbook_references || []).map((item) => (
+                <span key={item.language_name}><strong>{item.language_name}</strong><small>{item.textbook_title}</small></span>
+              ))}
+            </div>
+            <p>{catalogue.language_policy?.note}</p>
+          </div>
+
+          {(catalogue.cross_curricular_frameworks || []).map((framework) => (
+            <div className="school-framework-card" key={framework.framework_code}>
+              <div className="school-framework-heading"><Layers3 size={17} /><strong>{framework.framework_name}</strong><span>Cross-curricular</span></div>
+              <p>{framework.integration_note}</p>
+              <div className="school-framework-components">
+                {framework.components.map((component) => (
+                  <div key={component.component_name}>
+                    <strong>{component.component_name}</strong>
+                    <span>{component.annual_hours == null ? 'Hours not separately specified' : `${component.annual_hours} hours / year`}</span>
+                    {component.learning_outcomes?.length > 0 && <ul>{component.learning_outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div className="school-curriculum-status school-curriculum-status-warning">
+            <BookOpen size={18} />
+            <div><strong>School question bank not imported</strong><p>These subject and chapter records are not yet connected to quizzes. CBSE Class 6 questions will be added only after they are mapped to this catalogue and reviewed separately.</p></div>
+          </div>
+          <div className="school-source-links school-catalogue-sources">
+            <span>Source references:</span>
+            {(catalogue.sources || []).map((source) => <a key={source.source_id} href={source.source_url} target="_blank" rel="noreferrer">{source.source_title} <ExternalLink size={11} /></a>)}
+          </div>
+          {(catalogue.catalogue_warnings || []).map((warning) => <p className="school-catalogue-warning" key={warning}>{warning}</p>)}
+        </>
+      )}
+
       <div className="school-source-links">
-        <span>Official reference pages:</span>
+        <span>Board profile reference pages:</span>
         {(profile.source_urls || []).map((url) => <a key={url} href={url} target="_blank" rel="noreferrer">{new URL(url).hostname.replace(/^www\./, '')}</a>)}
       </div>
       <div className="form-footer">

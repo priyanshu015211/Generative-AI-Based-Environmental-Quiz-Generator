@@ -349,7 +349,7 @@ function CurriculumView({ curriculum, educationOptions, profile, onProfileSaved,
       )}
 
       {(!isSchoolProfile || mode === 'setup' && educationSystem === 'UNIVERSITY') && (
-        <div className="coverage-note"><AlertCircle size={16} /><span>College subject and module coverage currently applies only to the verified VTU AIML catalogue. School board profiles are supported separately; their class-wise subject catalogues are not yet imported.</span></div>
+        <div className="coverage-note"><AlertCircle size={16} /><span>College subject and module coverage currently applies only to the verified VTU AIML catalogue. The first school curriculum reference import is CBSE Class 6, 2026–27, English medium; other school selections remain profile-only.</span></div>
       )}
     </>
   );
