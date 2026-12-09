@@ -54,6 +54,9 @@ EcoQuiz-AI/
 │   │   │   ├── Overview.jsx
 │   │   │   ├── CurriculumView.jsx
 │   │   │   ├── QuizStudio.jsx
+│   │   │   ├── AcademicProfile.jsx
+│   │   │   ├── SchoolCurriculum.jsx
+│   │   │   ├── CollegeCurriculum.jsx
 │   │   │   └── QuestionBank.jsx
 │   │   ├── App.jsx
 │   │   ├── api.js
@@ -130,6 +133,12 @@ npm run build
 ## Curriculum source and provenance
 
 The VTU AIML catalogue lives at `data/curricula/college/vtu/be_aiml_2025.json`. It records the source URL, catalogue URL, retrieval date, verification status, and known scope limitations. See `docs/PHASE_8_CBSE_CLASS_6_CURRICULUM.md`, `docs/PHASE_7_SCHOOL_AND_COLLEGE_PATHWAYS.md`, `docs/PHASE_1_2_VTU_AIML_CATALOG.md`, `docs/PHASE_3_REACT_FASTAPI_MIGRATION.md`, `docs/PHASE_4_SUBJECT_MODULE_EXPLORER.md`, `docs/PHASE_5_CURRICULUM_LINKED_QUESTION_BANK.md`, and `docs/PHASE_6_PERFORMANCE_ANALYTICS.md` for implementation details.
+
+## Application navigation
+
+The frontend separates the academic workspace into dedicated navigation views: Academic Profile, School Curriculum, and College Curriculum. Question Bank, Quiz Studio, and Performance are independent pages. The shared top bar provides Back and Home actions on every page.
+
+School and college profiles are saved in browser local storage for this no-database stage. After saving, the app opens the matching curriculum tab instead of redirecting to Overview.
 
 ## Next development stage
 
