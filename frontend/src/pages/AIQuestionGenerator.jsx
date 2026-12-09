@@ -59,7 +59,7 @@ export default function AIQuestionGenerator({ profile, evsOptions, aiStatus, onN
 
   return <>
     <section className="page-heading-row"><div><div className="eyebrow">AI STUDIO / EVS CONTENT</div><h1>AI question generator</h1><p className="page-lede">Create new topic-grounded EVS practice questions. Every generated item stays in a separate review queue.</p></div><div className="quiz-heading-mark"><Sparkles size={22} /><span>AI<br/>DRAFTS</span></div></section>
-    {!aiStatus?.question_generation_configured && <div className="alert alert-warning"><AlertCircle size={17}/><span>AI generation is not configured. Add <code>OPENAI_API_KEY</code> to your backend <code>.env</code> file, set <code>OPENAI_MODEL</code> if needed, and restart FastAPI.</span></div>}
+    {!aiStatus?.question_generation_configured && <div className="alert alert-warning"><AlertCircle size={17}/><span>Gemini question generation is not configured. Add <code>GEMINI_API_KEY</code> to your backend <code>.env</code> file and restart FastAPI.</span></div>}
     {!aiStatus?.educator_review_configured && <div className="alert alert-warning"><AlertCircle size={17}/><span>The protected educator review API is not configured. Add a strong backend-only <code>EDUCATOR_REVIEW_TOKEN</code> before using this review workflow.</span></div>}
     {error && <div className="alert alert-error"><AlertCircle size={16}/><span>{error}</span><button onClick={() => setError('')} aria-label="Dismiss error"><XCircle size={15}/></button></div>}
     {notice && <div className="alert alert-success"><CheckCircle2 size={16}/><span>{notice}</span></div>}
