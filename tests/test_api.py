@@ -495,8 +495,10 @@ def test_school_profile_endpoint_saves_cbse_class_six_profile(client):
     assert payload["profile"]["education_system"] == "SCHOOL"
     assert payload["profile"]["board_short_name"] == "CBSE"
     assert payload["profile"]["level_label"] == "Class 6"
-    assert payload["coverage"]["status"] == "NOT_IMPORTED"
-    assert payload["subjects"] == []
+    assert payload["coverage"]["status"] == "PARTIALLY_IMPORTED"
+    assert payload["coverage"]["subject_count"] == 7
+    assert payload["coverage"]["chapter_count"] == 34
+    assert len(payload["subjects"]) == 7
 
 
 def test_school_profile_endpoint_saves_cisce_isc_stream(client):
@@ -538,3 +540,99 @@ def test_school_profile_endpoint_rejects_invalid_session(client):
         json={"board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026"},
     )
     assert response.status_code == 422
+
+
+def test_school_curriculum_endpoint_returns_cbse_class6_reference_catalogue(client):
+    response = client.get(
+        "/api/school-curriculum",
+        params={
+            "board_code": "CBSE",
+            "grade_code": "CLASS_6",
+            "academic_session": "2026-27",
+            "medium_of_instruction": "English",
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["catalog_id"] == "CBSE-CLASS-6-2026-27-EN"
+    assert len(payload["subjects"]) == 7
+    assert sum(len(subject["chapters"]) for subject in payload["subjects"]) == 34
+
+
+def test_school_curriculum_endpoint_rejects_unimported_class(client):
+    response = client.get(
+        "/api/school-curriculum",
+        params={
+            "board_code": "CBSE",
+            "grade_code": "CLASS_7",
+            "academic_session": "2026-27",
+            "medium_of_instruction": "English",
+        },
+    )
+    assert response.status_code == 404
+    assert "CBSE Class 6" in response.json()["detail"]
+
+
+def test_school_curriculum_endpoint_rejects_wrong_medium(client):
+    response = client.get(
+        "/api/school-curriculum",
+        params={
+            "board_code": "CBSE",
+            "grade_code": "CLASS_6",
+            "academic_session": "2026-27",
+            "medium_of_instruction": "Kannada",
+        },
+    )
+    assert response.status_code == 404
+
+
+def test_school_profile_returns_partial_curriculum_coverage_for_cbse_class6(client):
+    response = client.post(
+        "/api/profile/school",
+        json={
+            "board_code": "CBSE",
+            "grade_code": "CLASS_6",
+            "academic_session": "2026-27",
+            "medium_of_instruction": "English",
+            "student_name": "Test Learner",
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["profile"]["curriculum_status"] == "PARTIALLY_IMPORTED"
+    assert payload["profile"]["subject_count"] == 7
+    assert payload["coverage"]["status"] == "PARTIALLY_IMPORTED"
+    assert payload["coverage"]["chapter_count"] == 34
+    assert len(payload["subjects"]) == 7
+    assert payload["coverage"]["question_bank_status"] == "NOT_IMPORTED"
+
+
+def test_school_profile_keeps_other_class_as_profile_only(client):
+    response = client.post(
+        "/api/profile/school",
+        json={
+            "board_code": "CBSE",
+            "grade_code": "CLASS_7",
+            "academic_session": "2026-27",
+            "medium_of_instruction": "English",
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["profile"]["curriculum_status"] == "PROFILE_ONLY"
+    assert payload["coverage"]["status"] == "NOT_IMPORTED"
+    assert payload["subjects"] == []
+
+
+def test_education_options_lists_exact_imported_school_catalogue_scope(client):
+    response = client.get("/api/education/options")
+    assert response.status_code == 200
+    loaded = response.json()["school"]["loaded_reference_catalogues"]
+    assert len(loaded) == 1
+    assert loaded[0]["board_code"] == "CBSE"
+    assert loaded[0]["grade_code"] == "CLASS_6"
+    assert loaded[0]["academic_session"] == "2026-27"
+    assert loaded[0]["medium_of_instruction"] == "English"
