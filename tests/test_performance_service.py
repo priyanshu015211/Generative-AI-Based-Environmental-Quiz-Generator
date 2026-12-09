@@ -60,3 +60,27 @@ def test_concept_needs_two_questions_before_weakness_classification():
     concept = build_performance_summary(attempts)["curriculum"]["concepts"][0]
     assert concept["status"] == "MORE_DATA"
     assert concept["questions_answered"] == 1
+
+
+def test_evs_attempts_are_summarised_by_topic_and_concept():
+    attempt = {
+        "attempt_id": "evs-1",
+        "learner_id": "learner-evs",
+        "mode": "EVS",
+        "topic": "Biodiversity and Habitats",
+        "topic_id": "BIODIVERSITY_HABITATS",
+        "education_system": "SCHOOL",
+        "score": 1,
+        "total": 2,
+        "accuracy_percent": 50.0,
+        "question_results": [
+            {"topic": "Biodiversity and Habitats", "topic_id": "BIODIVERSITY_HABITATS", "concept": "Biodiversity", "concept_id": "BIODIVERSITY", "is_correct": True},
+            {"topic": "Biodiversity and Habitats", "topic_id": "BIODIVERSITY_HABITATS", "concept": "Biodiversity", "concept_id": "BIODIVERSITY", "is_correct": False},
+        ],
+    }
+    summary = build_performance_summary([attempt])
+    assert summary["evs"]["attempt_count"] == 1
+    assert summary["evs"]["questions_answered"] == 2
+    assert summary["evs"]["topics"][0]["topic"] == "Biodiversity and Habitats"
+    assert summary["evs"]["concepts"][0]["status"] == "NEEDS_REVIEW"
+    assert summary["evs"]["weak_concepts"][0]["concept"] == "Biodiversity"
