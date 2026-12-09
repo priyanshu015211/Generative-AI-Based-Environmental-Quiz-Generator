@@ -651,6 +651,14 @@ def test_untrusted_browser_origin_cannot_mutate_api(client):
     assert response.json()["detail"] == "This browser origin is not allowed."
 
 
+def test_production_mutations_require_origin_header(client, monkeypatch):
+    from backend.app import main as app_module
+    monkeypatch.setattr(app_module, "APP_ENV", "production")
+    response = client.post("/api/auth/logout", json={})
+    assert response.status_code == 403
+    assert "trusted browser origin" in response.json()["detail"].lower()
+
+
 def test_signed_session_tokens_expire_and_reject_future_timestamps():
     from datetime import datetime, timedelta, timezone
     from backend.app import main

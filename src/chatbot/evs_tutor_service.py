@@ -38,3 +38,11 @@ def ask_tutor(*, learner_id: str, session_id: str | None, context: dict[str, Any
         "sources": context.get("sources", []),
         "retention_note": "Tutor conversation is held in API memory and is cleared when the backend restarts.",
     }
+
+
+def clear_tutor_sessions_for_learner(learner_id: str) -> int:
+    """Remove transient tutor conversations when a parent deletes a learner profile."""
+    stale = [key for key, value in TUTOR_SESSIONS.items() if value.get("learner_id") == learner_id]
+    for key in stale:
+        TUTOR_SESSIONS.pop(key, None)
+    return len(stale)

@@ -64,7 +64,7 @@ class QuestionDraftStore:
         pending = [row for row in rows if row.get("status") in {"PENDING_REVIEW", "PARTIALLY_REVIEWED"}]
         return pending[-100:][::-1]
 
-    def review_question(self, *, draft_id: str, question_id: str, decision: str, reviewer_note: str = "") -> dict[str, Any] | None:
+    def review_question(self, *, draft_id: str, question_id: str, decision: str, reviewer_note: str = "", reviewed_by: str = "EDUCATOR_TOKEN") -> dict[str, Any] | None:
         with _LOCK:
             rows = self._read()
             target = None
@@ -76,7 +76,7 @@ class QuestionDraftStore:
                             question["reviewer_note"] = reviewer_note[:500]
                             question["reviewed_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
                             question["editorial_status"] = "APPROVED_FOR_MANUAL_EXPORT" if decision == "APPROVED" else "REJECTED"
-                            question["reviewed_by"] = "EDUCATOR_TOKEN"
+                            question["reviewed_by"] = reviewed_by[:100]
                             target = row
                             break
                     if target:
@@ -91,6 +91,16 @@ class QuestionDraftStore:
             if target:
                 self._write(rows)
             return target
+
+    def delete_for_learner(self, learner_id: str) -> int:
+        """Erase every locally stored draft belonging to a deleted learner profile."""
+        with _LOCK:
+            rows = self._read()
+            retained = [row for row in rows if row.get("learner_id") != learner_id]
+            removed = len(rows) - len(retained)
+            if removed:
+                self._write(retained)
+            return removed
 
     def approved_questions(self, learner_id: str) -> list[dict[str, Any]]:
         rows = self.list_for_learner(learner_id)
