@@ -3,7 +3,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app.main import AI_USAGE, YOUTUBE_PROJECT_USAGE, QUIZ_ATTEMPTS, QUIZ_SESSIONS, app
+from backend.app.main import AI_USAGE, AI_IP_USAGE, AI_GLOBAL_USAGE, YOUTUBE_PROJECT_USAGE, QUIZ_ATTEMPTS, QUIZ_SESSIONS, app
 from src.chatbot.evs_tutor_service import TUTOR_SESSIONS
 
 
@@ -12,6 +12,8 @@ def client():
     QUIZ_SESSIONS.clear()
     QUIZ_ATTEMPTS.clear()
     AI_USAGE.clear()
+    AI_IP_USAGE.clear()
+    AI_GLOBAL_USAGE.clear()
     YOUTUBE_PROJECT_USAGE.clear()
     TUTOR_SESSIONS.clear()
     with TestClient(app) as test_client:
@@ -19,6 +21,8 @@ def client():
     QUIZ_SESSIONS.clear()
     QUIZ_ATTEMPTS.clear()
     AI_USAGE.clear()
+    AI_IP_USAGE.clear()
+    AI_GLOBAL_USAGE.clear()
     YOUTUBE_PROJECT_USAGE.clear()
     TUTOR_SESSIONS.clear()
 
@@ -257,21 +261,45 @@ def test_evs_performance_summary_aggregates_topic_and_concept(client):
     assert summary["evs"]["concepts"]
 
 
-def test_analytics_are_isolated_by_anonymous_browser_identifier(client):
+def test_analytics_are_isolated_by_signed_browser_cookie_not_client_supplied_identifier(client):
     _save_college_profile(client)
     options = _college_options(client).json()
     topic_id = options["topics"][0]["topic_id"]
     created = client.post("/api/quiz/evs", json={
-        "learner_id": "learner-alpha", "education_system": "UNIVERSITY", "topic_id": topic_id,
+        "learner_id": "attacker-chosen-id", "education_system": "UNIVERSITY", "topic_id": topic_id,
         "difficulty": "Easy", "question_type": "MCQ", "count": 3,
         "semester": 4, "pathway_code": "COMMON",
     }).json()
     stored = QUIZ_SESSIONS[created["quiz_id"]]["questions"]
     client.post(f"/api/quiz/{created['quiz_id']}/submit", json={"answers": {item["question_id"]: item["answer"] for item in stored}})
-    own = client.get("/api/analytics/summary", params={"learner_id": "learner-alpha"}).json()
-    other = client.get("/api/analytics/summary", params={"learner_id": "learner-beta"}).json()
+
+    own = client.get("/api/analytics/summary", params={"learner_id": "someone-elses-id"}).json()
     assert own["evs"]["questions_answered"] == 3
+
+    from fastapi.testclient import TestClient
+    with TestClient(app) as other_browser:
+        other = other_browser.get("/api/analytics/summary", params={"learner_id": "attacker-chosen-id"}).json()
     assert other["evs"]["questions_answered"] == 0
+
+
+def test_signed_session_cookie_is_httponly_and_tampering_rotates_identity(client):
+    first = client.get("/api/analytics/summary")
+    assert first.status_code == 200
+    cookie_header = first.headers.get("set-cookie", "").lower()
+    assert "httponly" in cookie_header
+    assert "samesite=lax" in cookie_header
+    assert "ecoquiz_session=" in cookie_header
+    original = client.cookies.get("ecoquiz_session")
+    assert original
+
+    tampered = original[:-1] + ("0" if original[-1] != "0" else "1")
+    client.cookies.clear()
+    client.cookies.set("ecoquiz_session", tampered, domain="testserver.local", path="/")
+    response = client.get("/api/analytics/summary")
+    assert response.status_code == 200
+    rotated = response.headers.get("set-cookie", "")
+    assert "ecoquiz_session=" in rotated
+    assert tampered not in rotated
 
 
 @pytest.mark.parametrize("path,method,body", [
@@ -439,7 +467,7 @@ def test_ai_generation_creates_separate_reviewable_draft_without_activating_bank
     assert len(payload["draft"]["questions"]) == 3
     assert payload["draft"]["questions"][0]["editorial_status"] == "AI_DRAFT_REVIEW_REQUIRED"
     assert payload["review_notice"].find("not been added") >= 0
-    listed = client.get("/api/ai/question-drafts", params={"learner_id": "school-learner"}).json()
+    listed = client.get("/api/ai/question-drafts").json()
     assert len(listed["drafts"]) == 1
     question_id = payload["draft"]["questions"][0]["question_id"]
     draft_id = payload["draft"]["draft_id"]
@@ -518,3 +546,131 @@ def test_learning_plan_endpoint_returns_empty_plan_for_new_learner(client):
     response = client.get("/api/learning/plan", params={"learner_id": "new-learner"})
     assert response.status_code == 200
     assert response.json()["empty_state"] is True
+
+
+def test_quiz_submission_is_bound_to_the_browser_session(client):
+    _save_school_profile(client)
+    topic_id = _school_options(client).json()["topics"][0]["topic_id"]
+    created = client.post("/api/quiz/evs", json={
+        "learner_id": "chosen-by-client", "education_system": "SCHOOL", "topic_id": topic_id,
+        "difficulty": "Easy", "question_type": "Mixed", "count": 3,
+        "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
+        "medium_of_instruction": "English",
+    }).json()
+    stored = QUIZ_SESSIONS[created["quiz_id"]]["questions"]
+    answers = {item["question_id"]: item["answer"] for item in stored}
+
+    from fastapi.testclient import TestClient
+    with TestClient(app) as different_browser:
+        denied = different_browser.post(f"/api/quiz/{created['quiz_id']}/submit", json={"answers": answers})
+    assert denied.status_code == 404
+    accepted = client.post(f"/api/quiz/{created['quiz_id']}/submit", json={"answers": answers})
+    assert accepted.status_code == 200
+
+
+def test_ai_generation_ip_limit_cannot_be_bypassed_by_new_browser_cookie(client, monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from backend.app import main
+    from src.ai_generation.draft_store import QuestionDraftStore
+
+    monkeypatch.setattr(main, "ai_is_configured", lambda: True)
+    monkeypatch.setattr(main, "AI_DRAFT_STORE", QuestionDraftStore(tmp_path / "ip-limited-drafts.json"))
+    monkeypatch.setattr(main, "AI_GENERATION_IP_DAILY_LIMIT", 1)
+    generated = [{
+        "question": f"Which environment provides habitat resources {index}?",
+        "type": "MCQ", "difficulty": "Easy",
+        "options": ["A forest", "A parking lot", "A shopping mall", "A concrete wall"],
+        "answer": "A forest", "explanation": "Forests provide food, water and shelter.",
+        "concept": "Habitats", "cognitive_level": "UNDERSTANDING",
+    } for index in range(3)]
+    monkeypatch.setattr(main, "generate_questions", lambda *args, **kwargs: generated)
+    payload = {
+        "learner_id": "client-selected-first-id", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
+        "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
+        "medium_of_instruction": "English", "difficulty": "Easy", "question_type": "Mixed", "count": 3,
+    }
+    first = client.post("/api/ai/questions/generate", json=payload)
+    assert first.status_code == 200
+
+    with TestClient(app) as second_browser:
+        second = second_browser.post(
+            "/api/ai/questions/generate",
+            headers={"X-Forwarded-For": "203.0.113.100"},
+            json={**payload, "learner_id": "different-client-id"},
+        )
+    assert second.status_code == 429
+    assert "network" in second.json()["detail"].lower()
+
+
+def test_question_drafts_cannot_be_read_by_guessing_another_learner_id(client, monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from backend.app import main
+    from src.ai_generation.draft_store import QuestionDraftStore
+
+    monkeypatch.setattr(main, "AI_DRAFT_STORE", QuestionDraftStore(tmp_path / "draft-isolation.json"))
+    main.AI_DRAFT_STORE.add_set(
+        draft_id="isolated-draft", learner_id="signed-cookie-owner",
+        context={"profile_scope": {}, "topic": {}, "sources": []},
+        questions=[], generation={},
+    )
+    # The current browser has a different signed identity; the query string is ignored.
+    response = client.get("/api/ai/question-drafts", params={"learner_id": "signed-cookie-owner"})
+    assert response.status_code == 200
+    assert response.json()["drafts"] == []
+
+    with TestClient(app) as owner_browser:
+        owner_browser.cookies.set("ecoquiz_session", "invalid-client-forged-session")
+        other = owner_browser.get("/api/ai/question-drafts").json()
+    assert other["drafts"] == []
+
+
+def test_untrusted_browser_origin_cannot_mutate_api(client):
+    response = client.post(
+        "/api/profile/school",
+        headers={"Origin": "https://untrusted.example"},
+        json={
+            "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
+            "medium_of_instruction": "English",
+        },
+    )
+    assert response.status_code == 403
+    assert response.json()["detail"] == "This browser origin is not allowed."
+
+
+def test_signed_session_tokens_expire_and_reject_future_timestamps():
+    from datetime import datetime, timedelta, timezone
+    from backend.app import main
+
+    now = datetime.now(timezone.utc)
+    expired_issued_at = str(int((now - timedelta(seconds=main.SESSION_COOKIE_MAX_AGE + 1)).timestamp()))
+    session_id = "a" * 32
+    expired_token = f"{session_id}.{expired_issued_at}.{main._session_signature(session_id, expired_issued_at)}"
+    assert main._read_signed_session(expired_token) is None
+
+    future_issued_at = str(int((now + timedelta(minutes=5)).timestamp()))
+    future_token = f"{session_id}.{future_issued_at}.{main._session_signature(session_id, future_issued_at)}"
+    assert main._read_signed_session(future_token) is None
+
+
+def test_learner_scoped_api_responses_are_not_cacheable(client):
+    response = client.get("/api/analytics/summary")
+    assert response.status_code == 200
+    assert response.headers.get("cache-control") == "no-store"
+    assert response.headers.get("x-content-type-options") == "nosniff"
+    assert response.headers.get("x-frame-options") == "DENY"
+
+
+def test_forwarded_ip_header_is_not_trusted_for_rate_limit_identity(client, monkeypatch):
+    from backend.app import main
+
+    first_request_ip = main._request_ip
+    # The IP identity is derived from the ASGI peer address, not a caller-provided header.
+    request = type("RequestStub", (), {"client": type("Client", (), {"host": "203.0.113.10"})()})()
+    assert first_request_ip(request) == "203.0.113.10"
+
+
+def test_educator_review_queue_is_not_cacheable(client, monkeypatch):
+    monkeypatch.setenv("EDUCATOR_REVIEW_TOKEN", "test-educator-secret")
+    response = client.get("/api/ai/question-drafts/review-queue", headers={"X-Educator-Token": "test-educator-secret"})
+    assert response.status_code == 200
+    assert response.headers.get("cache-control") == "no-store"

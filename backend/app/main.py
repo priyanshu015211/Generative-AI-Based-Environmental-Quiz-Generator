@@ -10,11 +10,14 @@ import os
 import re
 import uuid
 import secrets
-from datetime import date
+import hmac
+import hashlib
+import threading
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Header, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query, Request, Response, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 
@@ -68,6 +71,27 @@ from .schemas import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(PROJECT_ROOT / ".env")
+
+APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
+SESSION_COOKIE_NAME = "ecoquiz_session"
+SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 30
+_configured_session_secret = os.getenv("ECOQUIZ_SESSION_SECRET", "").strip()
+if APP_ENV in {"production", "prod"} and len(_configured_session_secret) < 32:
+    raise RuntimeError(
+        "ECOQUIZ_SESSION_SECRET must contain at least 32 characters in production. "
+        "Generate one with: python -c \"import secrets; print(secrets.token_urlsafe(48))\""
+    )
+# In development, an ephemeral key is acceptable: restarting the API intentionally
+# invalidates anonymous sessions. Production must use a stable secret shared by all workers.
+SESSION_SIGNING_KEY = (
+    _configured_session_secret.encode("utf-8")
+    if _configured_session_secret
+    else secrets.token_bytes(48)
+)
+COOKIE_SAMESITE = os.getenv("ECOQUIZ_COOKIE_SAMESITE", "lax").strip().lower()
+if COOKIE_SAMESITE not in {"lax", "strict", "none"}:
+    raise RuntimeError("ECOQUIZ_COOKIE_SAMESITE must be lax, strict, or none.")
+COOKIE_SECURE = APP_ENV in {"production", "prod"} or COOKIE_SAMESITE == "none"
 CATALOG_PATH = (
     PROJECT_ROOT / "data" / "curricula" / "college" / "vtu" / "be_aiml_2025.json"
 )
@@ -87,21 +111,41 @@ app = FastAPI(
     description="EVS-only learning and assessment API for school and college learners, with JSON curriculum context and session analytics.",
 )
 
-allowed_origins = [
-    item.strip()
-    for item in os.getenv(
-        "ECOQUIZ_CORS_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173",
-    ).split(",")
-    if item.strip()
-]
+_cors_setting = os.getenv(
+    "ECOQUIZ_CORS_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173",
+).strip()
+allowed_origins = [item.strip() for item in _cors_setting.split(",") if item.strip()]
+if "*" in allowed_origins:
+    raise RuntimeError("ECOQUIZ_CORS_ORIGINS cannot contain '*' while credentialed sessions are enabled.")
+if APP_ENV in {"production", "prod"} and not os.getenv("ECOQUIZ_CORS_ORIGINS", "").strip():
+    raise RuntimeError("Set ECOQUIZ_CORS_ORIGINS to the exact frontend origin(s) in production.")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["*"],
+    allow_headers=["Content-Type", "X-Educator-Token"],
 )
+
+
+@app.middleware("http")
+async def reject_untrusted_browser_origins(request: Request, call_next):
+    """Reject cross-origin browser mutations even if a request bypasses CORS preflight."""
+    origin = request.headers.get("origin")
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"} and origin and origin not in allowed_origins:
+        from starlette.responses import JSONResponse
+        blocked = JSONResponse(status_code=403, content={"detail": "This browser origin is not allowed."})
+        blocked.headers["X-Content-Type-Options"] = "nosniff"
+        blocked.headers["X-Frame-Options"] = "DENY"
+        blocked.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        blocked.headers["Cache-Control"] = "no-store"
+        return blocked
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
 
 # Read-only content is loaded from the versioned project JSON files.
 CATALOG: dict[str, Any] = load_curriculum_catalog(CATALOG_PATH)
@@ -124,27 +168,118 @@ VTU_BCS508_OPTIONS = build_vtu_bcs508_options(VTU_BCS508_BUNDLE)
 QUIZ_SESSIONS: dict[str, dict[str, Any]] = {}
 QUIZ_ATTEMPTS: list[dict[str, Any]] = []
 AI_DRAFT_STORE = QuestionDraftStore()
+# Process-local counters are layered: a signed browser session cannot be forged by
+# choosing a learner_id, and IP/global budgets constrain cookie rotation.
 AI_USAGE: dict[tuple[str, str, str], int] = {}
+AI_IP_USAGE: dict[tuple[str, str, str], int] = {}
+AI_GLOBAL_USAGE: dict[tuple[str, str], int] = {}
 YOUTUBE_PROJECT_USAGE: dict[str, int] = {}
 YOUTUBE_PROJECT_DAILY_LIMIT = 80  # Leave headroom below the default 100 search.list calls/day.
+AI_GENERATION_IP_DAILY_LIMIT = 50
+AI_GENERATION_GLOBAL_DAILY_LIMIT = 100
+AI_TUTOR_IP_DAILY_LIMIT = 200
+AI_TUTOR_GLOBAL_DAILY_LIMIT = 1000
+_USAGE_LOCK = threading.Lock()
+_YOUTUBE_LOCK = threading.Lock()
 
 
-def _enforce_ai_daily_limit(learner_id: str, action: str, limit: int) -> None:
-    day_key = date.today().isoformat()
-    key = (learner_id, action, day_key)
-    used = AI_USAGE.get(key, 0)
-    if used >= limit:
-        raise HTTPException(status_code=429, detail=f"Daily {action} limit reached ({limit}). Try again tomorrow.")
-    AI_USAGE[key] = used + 1
+def _session_signature(session_id: str, issued_at: str) -> str:
+    signed_payload = f"{session_id}.{issued_at}".encode("ascii")
+    return hmac.new(SESSION_SIGNING_KEY, signed_payload, hashlib.sha256).hexdigest()
 
 
-def _enforce_youtube_daily_limits(learner_id: str) -> None:
-    day_key = date.today().isoformat()
-    project_used = YOUTUBE_PROJECT_USAGE.get(day_key, 0)
-    if project_used >= YOUTUBE_PROJECT_DAILY_LIMIT:
-        raise HTTPException(status_code=429, detail="The EcoQuiz daily YouTube search budget has been reached. Try again tomorrow.")
-    _enforce_ai_daily_limit(learner_id, "YouTube video searches", 8)
-    YOUTUBE_PROJECT_USAGE[day_key] = project_used + 1
+def _read_signed_session(token: str | None) -> str | None:
+    if not token:
+        return None
+    parts = token.split(".")
+    if len(parts) != 3:
+        return None
+    session_id, issued_at, supplied_signature = parts
+    if not re.fullmatch(r"[0-9a-f]{32}", session_id) or not issued_at.isdigit():
+        return None
+    issued = int(issued_at)
+    now = int(datetime.now(timezone.utc).timestamp())
+    if issued > now + 60 or now - issued > SESSION_COOKIE_MAX_AGE:
+        return None
+    expected_signature = _session_signature(session_id, issued_at)
+    if not hmac.compare_digest(supplied_signature, expected_signature):
+        return None
+    return session_id
+
+
+def get_learner_id(request: Request, response: Response) -> str:
+    """Resolve a pseudonymous learner ID from an HttpOnly, signed cookie.
+
+    This is browser-session isolation, not user authentication. It prevents callers
+    from selecting another learner's ID in query strings or JSON request bodies.
+    """
+    session_id = _read_signed_session(request.cookies.get(SESSION_COOKIE_NAME))
+    if session_id is None:
+        session_id = uuid.uuid4().hex
+        issued_at = str(int(datetime.now(timezone.utc).timestamp()))
+        response.set_cookie(
+            key=SESSION_COOKIE_NAME,
+            value=f"{session_id}.{issued_at}.{_session_signature(session_id, issued_at)}",
+            max_age=SESSION_COOKIE_MAX_AGE,
+            httponly=True,
+            secure=COOKIE_SECURE,
+            samesite=COOKIE_SAMESITE,
+            path="/",
+        )
+    response.headers["Cache-Control"] = "no-store"
+    return session_id
+
+
+def _request_ip(request: Request) -> str:
+    # Do not trust arbitrary X-Forwarded-For headers. Configure Uvicorn's
+    # forwarded-allow-ips only for a trusted reverse proxy in production.
+    return request.client.host if request.client else "unknown"
+
+
+def _enforce_ai_daily_limit(
+    learner_id: str,
+    client_ip: str,
+    action: str,
+    *,
+    learner_limit: int,
+    ip_limit: int,
+    global_limit: int,
+) -> None:
+    day_key = datetime.now(timezone.utc).date().isoformat()
+    learner_key = (learner_id, action, day_key)
+    ip_key = (client_ip, action, day_key)
+    global_key = (action, day_key)
+    with _USAGE_LOCK:
+        # Discard stale daily keys so process-local counters do not grow forever.
+        for store in (AI_USAGE, AI_IP_USAGE):
+            stale = [key for key in store if key[-1] != day_key]
+            for key in stale:
+                store.pop(key, None)
+        stale_global = [key for key in AI_GLOBAL_USAGE if key[-1] != day_key]
+        for key in stale_global:
+            AI_GLOBAL_USAGE.pop(key, None)
+        if AI_USAGE.get(learner_key, 0) >= learner_limit:
+            raise HTTPException(status_code=429, detail=f"Daily {action} limit reached for this browser session ({learner_limit}). Try again tomorrow.")
+        if AI_IP_USAGE.get(ip_key, 0) >= ip_limit:
+            raise HTTPException(status_code=429, detail=f"Daily {action} limit reached for this network ({ip_limit}). Try again tomorrow.")
+        if AI_GLOBAL_USAGE.get(global_key, 0) >= global_limit:
+            raise HTTPException(status_code=429, detail=f"EcoQuiz daily {action} budget reached ({global_limit}). Try again tomorrow.")
+        AI_USAGE[learner_key] = AI_USAGE.get(learner_key, 0) + 1
+        AI_IP_USAGE[ip_key] = AI_IP_USAGE.get(ip_key, 0) + 1
+        AI_GLOBAL_USAGE[global_key] = AI_GLOBAL_USAGE.get(global_key, 0) + 1
+
+
+def _enforce_youtube_daily_limits(learner_id: str, client_ip: str) -> None:
+    day_key = datetime.now(timezone.utc).date().isoformat()
+    with _YOUTUBE_LOCK:
+        project_used = YOUTUBE_PROJECT_USAGE.get(day_key, 0)
+        if project_used >= YOUTUBE_PROJECT_DAILY_LIMIT:
+            raise HTTPException(status_code=429, detail="The EcoQuiz daily YouTube search budget has been reached. Try again tomorrow.")
+        _enforce_ai_daily_limit(
+            learner_id, client_ip, "YouTube video searches",
+            learner_limit=8, ip_limit=20, global_limit=YOUTUBE_PROJECT_DAILY_LIMIT,
+        )
+        YOUTUBE_PROJECT_USAGE[day_key] = project_used + 1
 
 
 def _resolve_evs_ai_context(payload: EVSProfileContextRequest) -> dict[str, Any]:
@@ -447,7 +582,7 @@ def retired_curriculum_quiz() -> dict[str, Any]:
 
 
 @app.post("/api/quiz/evs")
-def create_evs_quiz(payload: CreateEVSQuizRequest) -> dict[str, Any]:
+def create_evs_quiz(payload: CreateEVSQuizRequest, learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
     """Create an EVS quiz only from the exact board/class or university-scheme bank."""
     if payload.education_system == "SCHOOL":
         bundle = find_school_evs_bundle(SCHOOL_EVS_BUNDLES, payload.board_code, payload.grade_code, payload.academic_session, payload.medium_of_instruction)
@@ -536,7 +671,7 @@ def create_evs_quiz(payload: CreateEVSQuizRequest) -> dict[str, Any]:
         "content_notice": content_notice, **profile_context,
     }
     QUIZ_SESSIONS[quiz_id] = {
-        "learner_id": payload.learner_id, **session_metadata,
+        "learner_id": learner_id, **session_metadata,
         "questions": session_questions, "result": None,
     }
     return {"quiz_id": quiz_id, **session_metadata, "question_count": len(public_questions), "questions": public_questions}
@@ -548,12 +683,14 @@ def retired_generic_quiz() -> dict[str, Any]:
 
 
 @app.post("/api/quiz/{quiz_id}/submit")
-def submit_quiz(quiz_id: str, payload: QuizSubmission) -> dict[str, Any]:
+def submit_quiz(quiz_id: str, payload: QuizSubmission, learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
     session = QUIZ_SESSIONS.get(quiz_id)
     if session is None:
         raise HTTPException(status_code=404, detail="Quiz not found or the API session has expired.")
     if session.get("mode") != "EVS":
         raise HTTPException(status_code=410, detail="Only EVS quiz sessions can be submitted.")
+    if session.get("learner_id") != learner_id:
+        raise HTTPException(status_code=404, detail="Quiz not found for this browser session.")
     if session["result"] is not None:
         raise HTTPException(status_code=409, detail="This quiz has already been submitted.")
 
@@ -631,19 +768,9 @@ def submit_quiz(quiz_id: str, payload: QuizSubmission) -> dict[str, Any]:
 
 
 @app.get("/api/analytics/summary")
-def get_analytics_summary(
-    learner_id: str = Query(
-        default="anonymous",
-        min_length=3,
-        max_length=80,
-        pattern=r"^[A-Za-z0-9._:-]+$",
-    ),
-) -> dict[str, Any]:
-    """Return in-memory progress for one anonymous browser learner identifier."""
-    learner_attempts = [
-        attempt for attempt in QUIZ_ATTEMPTS
-        if attempt.get("learner_id") == learner_id
-    ]
+def get_analytics_summary(learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
+    """Return progress for the signed anonymous browser session."""
+    learner_attempts = [attempt for attempt in QUIZ_ATTEMPTS if attempt.get("learner_id") == learner_id]
     return build_performance_summary(learner_attempts)
 
 
@@ -662,14 +789,14 @@ def get_ai_status() -> dict[str, Any]:
 
 
 @app.post("/api/ai/questions/generate")
-def generate_evs_question_draft(payload: GenerateEVSQuestionsRequest) -> dict[str, Any]:
+def generate_evs_question_draft(payload: GenerateEVSQuestionsRequest, request: Request, learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
     if not ai_is_configured():
         raise HTTPException(status_code=503, detail="AI is not configured. Add OPENAI_API_KEY to .env and restart the backend.")
     context = _resolve_evs_ai_context(payload)
     policy = context["stage_policy"]
     if payload.difficulty not in policy["allowed_difficulties"]:
         raise HTTPException(status_code=422, detail=f"{payload.difficulty} difficulty is not available for {policy['label']}.")
-    _enforce_ai_daily_limit(payload.learner_id, "question generation", 10)
+    _enforce_ai_daily_limit(learner_id, _request_ip(request), "question generation", learner_limit=10, ip_limit=AI_GENERATION_IP_DAILY_LIMIT, global_limit=AI_GENERATION_GLOBAL_DAILY_LIMIT)
     try:
         questions = generate_questions(context, difficulty=payload.difficulty, question_type=payload.question_type, count=payload.count)
     except ValueError as exc:
@@ -684,7 +811,7 @@ def generate_evs_question_draft(payload: GenerateEVSQuestionsRequest) -> dict[st
         for question in questions
     ]
     row = AI_DRAFT_STORE.add_set(
-        draft_id=draft_id, learner_id=payload.learner_id, context=context,
+        draft_id=draft_id, learner_id=learner_id, context=context,
         questions=questions, generation={"difficulty": payload.difficulty, "question_type": payload.question_type, "count": payload.count, "provider": os.getenv("OPENAI_MODEL", "gpt-4o-mini")},
     )
     return {"draft": row, "review_notice": "AI-generated questions are unapproved drafts. They have not been added to the active EVS question bank."}
@@ -692,8 +819,8 @@ def generate_evs_question_draft(payload: GenerateEVSQuestionsRequest) -> dict[st
 
 @app.get("/api/ai/question-drafts")
 def list_evs_question_drafts(
-    learner_id: str = Query(min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$"),
     status: str | None = Query(default=None, pattern="^(PENDING_REVIEW|PARTIALLY_REVIEWED|REVIEWED|APPROVED_FOR_MANUAL_EXPORT)$"),
+    learner_id: str = Depends(get_learner_id),
 ) -> dict[str, Any]:
     return {"drafts": AI_DRAFT_STORE.list_for_learner(learner_id, status=status), "storage_mode": "JSON_FILE"}
 
@@ -707,8 +834,12 @@ def _require_educator_reviewer(token: str | None) -> None:
 
 
 @app.get("/api/ai/question-drafts/review-queue")
-def get_educator_review_queue(x_educator_token: str | None = Header(default=None)) -> dict[str, Any]:
+def get_educator_review_queue(
+    response: Response,
+    x_educator_token: str | None = Header(default=None),
+) -> dict[str, Any]:
     _require_educator_reviewer(x_educator_token)
+    response.headers["Cache-Control"] = "no-store"
     return {"drafts": AI_DRAFT_STORE.list_pending_for_review(), "storage_mode": "JSON_FILE"}
 
 
@@ -717,9 +848,11 @@ def review_evs_question_draft(
     draft_id: str,
     question_id: str,
     payload: ReviewGeneratedQuestionRequest,
+    response: Response,
     x_educator_token: str | None = Header(default=None),
 ) -> dict[str, Any]:
     _require_educator_reviewer(x_educator_token)
+    response.headers["Cache-Control"] = "no-store"
     row = AI_DRAFT_STORE.review_question(
         draft_id=draft_id, question_id=question_id,
         decision=payload.decision, reviewer_note=payload.reviewer_note,
@@ -730,14 +863,14 @@ def review_evs_question_draft(
 
 
 @app.post("/api/ai/tutor/chat")
-def chat_with_evs_tutor(payload: EVSTutorRequest) -> dict[str, Any]:
+def chat_with_evs_tutor(payload: EVSTutorRequest, request: Request, learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
     if not ai_is_configured():
         raise HTTPException(status_code=503, detail="AI tutor is not configured. Add OPENAI_API_KEY to .env and restart the backend.")
     context = _resolve_evs_ai_context(payload)
-    _enforce_ai_daily_limit(payload.learner_id, "tutor messages", 50)
+    _enforce_ai_daily_limit(learner_id, _request_ip(request), "tutor messages", learner_limit=50, ip_limit=AI_TUTOR_IP_DAILY_LIMIT, global_limit=AI_TUTOR_GLOBAL_DAILY_LIMIT)
     try:
         return ask_tutor(
-            learner_id=payload.learner_id, session_id=payload.session_id,
+            learner_id=learner_id, session_id=payload.session_id,
             context=context, message=payload.message,
         )
     except ValueError as exc:
@@ -747,7 +880,7 @@ def chat_with_evs_tutor(payload: EVSTutorRequest) -> dict[str, Any]:
 
 
 @app.post("/api/videos/recommendations")
-def get_evs_video_recommendations(payload: EVSProfileContextRequest) -> dict[str, Any]:
+def get_evs_video_recommendations(payload: EVSProfileContextRequest, request: Request, learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
     context = _resolve_evs_ai_context(payload)
     topic = context["topic"]
     topic_name = topic.get("topic_name") or topic.get("topic") or "Environmental Studies"
@@ -757,7 +890,7 @@ def get_evs_video_recommendations(payload: EVSProfileContextRequest) -> dict[str
     if youtube_is_configured():
         # Local prototype guardrail. A real deployment needs shared rate limiting
         # and quota accounting across all application instances.
-        _enforce_youtube_daily_limits(payload.learner_id)
+        _enforce_youtube_daily_limits(learner_id, _request_ip(request))
     try:
         result = search_evs_videos(query_topic, learner_stage=stage)
     except RuntimeError as exc:
@@ -767,8 +900,8 @@ def get_evs_video_recommendations(payload: EVSProfileContextRequest) -> dict[str
 
 @app.get("/api/learning/plan")
 def get_personalized_learning_plan(
-    learner_id: str = Query(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$"),
     learner_stage: str | None = Query(default=None, pattern="^(EARLY_FOUNDATION|FOUNDATION|MIDDLE|SECONDARY|SENIOR_SECONDARY|COLLEGE)$"),
+    learner_id: str = Depends(get_learner_id),
 ) -> dict[str, Any]:
     from src.analytics.learning_plan_service import build_personalized_learning_plan
     learner_attempts = [attempt for attempt in QUIZ_ATTEMPTS if attempt.get("learner_id") == learner_id]

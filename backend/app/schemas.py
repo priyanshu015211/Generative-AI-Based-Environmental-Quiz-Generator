@@ -28,7 +28,7 @@ class SchoolProfileRequest(BaseModel):
 
 
 class CreateQuizRequest(BaseModel):
-    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
+    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$", description="Deprecated compatibility field; ignored. Learner identity is derived from the signed HttpOnly session cookie.")
     topic: str = Field(min_length=1, max_length=100)
     difficulty: Literal["Easy", "Medium", "Hard"]
     question_type: Literal["MCQ", "True/False", "Scenario-based"]
@@ -49,7 +49,7 @@ class QuizSubmission(BaseModel):
 class CreateCurriculumQuizRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
+    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$", description="Deprecated compatibility field; ignored. Learner identity is derived from the signed HttpOnly session cookie.")
 
     course_code: str = Field(min_length=3, max_length=30)
     module_number: int | None = Field(default=None, ge=1, le=20)
@@ -67,7 +67,7 @@ class CreateCurriculumQuizRequest(BaseModel):
 class CreateEVSQuizRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
+    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$", description="Deprecated compatibility field; ignored. Learner identity is derived from the signed HttpOnly session cookie.")
     education_system: Literal["SCHOOL", "UNIVERSITY"]
     topic_id: str = Field(min_length=2, max_length=80)
     difficulty: Literal["Easy", "Medium", "Hard"] = "Easy"
@@ -92,7 +92,7 @@ class CreateEVSQuizRequest(BaseModel):
 class EVSProfileContextRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
-    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
+    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$", description="Deprecated compatibility field; ignored. Learner identity is derived from the signed HttpOnly session cookie.")
     education_system: Literal["SCHOOL", "UNIVERSITY"]
     topic_id: str = Field(min_length=2, max_length=100)
     board_code: str | None = Field(default=None, max_length=30)
