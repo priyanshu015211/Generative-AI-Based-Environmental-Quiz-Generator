@@ -134,6 +134,20 @@ class AccountLoginRequest(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
 
+class AccountEmailRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    email: str = Field(min_length=5, max_length=254)
+
+
+class AccountTokenRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    token: str = Field(min_length=20, max_length=200)
+
+
+class PasswordResetRequest(AccountTokenRequest):
+    new_password: str = Field(min_length=12, max_length=128)
+
+
 class CreateManagedStudentRequest(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     display_name: str = Field(min_length=1, max_length=80)

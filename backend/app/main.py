@@ -9,17 +9,21 @@ from __future__ import annotations
 
 import os
 import re
+import ipaddress
 import uuid
 import secrets
 import hmac
 import hashlib
 import threading
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request, Response, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from dotenv import load_dotenv
 
 from src.analytics.performance_service import build_attempt_record, build_performance_summary
@@ -71,6 +75,9 @@ from .schemas import (
     ReviewGeneratedQuestionRequest,
     AccountRegisterRequest,
     AccountLoginRequest,
+    AccountEmailRequest,
+    AccountTokenRequest,
+    PasswordResetRequest,
     CreateManagedStudentRequest,
     CreateClassroomRequest,
     GrantEducatorAccessRequest,
@@ -80,14 +87,16 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(PROJECT_ROOT / ".env")
 
 from src.database import account_store
+from src.security.redis_rate_limit import check_redis, enforce_shared_daily_limits, redis_is_configured
+from src.notifications.email_service import send_account_action_email, smtp_is_configured
 
 APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
 SESSION_COOKIE_NAME = "ecoquiz_session"
 SESSION_COOKIE_MAX_AGE = 60 * 60 * 24 * 30
 _configured_session_secret = os.getenv("ECOQUIZ_SESSION_SECRET", "").strip()
-if APP_ENV in {"production", "prod"} and len(_configured_session_secret) < 32:
+if APP_ENV in {"production", "prod"} and len(_configured_session_secret) < 48:
     raise RuntimeError(
-        "ECOQUIZ_SESSION_SECRET must contain at least 32 characters in production. "
+        "ECOQUIZ_SESSION_SECRET must contain at least 48 characters in production. "
         "Generate one with: python -c \"import secrets; print(secrets.token_urlsafe(48))\""
     )
 # In development, an ephemeral key is acceptable: restarting the API intentionally
@@ -101,6 +110,37 @@ COOKIE_SAMESITE = os.getenv("ECOQUIZ_COOKIE_SAMESITE", "lax").strip().lower()
 if COOKIE_SAMESITE not in {"lax", "strict", "none"}:
     raise RuntimeError("ECOQUIZ_COOKIE_SAMESITE must be lax, strict, or none.")
 COOKIE_SECURE = APP_ENV in {"production", "prod"} or COOKIE_SAMESITE == "none"
+
+
+def _validate_production_host_configuration(hosts: list[str], origins: list[str]) -> None:
+    """Require explicit public hostnames and origins that match the host allowlist."""
+    if not hosts or "*" in hosts:
+        raise RuntimeError("Set ECOQUIZ_ALLOWED_HOSTS to exact public hostnames in production; wildcards are not allowed.")
+    hostname_pattern = re.compile(
+        r"^(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\.(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?))*$"
+    )
+    normalized_hosts: set[str] = set()
+    for raw_host in hosts:
+        host = raw_host.strip().lower()
+        if not host or "/" in host or "://" in host or ":" in host:
+            raise RuntimeError("ECOQUIZ_ALLOWED_HOSTS must contain hostnames only, without schemes, ports or paths.")
+        try:
+            address = ipaddress.ip_address(host)
+        except ValueError:
+            if not hostname_pattern.fullmatch(host) or host == "localhost" or host.endswith((".localhost", ".local")):
+                raise RuntimeError("Production allowed hosts must be valid public DNS hostnames or globally routable IP addresses.")
+        else:
+            if not address.is_global:
+                raise RuntimeError("Production allowed hosts cannot include private, loopback or link-local IP addresses.")
+        normalized_hosts.add(host)
+
+    for origin in origins:
+        parsed = urlsplit(origin)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.hostname.lower() not in normalized_hosts:
+            raise RuntimeError("Every production CORS origin must use HTTPS and its hostname must appear in ECOQUIZ_ALLOWED_HOSTS.")
+        if parsed.username or parsed.password or parsed.path or parsed.query or parsed.fragment:
+            raise RuntimeError("ECOQUIZ_CORS_ORIGINS values must be origin-only URLs without credentials, paths, query strings or fragments.")
+
 CATALOG_PATH = (
     PROJECT_ROOT / "data" / "curricula" / "college" / "vtu" / "be_aiml_2025.json"
 )
@@ -114,24 +154,43 @@ COLLEGE_EVS_MANIFEST_PATH = DEFAULT_COLLEGE_EVS_MANIFEST_PATH
 SCHOOL_EVS_REGISTRY_PATH = DEFAULT_SCHOOL_EVS_REGISTRY_PATH
 COLLEGE_2022_PROFILE_PATH = PROJECT_ROOT / "data" / "curricula" / "college" / "vtu" / "be_aiml_2022_evs_profile.json"
 
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    """Fail fast when durable production dependencies are missing or unavailable."""
+    production = APP_ENV in {"production", "prod"}
+    if production:
+        _validate_production_host_configuration(allowed_hosts, allowed_origins)
+        if not redis_is_configured():
+            raise RuntimeError("REDIS_URL is required in production for shared rate limits.")
+        if not os.getenv("GEMINI_API_KEY", "").strip():
+            raise RuntimeError("GEMINI_API_KEY is required in production for configured AI learning features.")
+        if not smtp_is_configured():
+            raise RuntimeError("Configure valid SMTP_HOST, SMTP_PORT, SMTP_FROM and HTTPS ECOQUIZ_PUBLIC_URL before production account registration.")
+        email_link_host = urlsplit(os.getenv("ECOQUIZ_PUBLIC_URL", "")).hostname
+        if not email_link_host or email_link_host.lower() not in allowed_hosts:
+            raise RuntimeError("The ECOQUIZ_PUBLIC_URL hostname must be included in ECOQUIZ_ALLOWED_HOSTS.")
+        if any(origin.startswith("http://") or "localhost" in origin or "127.0.0.1" in origin for origin in allowed_origins):
+            raise RuntimeError("Production CORS origins must use HTTPS public origins; localhost is not allowed.")
+    account_store.initialize_database(create_schema=not production)
+    if production:
+        check_redis()
+    yield
+
+
 app = FastAPI(
     title="EcoQuiz AI API",
     version="1.0.0",
     description="EVS-only learning and assessment API with parent-managed student profiles, educator access and persistent account progress.",
+    lifespan=lifespan,
 )
-
-
-@app.on_event("startup")
-def initialize_persistent_storage() -> None:
-    """Initialize local development storage; production requires an applied MySQL schema."""
-    production = APP_ENV in {"production", "prod"}
-    account_store.initialize_database(create_schema=not production)
 
 _cors_setting = os.getenv(
     "ECOQUIZ_CORS_ORIGINS",
     "http://localhost:5173,http://127.0.0.1:5173",
 ).strip()
 allowed_origins = [item.strip() for item in _cors_setting.split(",") if item.strip()]
+_allowed_hosts_setting = os.getenv("ECOQUIZ_ALLOWED_HOSTS", "").strip()
+allowed_hosts = [item.strip().lower() for item in _allowed_hosts_setting.split(",") if item.strip()]
 if "*" in allowed_origins:
     raise RuntimeError("ECOQUIZ_CORS_ORIGINS cannot contain '*' while credentialed sessions are enabled.")
 if APP_ENV in {"production", "prod"} and not os.getenv("ECOQUIZ_CORS_ORIGINS", "").strip():
@@ -143,11 +202,45 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "X-Educator-Token"],
 )
+if APP_ENV in {"production", "prod"}:
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts)
 
 
 @app.middleware("http")
 async def reject_untrusted_browser_origins(request: Request, call_next):
-    """Reject cross-origin browser mutations even if a request bypasses CORS preflight."""
+    """Reject oversized requests and untrusted browser origins before route handling."""
+    content_length = request.headers.get("content-length")
+    if content_length:
+        try:
+            if int(content_length) > 512 * 1024:
+                from starlette.responses import JSONResponse
+                return JSONResponse(status_code=413, content={"detail": "Request body is too large."})
+        except ValueError:
+            from starlette.responses import JSONResponse
+            return JSONResponse(status_code=400, content={"detail": "Invalid Content-Length header."})
+
+    # Email verification exists, but verifiable parental consent and institutional
+    # educator verification are not integrated. Keep learner workflows read-only
+    # in production until those independent safeguards are verified.
+    if APP_ENV in {"production", "prod"}:
+        path = request.url.path
+        production_blocked = (
+            path == "/api/parent/children" or path.startswith("/api/parent/children/")
+            or path.startswith("/api/educator/")
+            or path in {"/api/profile", "/api/profile/school", "/api/analytics/summary", "/api/learning/plan"}
+            or path == "/api/quiz/evs" or (path.startswith("/api/quiz/") and path.endswith("/submit"))
+            or path.startswith("/api/ai/") and path != "/api/ai/status"
+            or path == "/api/videos/recommendations"
+        )
+        if production_blocked:
+            from starlette.responses import JSONResponse
+            blocked = JSONResponse(
+                status_code=503,
+                content={"detail": "Learner accounts and learning workflows are disabled in production until email verification, parental consent and educator verification are integrated and independently validated."},
+            )
+            blocked.headers["Cache-Control"] = "no-store"
+            return blocked
+
     origin = request.headers.get("origin")
     is_mutation = request.method in {"POST", "PUT", "PATCH", "DELETE"}
     production = APP_ENV in {"production", "prod"}
@@ -166,6 +259,9 @@ async def reject_untrusted_browser_origins(request: Request, call_next):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    if APP_ENV in {"production", "prod"}:
+        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
     return response
 
 # Read-only content is loaded from the versioned project JSON files.
@@ -293,7 +389,32 @@ def _enforce_ai_daily_limit(
     ip_limit: int,
     global_limit: int,
 ) -> None:
-    day_key = datetime.now(timezone.utc).date().isoformat()
+    now = datetime.now(timezone.utc)
+    day_key = now.date().isoformat()
+    if redis_is_configured():
+        # Hash identifiers so Redis key names do not expose learner IDs or IP addresses.
+        ttl_seconds = max(60, int((now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp() + 86400 - now.timestamp())) + 60)
+        digest = lambda value: hashlib.sha256(value.encode("utf-8")).hexdigest()
+        keys = [
+            f"ecoquiz:daily:v1:learner:{digest(learner_id)}:{digest(action)}:{day_key}",
+            f"ecoquiz:daily:v1:ip:{digest(client_ip)}:{digest(action)}:{day_key}",
+            f"ecoquiz:daily:v1:global:{digest(action)}:{day_key}",
+        ]
+        try:
+            rejected_index, current_count = enforce_shared_daily_limits(
+                keys, [learner_limit, ip_limit, global_limit], ttl_seconds=ttl_seconds,
+            )
+        except Exception as exc:
+            # Never bypass abuse controls when the shared store is unhealthy.
+            raise HTTPException(status_code=503, detail="The shared usage-control service is temporarily unavailable.") from exc
+        if rejected_index == 1:
+            raise HTTPException(status_code=429, detail=f"Daily {action} limit reached for this browser session ({learner_limit}). Try again tomorrow.")
+        if rejected_index == 2:
+            raise HTTPException(status_code=429, detail=f"Daily {action} limit reached for this network ({ip_limit}). Try again tomorrow.")
+        if rejected_index == 3:
+            raise HTTPException(status_code=429, detail=f"EcoQuiz daily {action} budget reached ({global_limit}). Try again tomorrow.")
+        return
+
     learner_key = (learner_id, action, day_key)
     ip_key = (client_ip, action, day_key)
     global_key = (action, day_key)
@@ -401,11 +522,79 @@ def register_account(payload: AccountRegisterRequest, request: Request) -> dict[
     try:
         user = account_store.register_account(email=payload.email, password=payload.password,
                                               display_name=payload.display_name, role=payload.role)
+        if APP_ENV in {"production", "prod"}:
+            token = account_store.issue_account_action_token(user_id=user["id"], purpose="VERIFY_EMAIL", ttl_minutes=60)
+            send_account_action_email(
+                recipient=user["email"], display_name=user["display_name"],
+                token=token, purpose="VERIFY_EMAIL",
+            )
+            return {"user": user, "requires_email_verification": True,
+                    "message": "Account created. Check your email for a verification link before signing in."}
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    message = ("Account created, but sign-in is disabled until a production email-verification provider is configured."
-               if APP_ENV in {"production", "prod"} else "Account created. Sign in to continue.")
-    return {"user": user, "message": message}
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return {"user": user, "requires_email_verification": False, "message": "Account created. Sign in to continue."}
+
+
+@app.post("/api/auth/verify-email")
+def verify_account_email(payload: AccountTokenRequest, request: Request) -> dict[str, Any]:
+    ip = _request_ip(request)
+    _enforce_ai_daily_limit(f"verify-token:{ip}", ip, "email verification attempt", learner_limit=10, ip_limit=20, global_limit=500)
+    if not account_store.verify_account_email_token(payload.token):
+        raise HTTPException(status_code=400, detail="This verification link is invalid, expired or already used.")
+    return {"verified": True, "message": "Email address verified. You can now sign in."}
+
+
+@app.post("/api/auth/verify-email/resend")
+def resend_account_verification(payload: AccountEmailRequest, request: Request) -> dict[str, str]:
+    ip = _request_ip(request)
+    _enforce_ai_daily_limit(f"verify-resend:{ip}", ip, "verification email request", learner_limit=5, ip_limit=10, global_limit=200)
+    try:
+        issued = account_store.issue_account_action_token_for_email(
+            email=payload.email, purpose="VERIFY_EMAIL", ttl_minutes=60,
+        )
+        if issued:
+            token, recipient, display_name = issued
+            send_account_action_email(recipient=recipient, display_name=display_name, token=token, purpose="VERIFY_EMAIL")
+    except RuntimeError:
+        # Keep the response identical for existing and unknown accounts.
+        pass
+    return {"message": "If the account exists and needs verification, a verification email has been sent."}
+
+
+@app.post("/api/auth/password-reset/request")
+def request_password_reset(payload: AccountEmailRequest, request: Request) -> dict[str, str]:
+    ip = _request_ip(request)
+    _enforce_ai_daily_limit(f"password-reset:{ip}", ip, "password reset request", learner_limit=5, ip_limit=10, global_limit=200)
+    try:
+        issued = account_store.issue_account_action_token_for_email(
+            email=payload.email, purpose="RESET_PASSWORD", ttl_minutes=20,
+        )
+        if issued:
+            token, recipient, display_name = issued
+            send_account_action_email(recipient=recipient, display_name=display_name, token=token, purpose="RESET_PASSWORD")
+    except RuntimeError:
+        # Do not reveal whether a recipient exists or whether delivery was attempted.
+        pass
+    return {"message": "If the account exists, a password-reset email has been sent."}
+
+
+@app.post("/api/auth/password-reset/confirm")
+def confirm_password_reset(payload: PasswordResetRequest, request: Request, response: Response) -> dict[str, Any]:
+    ip = _request_ip(request)
+    _enforce_ai_daily_limit(f"password-reset-confirm:{ip}", ip, "password reset confirmation", learner_limit=10, ip_limit=20, global_limit=500)
+    try:
+        updated = account_store.reset_password_with_token(
+            raw_token=payload.token, new_password=payload.new_password,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if not updated:
+        raise HTTPException(status_code=400, detail="This password-reset link is invalid, expired or already used.")
+    response.delete_cookie(AUTH_COOKIE_NAME, path="/", httponly=True, secure=COOKIE_SECURE, samesite=COOKIE_SAMESITE)
+    response.headers["Cache-Control"] = "no-store"
+    return {"password_reset": True, "message": "Password updated. Sign in again with your new password."}
 
 
 @app.post("/api/auth/login")
@@ -574,8 +763,32 @@ def educator_student_progress(student_profile_id: str, request: Request) -> dict
 
 
 @app.get("/api/health")
+@app.get("/api/health/live")
 def health() -> dict[str, str]:
+    """Liveness probe: reports that the process can serve HTTP requests."""
     return {"status": "ok", "service": "ecoquiz-api", "version": app.version}
+
+
+@app.get("/api/health/ready")
+def readiness() -> dict[str, Any]:
+    """Readiness probe: validate database and shared rate-limit dependencies."""
+    dependencies: dict[str, str] = {}
+    try:
+        account_store.initialize_database(create_schema=False)
+        dependencies["database"] = "ok"
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Database is not ready.") from exc
+    if redis_is_configured():
+        try:
+            check_redis()
+            dependencies["rate_limit_store"] = "redis"
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail="Shared rate-limit store is not ready.") from exc
+    elif APP_ENV in {"production", "prod"}:
+        raise HTTPException(status_code=503, detail="Shared rate-limit store is not configured.")
+    else:
+        dependencies["rate_limit_store"] = "process-local-development-only"
+    return {"status": "ready", "service": "ecoquiz-api", "version": app.version, "dependencies": dependencies}
 
 
 @app.get("/api/curriculum")

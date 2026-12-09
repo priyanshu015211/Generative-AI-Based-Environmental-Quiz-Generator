@@ -120,6 +120,17 @@ class ConsentAudit(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
 
+class AccountActionToken(Base):
+    __tablename__ = "account_action_tokens"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id: Mapped[str] = mapped_column(ForeignKey("user_accounts.id", ondelete="CASCADE"), nullable=False, index=True)
+    purpose: Mapped[str] = mapped_column(String(30), nullable=False, index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
+    consumed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+
+
 EngineSingleton: Engine | None = None
 SessionFactory: sessionmaker | None = None
 _ENGINE_URL: str | None = None
@@ -138,6 +149,8 @@ def _database_url() -> str:
         return "sqlite:///./data/ecoquiz_dev.db"
     if configured.startswith("mysql://"):
         configured = configured.replace("mysql://", "mysql+pymysql://", 1)
+    if app_env in {"production", "prod"} and not configured.startswith("mysql+pymysql://"):
+        raise RuntimeError("Production DATABASE_URL must use the MySQL PyMySQL driver; SQLite is development-only.")
     return configured
 
 
@@ -182,7 +195,7 @@ def initialize_database(*, create_schema: bool = True) -> None:
         from sqlalchemy import inspect, text
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
-        required = {"user_accounts", "auth_sessions", "student_profiles", "quiz_attempts", "educator_classrooms", "educator_student_access", "consent_audit"}
+        required = {"user_accounts", "auth_sessions", "student_profiles", "quiz_attempts", "educator_classrooms", "educator_student_access", "consent_audit", "account_action_tokens"}
         missing = required - set(inspect(engine).get_table_names())
         if missing:
             raise RuntimeError(f"Database schema is incomplete. Run `python -m backend.app.migrate`. Missing: {', '.join(sorted(missing))}")
@@ -263,6 +276,100 @@ def login_account(*, email: str, password: str) -> tuple[dict[str, Any], str, st
         db.flush()
         return _user_dict(user), raw_token, csrf_token
 
+
+
+def issue_account_action_token(*, user_id: str, purpose: str, ttl_minutes: int) -> str:
+    if purpose not in {"VERIFY_EMAIL", "RESET_PASSWORD"}:
+        raise ValueError("Unsupported account-token purpose.")
+    if ttl_minutes < 1 or ttl_minutes > 1440:
+        raise ValueError("Account-token lifetime must be between 1 minute and 24 hours.")
+    raw_token = secrets.token_urlsafe(32)
+    now = datetime.now(timezone.utc)
+    with session_scope() as db:
+        user = db.get(UserAccount, user_id)
+        if user is None or not user.is_active:
+            raise ValueError("Account is not available.")
+        old_tokens = db.scalars(select(AccountActionToken).where(
+            AccountActionToken.user_id == user_id,
+            AccountActionToken.purpose == purpose,
+            AccountActionToken.consumed_at.is_(None),
+        )).all()
+        for old in old_tokens:
+            old.consumed_at = now
+        db.add(AccountActionToken(
+            user_id=user_id, purpose=purpose, token_hash=_token_hash(raw_token),
+            expires_at=now + timedelta(minutes=ttl_minutes),
+        ))
+    return raw_token
+
+
+def issue_account_action_token_for_email(*, email: str, purpose: str, ttl_minutes: int) -> tuple[str, str, str] | None:
+    normalized_email = email.strip().lower()
+    with session_scope() as db:
+        user = db.scalar(select(UserAccount).where(UserAccount.email == normalized_email, UserAccount.is_active.is_(True)))
+        if user is None or (purpose == "VERIFY_EMAIL" and user.email_verified_at is not None):
+            return None
+        user_id, user_email, display_name = user.id, user.email, user.display_name
+    token = issue_account_action_token(user_id=user_id, purpose=purpose, ttl_minutes=ttl_minutes)
+    return token, user_email, display_name
+
+
+def verify_account_email_token(raw_token: str) -> bool:
+    if not raw_token or len(raw_token) > 200:
+        return False
+    now = datetime.now(timezone.utc)
+    with session_scope() as db:
+        token = db.scalar(select(AccountActionToken).where(
+            AccountActionToken.token_hash == _token_hash(raw_token),
+            AccountActionToken.purpose == "VERIFY_EMAIL",
+            AccountActionToken.consumed_at.is_(None),
+        ))
+        if token is None:
+            return False
+        expires = token.expires_at if token.expires_at.tzinfo else token.expires_at.replace(tzinfo=timezone.utc)
+        if expires <= now:
+            token.consumed_at = now
+            return False
+        user = db.get(UserAccount, token.user_id)
+        if user is None or not user.is_active:
+            token.consumed_at = now
+            return False
+        token.consumed_at = now
+        if user.email_verified_at is None:
+            user.email_verified_at = now
+    return True
+
+
+def reset_password_with_token(*, raw_token: str, new_password: str) -> bool:
+    password_hash = hash_password(new_password)
+    if not raw_token or len(raw_token) > 200:
+        return False
+    now = datetime.now(timezone.utc)
+    with session_scope() as db:
+        token = db.scalar(select(AccountActionToken).where(
+            AccountActionToken.token_hash == _token_hash(raw_token),
+            AccountActionToken.purpose == "RESET_PASSWORD",
+            AccountActionToken.consumed_at.is_(None),
+        ))
+        if token is None:
+            return False
+        expires = token.expires_at if token.expires_at.tzinfo else token.expires_at.replace(tzinfo=timezone.utc)
+        if expires <= now:
+            token.consumed_at = now
+            return False
+        user = db.get(UserAccount, token.user_id)
+        if user is None or not user.is_active:
+            token.consumed_at = now
+            return False
+        token.consumed_at = now
+        user.password_hash = password_hash
+        # A password change invalidates every active session for this account.
+        sessions = db.scalars(select(AuthSession).where(
+            AuthSession.user_id == user.id, AuthSession.revoked_at.is_(None),
+        )).all()
+        for session in sessions:
+            session.revoked_at = now
+    return True
 
 def get_auth_context(raw_token: str | None) -> dict[str, Any] | None:
     if not raw_token:
