@@ -3,15 +3,17 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app.main import QUIZ_SESSIONS, app
+from backend.app.main import QUIZ_ATTEMPTS, QUIZ_SESSIONS, app
 
 
 @pytest.fixture()
 def client():
     QUIZ_SESSIONS.clear()
+    QUIZ_ATTEMPTS.clear()
     with TestClient(app) as test_client:
         yield test_client
     QUIZ_SESSIONS.clear()
+    QUIZ_ATTEMPTS.clear()
 
 
 def test_health_endpoint(client):
@@ -332,3 +334,134 @@ def test_curriculum_quiz_submission_returns_mapping_metadata_for_review(client):
     assert payload["score"] == 3
     assert all(item["concept"] for item in payload["results"])
     assert all(item["module_number"] == 5 for item in payload["results"])
+
+
+# Phase 6: in-memory analytics and concept-level performance.
+
+def _complete_module_quiz(client, learner_id, answers_correctly):
+    created = client.post(
+        "/api/quiz/curriculum",
+        json={
+            "learner_id": learner_id,
+            "course_code": "1BAI402",
+            "module_number": 1,
+            "difficulty": "Easy",
+            "count": 3,
+        },
+    )
+    assert created.status_code == 200
+    assert "learner_id" not in created.json()
+    quiz_id = created.json()["quiz_id"]
+    stored_questions = QUIZ_SESSIONS[quiz_id]["questions"]
+    answers = (
+        {question["question_id"]: question["answer"] for question in stored_questions}
+        if answers_correctly
+        else {}
+    )
+    submitted = client.post(f"/api/quiz/{quiz_id}/submit", json={"answers": answers})
+    assert submitted.status_code == 200
+    assert submitted.json()["attempt_recorded"] is True
+    return submitted.json()
+
+
+def test_analytics_summary_starts_empty_for_browser_learner(client):
+    response = client.get("/api/analytics/summary?learner_id=learner-alpha")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["storage_mode"] == "IN_MEMORY"
+    assert payload["overall"]["attempt_count"] == 0
+    assert payload["overall"]["questions_answered"] == 0
+    assert payload["overall"]["accuracy_percent"] == 0
+    assert payload["curriculum"]["courses"] == []
+
+
+def test_curriculum_analytics_aggregates_course_module_and_concepts(client):
+    _complete_module_quiz(client, "learner-alpha", answers_correctly=False)
+    _complete_module_quiz(client, "learner-alpha", answers_correctly=True)
+
+    response = client.get("/api/analytics/summary?learner_id=learner-alpha")
+    assert response.status_code == 200
+    payload = response.json()
+
+    assert payload["overall"]["attempt_count"] == 2
+    assert payload["overall"]["questions_answered"] == 6
+    assert payload["overall"]["correct_answers"] == 3
+    assert payload["overall"]["accuracy_percent"] == 50.0
+    assert payload["curriculum"]["attempt_count"] == 2
+    assert len(payload["curriculum"]["courses"]) == 1
+
+    course = payload["curriculum"]["courses"][0]
+    assert course["course_code"] == "1BAI402"
+    assert course["questions_answered"] == 6
+    assert course["accuracy_percent"] == 50.0
+    assert len(course["modules"]) == 1
+
+    module = course["modules"][0]
+    assert module["module_number"] == 1
+    assert module["questions_answered"] == 6
+    assert len(module["concepts"]) == 3
+    assert all(item["status"] == "NEEDS_REVIEW" for item in module["concepts"])
+    assert len(payload["curriculum"]["weak_concepts"]) == 3
+    assert len(payload["recent_attempts"]) == 2
+
+
+def test_concept_classification_waits_for_minimum_evidence(client):
+    _complete_module_quiz(client, "learner-beta", answers_correctly=False)
+
+    response = client.get("/api/analytics/summary?learner_id=learner-beta")
+    payload = response.json()
+    concepts = payload["curriculum"]["courses"][0]["modules"][0]["concepts"]
+
+    assert all(item["status"] == "MORE_DATA" for item in concepts)
+    assert all(item["questions_answered"] == 1 for item in concepts)
+    assert payload["curriculum"]["weak_concepts"] == []
+    assert len(payload["curriculum"]["provisional_concepts"]) == 3
+
+
+def test_general_quizzes_contribute_to_overall_but_not_curriculum_metrics(client):
+    created = client.post(
+        "/api/quiz",
+        json={
+            "learner_id": "learner-general",
+            "topic": "Climate Change",
+            "difficulty": "Easy",
+            "question_type": "MCQ",
+            "count": 3,
+        },
+    )
+    assert created.status_code == 200
+    quiz_id = created.json()["quiz_id"]
+    submitted = client.post(f"/api/quiz/{quiz_id}/submit", json={"answers": {}})
+    assert submitted.status_code == 200
+
+    payload = client.get("/api/analytics/summary?learner_id=learner-general").json()
+    assert payload["overall"]["attempt_count"] == 1
+    assert payload["overall"]["questions_answered"] == 3
+    assert payload["general"]["questions_answered"] == 3
+    assert payload["curriculum"]["questions_answered"] == 0
+    assert payload["curriculum"]["courses"] == []
+
+
+def test_analytics_are_isolated_by_anonymous_browser_identifier(client):
+    _complete_module_quiz(client, "learner-one", answers_correctly=True)
+
+    one = client.get("/api/analytics/summary?learner_id=learner-one").json()
+    two = client.get("/api/analytics/summary?learner_id=learner-two").json()
+
+    assert one["overall"]["attempt_count"] == 1
+    assert two["overall"]["attempt_count"] == 0
+
+
+def test_quiz_create_rejects_invalid_learner_identifier(client):
+    response = client.post(
+        "/api/quiz/curriculum",
+        json={
+            "learner_id": "not safe!",
+            "course_code": "1BAI402",
+            "module_number": 1,
+            "difficulty": "Easy",
+            "count": 3,
+        },
+    )
+    assert response.status_code == 422
