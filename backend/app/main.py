@@ -22,6 +22,11 @@ from src.curriculum.question_bank_service import (
     select_curriculum_questions,
     validate_curriculum_question_bank,
 )
+from src.curriculum.school_curriculum_service import (
+    get_school_curriculum_catalog,
+    load_school_curriculum_catalog,
+    summarise_school_curriculum,
+)
 from src.curriculum.syllabus_service import (
     annotate_courses_with_syllabus,
     get_course_syllabus,
@@ -58,13 +63,16 @@ SYLLABUS_PATH = (
 SCHOOL_BOARD_CATALOG_PATH = (
     PROJECT_ROOT / "data" / "curricula" / "schools" / "board_catalog.json"
 )
+SCHOOL_CURRICULUM_CATALOG_PATH = (
+    PROJECT_ROOT / "data" / "curricula" / "schools" / "cbse" / "class_06_2026_27_english.json"
+)
 CURRICULUM_QUESTION_BANK_PATH = (
     PROJECT_ROOT / "data" / "question_banks" / "vtu_be_aiml_2025_sem4.json"
 )
 
 app = FastAPI(
     title="EcoQuiz AI API",
-    version="0.7.0",
+    version="0.8.0",
     description="API for school and college pathway profiles, VTU curriculum discovery, mapped practice questions, quizzes, and session analytics.",
 )
 
@@ -87,6 +95,9 @@ app.add_middleware(
 # Read-only content is loaded from the versioned project JSON files.
 CATALOG: dict[str, Any] = load_curriculum_catalog(CATALOG_PATH)
 SCHOOL_BOARD_CATALOG: dict[str, Any] = load_school_board_catalog(SCHOOL_BOARD_CATALOG_PATH)
+SCHOOL_CURRICULUM_CATALOG: dict[str, Any] = load_school_curriculum_catalog(
+    SCHOOL_CURRICULUM_CATALOG_PATH
+)
 SYLLABUS_CATALOG: dict[str, Any] = load_syllabus_catalog(SYLLABUS_PATH)
 CURRICULUM_QUESTION_BANK: dict[str, Any] = load_curriculum_question_bank(
     CURRICULUM_QUESTION_BANK_PATH
@@ -261,13 +272,23 @@ def get_course_syllabus_endpoint(
 
 @app.get("/api/education/options")
 def get_education_options() -> dict[str, Any]:
-    """Return school board profile options alongside the existing college track."""
+    """Return school board options and exact imported catalogue scopes."""
+    school_options = get_school_profile_options(SCHOOL_BOARD_CATALOG)
+    school_options["loaded_reference_catalogues"] = [
+        {
+            **summarise_school_curriculum(SCHOOL_CURRICULUM_CATALOG),
+            "board_code": SCHOOL_CURRICULUM_CATALOG.get("curriculum", {}).get("board_code"),
+            "grade_code": SCHOOL_CURRICULUM_CATALOG.get("curriculum", {}).get("grade_code"),
+            "academic_session": SCHOOL_CURRICULUM_CATALOG.get("curriculum", {}).get("academic_session"),
+            "medium_of_instruction": SCHOOL_CURRICULUM_CATALOG.get("curriculum", {}).get("medium_of_instruction"),
+        }
+    ]
     return {
         "education_systems": [
             {"code": "SCHOOL", "label": "School education"},
             {"code": "UNIVERSITY", "label": "College / university"},
         ],
-        "school": get_school_profile_options(SCHOOL_BOARD_CATALOG),
+        "school": school_options,
         "college": {
             "currently_loaded_programmes": [
                 {
@@ -281,6 +302,33 @@ def get_education_options() -> dict[str, Any]:
             "scope_note": "The college catalogue currently contains VTU B.E. AIML course-level data for semesters III-VIII.",
         },
     }
+
+
+@app.get("/api/school-curriculum")
+def get_school_curriculum_endpoint(
+    board_code: str = Query(min_length=2, max_length=30),
+    grade_code: str = Query(min_length=3, max_length=20),
+    academic_session: str = Query(min_length=7, max_length=7),
+    medium_of_instruction: str = Query(min_length=1, max_length=60),
+) -> dict[str, Any]:
+    """Return only the exact school curriculum catalogue currently imported."""
+    catalogue = get_school_curriculum_catalog(
+        SCHOOL_CURRICULUM_CATALOG,
+        board_code=board_code,
+        grade_code=grade_code,
+        academic_session=academic_session,
+        medium_of_instruction=medium_of_instruction,
+    )
+    if catalogue is None:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "No verified school curriculum reference catalogue is available for this exact "
+                "board, class, academic session, and medium. The current pilot is CBSE Class 6, "
+                "2026-27, English medium."
+            ),
+        )
+    return catalogue
 
 
 @app.post("/api/profile/school")
@@ -297,15 +345,50 @@ def create_school_student_profile(payload: SchoolProfileRequest) -> dict[str, An
     )
     if errors or profile is None:
         raise HTTPException(status_code=422, detail=errors or ["Could not create school profile."])
-    return {
-        "profile": profile,
-        "subjects": [],
-        "coverage": {
-            "status": "NOT_IMPORTED",
-            "subject_count": 0,
-            "message": "Your school profile is saved, but this board/class subject catalogue has not been imported yet.",
-        },
-    }
+
+    catalogue = get_school_curriculum_catalog(
+        SCHOOL_CURRICULUM_CATALOG,
+        board_code=payload.board_code,
+        grade_code=payload.grade_code,
+        academic_session=payload.academic_session,
+        medium_of_instruction=payload.medium_of_instruction,
+    )
+    if catalogue is None:
+        return {
+            "profile": profile,
+            "subjects": [],
+            "coverage": {
+                "status": "NOT_IMPORTED",
+                "subject_count": 0,
+                "chapter_count": 0,
+                "question_bank_status": "NOT_IMPORTED",
+                "message": "Your school profile is saved, but this exact board/class/session/medium catalogue has not been imported yet.",
+            },
+        }
+
+    coverage = summarise_school_curriculum(catalogue)
+    profile.update(
+        {
+            "curriculum_status": "PARTIALLY_IMPORTED",
+            "subject_catalogue_status": "PARTIALLY_IMPORTED",
+            "subject_count": coverage["subject_count"],
+            "course_count": coverage["subject_count"],
+            "curriculum_catalog_id": catalogue.get("catalog_id"),
+            "verification_status": "SOURCE_LINKED_PARTIAL_SCOPE",
+        }
+    )
+    subjects = [
+        {
+            "subject_code": subject.get("subject_code"),
+            "subject_name": subject.get("subject_name"),
+            "textbook_title": subject.get("textbook_title"),
+            "record_status": subject.get("record_status"),
+            "chapter_count": len(subject.get("chapters", [])),
+            "chapter_index_complete": subject.get("chapter_index_complete", False),
+        }
+        for subject in catalogue.get("subjects", [])
+    ]
+    return {"profile": profile, "subjects": subjects, "coverage": coverage}
 
 
 @app.post("/api/profile")
