@@ -37,6 +37,23 @@ export function buildEvsProfileContext(profile, topicId) {
 
 export const api = {
   health: () => request('/api/health'),
+  authMe: () => request('/api/auth/me'),
+  authRegister: (payload) => request('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
+  authLogin: (payload) => request('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+  authLogout: () => request('/api/auth/logout', { method: 'POST', body: JSON.stringify({}) }),
+  parentChildren: () => request('/api/parent/children'),
+  createManagedChild: (payload) => request('/api/parent/children', { method: 'POST', body: JSON.stringify(payload) }),
+  selectManagedChild: (childId) => request(`/api/parent/children/${encodeURIComponent(childId)}/select`, { method: 'POST', body: JSON.stringify({}) }),
+  deleteManagedChild: (childId) => request(`/api/parent/children/${encodeURIComponent(childId)}`, { method: 'DELETE' }),
+  listEducatorAccess: (childId) => request(`/api/parent/children/${encodeURIComponent(childId)}/educator-access`),
+  grantEducatorAccess: (childId, payload) => request(`/api/parent/children/${encodeURIComponent(childId)}/educator-access`, { method: 'POST', body: JSON.stringify(payload) }),
+  revokeEducatorAccess: (childId, accessId) => request(`/api/parent/children/${encodeURIComponent(childId)}/educator-access/${encodeURIComponent(accessId)}`, { method: 'DELETE' }),
+  createClassroom: (payload) => request('/api/educator/classrooms', { method: 'POST', body: JSON.stringify(payload) }),
+  educatorClassrooms: () => request('/api/educator/classrooms'),
+  educatorStudents: (classroomId) => request(`/api/educator/classrooms/${encodeURIComponent(classroomId)}/students`),
+  educatorStudentProgress: (studentId) => request(`/api/educator/students/${encodeURIComponent(studentId)}/progress`),
+  educatorReviewQueue: () => request('/api/educator/question-drafts/review-queue'),
+  educatorReviewQuestion: (draftId, questionId, payload) => request(`/api/educator/question-drafts/${encodeURIComponent(draftId)}/${encodeURIComponent(questionId)}/review`, { method: 'POST', body: JSON.stringify(payload) }),
   curriculum: () => request('/api/curriculum'),
   educationOptions: () => request('/api/education/options'),
   evsOptions: (profile) => {

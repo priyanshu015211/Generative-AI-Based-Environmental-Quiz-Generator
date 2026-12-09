@@ -951,3 +951,43 @@ h1 { margin: 11px 0 8px; color: #1d3c2e; font: 800 clamp(27px, 3vw, 35px)/1.18 '
 .video-query-result h3 { margin: 13px 0 8px; color: var(--ink, #18372c); font-size: 20px; line-height: 1.45; }
 .video-query-result > p { max-width: 760px; color: var(--muted, #718078); font-size: 11px; line-height: 1.7; }
 .video-query-disclaimer { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line, #e5ebe5); color: var(--muted, #718078); font-size: 9px; line-height: 1.65; }
+
+
+/* Phase 17 — account, parent and educator portal */
+.account-auth-panel, .account-section-panel { padding: 22px 24px; margin: 16px 0; }
+.account-auth-panel { max-width: 640px; }
+.account-form { display: grid; gap: 14px; margin-top: 18px; }
+.account-form .form-grid { margin: 0; }
+.account-mode-switch { margin-top: 16px; }
+.account-child-list { display: grid; gap: 10px; margin-top: 14px; }
+.account-child-card, .account-classroom-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line, #e5ebe5); }
+.account-child-card > div:first-child, .account-classroom-row > div:first-child { display: grid; gap: 4px; min-width: 0; }
+.account-child-card strong, .account-classroom-row strong { color: var(--ink, #18372c); font-size: 12px; }
+.account-child-card span, .account-classroom-row small, .account-child-card small { color: var(--muted, #718078); font-size: 9px; line-height: 1.5; }
+.account-inline-actions { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+.account-inline-actions .button, .account-classroom-row .button { min-height: 32px; padding: 7px 10px; font-size: 9px; }
+.danger-icon { color: #a45d50; }
+.account-consent-check { display: flex; align-items: flex-start; gap: 9px; color: #7a887e; font-size: 10px; line-height: 1.65; }
+.account-consent-check input { margin-top: 2px; accent-color: #398054; }
+.invite-code-box { display: grid; justify-items: start; gap: 8px; margin-top: 18px; padding: 15px; border: 1px dashed #9bb99c; border-radius: 12px; background: #f5faf2; }
+.invite-code-box > span { color: #6d8a70; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.invite-code-box > strong { color: #234f34; font: 800 22px 'Manrope', sans-serif; letter-spacing: .12em; }
+.invite-code-box small { color: #829187; font-size: 9px; line-height: 1.5; }
+.account-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.account-metrics strong { display: grid; gap: 3px; padding: 15px; border: 1px solid var(--line, #e5ebe5); border-radius: 10px; color: #2e6743; font: 800 20px 'Manrope', sans-serif; }
+.account-metrics small { color: var(--muted, #718078); font: 600 9px inherit; }
+.muted-copy { color: var(--muted, #718078); font-size: 11px; }
+@media (max-width: 680px) { .account-auth-panel, .account-section-panel { padding: 16px; } .account-child-card, .account-classroom-row { align-items: flex-start; flex-direction: column; } .account-inline-actions { width: 100%; justify-content: flex-start; } .account-metrics { grid-template-columns: 1fr; } }
+
+.account-child-card.active { background: #f5faf2; border-radius: 10px; padding: 13px; border: 1px solid #cddfca; }
+
+.account-shared-access { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line, #e5ebe5); }
+.account-shared-access > strong { color: #42634b; font-size: 10px; }
+
+.educator-review-draft { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line, #e5ebe5); display: grid; gap: 7px; }
+.educator-review-draft > strong { color: #315c3e; font-size: 12px; }
+.educator-review-draft > small, .educator-review-question small { color: var(--muted, #718078); font-size: 9px; }
+.educator-review-question { padding: 13px; border: 1px solid var(--line, #e5ebe5); border-radius: 10px; background: #fcfdfa; }
+.educator-review-question p { margin: 0 0 8px; color: var(--ink, #18372c); font-size: 11px; line-height: 1.6; }
+.educator-review-question ul { padding-left: 17px; color: #65786a; font-size: 10px; line-height: 1.7; }
+.educator-review-question .account-inline-actions { margin-top: 10px; }

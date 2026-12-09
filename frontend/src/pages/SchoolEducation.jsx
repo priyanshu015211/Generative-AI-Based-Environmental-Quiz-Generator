@@ -73,7 +73,7 @@ export function SchoolProfileForm({ educationOptions, profile, onSaved }) {
     <section className="panel profile-form-panel school-profile-form-panel">
       <div className="panel-heading">
         <div><div className="eyebrow">SCHOOL EDUCATION / STUDENT SETUP</div><h3>Build your school learning profile</h3></div>
-        <span className="panel-index">JSON-BASED · NO ACCOUNT</span>
+        <span className="panel-index">EVS PROFILE · SCHOOL</span>
       </div>
       <p className="panel-copy">Select your board and current class. We keep school curricula separate because subject lists and learning plans differ by board and academic year.</p>
 

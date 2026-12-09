@@ -1,7 +1,8 @@
-import { BookMarked, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, ArrowUpRight, X, BarChart3, School, UserRound, Sparkles, Bot, Youtube, Route } from 'lucide-react';
+import { BookMarked, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, ArrowUpRight, X, BarChart3, School, UserRound, Sparkles, Bot, Youtube, Route, ShieldCheck } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'accounts', label: 'Accounts & family', icon: ShieldCheck },
   { id: 'curriculum', label: 'Academic profile', icon: UserRound },
   { id: 'school-curriculum', label: 'School EVS', icon: School },
   { id: 'college-curriculum', label: 'College EVS', icon: GraduationCap },

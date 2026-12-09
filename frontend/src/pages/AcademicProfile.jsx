@@ -100,7 +100,7 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
         <section className="panel profile-form-panel">
           <div className="panel-heading">
             <div><div className="eyebrow">COLLEGE SETUP / STEP 01</div><h3>Choose your university pathway</h3></div>
-            <span className="panel-index">NO ACCOUNT REQUIRED</span>
+            <span className="panel-index">PROFILE DETAILS</span>
           </div>
           <p className="panel-copy">Choose the scheme that matches your university registration. The 2025 profile provides general college EVS practice. The 2022 profile has a verified BCS508 Environmental Studies and E-Waste Management mapping for Semester V only.</p>
           <form onSubmit={handleCollegeSubmit}>
@@ -143,7 +143,7 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
               <div className="pathway-explainer"><AlertCircle size={16} /><span>{pathways.find((item) => item.pathway_code === pathway)?.pathway_name || 'Scheme A and Scheme B have different final-year structures. Select the one applicable to you.'}</span></div>
             )}
             <div className="form-footer">
-              <span><span className="secure-dot" /> Stored locally in this browser · No database</span>
+              <span><span className="secure-dot" /> Local profile preview · Account profiles save to database</span>
               <button className="button button-primary" type="submit" disabled={saving || !semester || !pathway}>
                 {saving ? <><LoaderCircle className="spin" size={16} /> Saving</> : <>Save college profile <ArrowRight size={15} /></>}
               </button>
@@ -154,7 +154,7 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
 
       <div className="coverage-note">
         <CheckCircle2 size={16} />
-        <span>Your profile is saved in this browser only. Permanent student accounts and database storage will be added in a later phase.</span>
+        <span>Without signing in, this profile remains local to this browser. Parent-managed learner profiles are stored in the account database.</span>
       </div>
     </>
   );

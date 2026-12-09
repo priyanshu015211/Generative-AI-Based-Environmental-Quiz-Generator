@@ -12,13 +12,14 @@ import AIQuestionGenerator from './pages/AIQuestionGenerator.jsx';
 import EVSTutor from './pages/EVSTutor.jsx';
 import LearningVideos from './pages/LearningVideos.jsx';
 import LearningPath from './pages/LearningPath.jsx';
+import Accounts from './pages/Accounts.jsx';
 
 const PROFILE_STORAGE_KEY = 'ecoquiz.student-profile.v1';
 const PAGE_LABELS = {
   overview: 'Overview', curriculum: 'Academic profile',
   'school-curriculum': 'School EVS', 'college-curriculum': 'College EVS',
   'question-bank': 'EVS question bank', quiz: 'EVS quiz studio', performance: 'Performance',
-  'ai-generator': 'AI question generator', 'ai-tutor': 'EVS learning tutor',
+  accounts: 'Accounts & family', 'ai-generator': 'AI question generator', 'ai-tutor': 'EVS learning tutor',
   'learning-videos': 'EVS learning videos', 'learning-path': 'Personalised learning path',
 };
 
@@ -47,6 +48,7 @@ function App() {
   const [viewHistory, setViewHistory] = useState([]);
   const [profileDraftSystem, setProfileDraftSystem] = useState(() => readSavedProfile()?.education_system || 'UNIVERSITY');
   const [profile, setProfile] = useState(readSavedProfile);
+  const [account, setAccount] = useState(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [curriculum, setCurriculum] = useState(null);
   const [educationOptions, setEducationOptions] = useState(null);
@@ -70,6 +72,20 @@ function App() {
         setCurriculum(catalogue);
         setEducationOptions(education);
         setAiStatus(ai);
+        const accountState = await api.authMe().catch(() => null);
+        if (!active) return;
+        if (accountState?.authenticated) {
+          setAccount(accountState);
+          if (accountState.active_student?.profile) {
+            setProfile(accountState.active_student.profile);
+            try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(accountState.active_student.profile)); } catch { /* storage optional */ }
+          } else {
+            setProfile(null);
+            try { localStorage.removeItem(PROFILE_STORAGE_KEY); } catch { /* storage optional */ }
+          }
+        } else {
+          setAccount({ authenticated: false, user: null });
+        }
         setApiReady(true);
       } catch (error) {
         if (active) setGlobalError(error.message || 'Could not connect to the EcoQuiz API.');
@@ -131,6 +147,24 @@ function App() {
     setView(destination);
   }
 
+  function handleAccountChanged(nextAccount) {
+    setAccount(nextAccount || { authenticated: false, user: null });
+    if (nextAccount?.authenticated) {
+      const activeProfile = nextAccount.active_student?.profile || null;
+      setProfile(activeProfile);
+      if (activeProfile) {
+        setProfileDraftSystem(activeProfile.education_system || 'UNIVERSITY');
+        try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(activeProfile)); } catch { /* storage optional */ }
+      } else {
+        try { localStorage.removeItem(PROFILE_STORAGE_KEY); } catch { /* storage optional */ }
+      }
+    } else {
+      try { localStorage.removeItem(PROFILE_STORAGE_KEY); } catch { /* storage optional */ }
+      setProfile(null);
+      setProfileDraftSystem('UNIVERSITY');
+    }
+  }
+
   function clearProfile() {
     try { localStorage.removeItem(PROFILE_STORAGE_KEY); } catch { /* Browser storage may be disabled. */ }
     setProfile(null);
@@ -166,6 +200,7 @@ function App() {
           {loading ? <div className="loading-screen"><span className="loading-spinner" /><span>Preparing your learning space…</span></div> : !apiReady ? <ApiUnavailable onRetry={() => window.location.reload()} /> : (
             <>
               {view === 'overview' && <Overview profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} onNavigate={changeView} />}
+              {view === 'accounts' && <Accounts account={account} onAccountChanged={handleAccountChanged} onNavigate={changeView} />}
               {view === 'curriculum' && <CurriculumView section="curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} />}
               {view === 'school-curriculum' && <CurriculumView section="school-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}
               {view === 'college-curriculum' && <CurriculumView section="college-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}
