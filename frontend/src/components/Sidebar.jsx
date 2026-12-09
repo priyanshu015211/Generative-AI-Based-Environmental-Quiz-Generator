@@ -1,14 +1,22 @@
-import { BookOpen, BookMarked, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, ArrowUpRight, X, BarChart3 } from 'lucide-react';
+import { BookMarked, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, ArrowUpRight, X, BarChart3, School, UserRound } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { id: 'curriculum', label: 'My curriculum', icon: BookOpen },
+  { id: 'curriculum', label: 'Academic profile', icon: UserRound },
+  { id: 'school-curriculum', label: 'School curriculum', icon: School },
+  { id: 'college-curriculum', label: 'College curriculum', icon: GraduationCap },
   { id: 'question-bank', label: 'Question bank', icon: BookMarked },
   { id: 'quiz', label: 'Quiz studio', icon: ClipboardCheck },
   { id: 'performance', label: 'Performance', icon: BarChart3 },
 ];
 
 function Sidebar({ view, mobileNavOpen, onViewChange, onClose, profile, apiReady, loading }) {
+  const profileDestination = profile?.education_system === 'SCHOOL'
+    ? 'school-curriculum'
+    : profile?.education_system === 'UNIVERSITY'
+      ? 'college-curriculum'
+      : 'curriculum';
+
   return (
     <>
       <aside className={`sidebar ${mobileNavOpen ? 'sidebar-open' : ''}`}>
@@ -23,13 +31,16 @@ function Sidebar({ view, mobileNavOpen, onViewChange, onClose, profile, apiReady
 
         <div className="sidebar-label">WORKSPACE</div>
         <nav className="side-nav" aria-label="Main navigation">
-          {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
-            <button key={id} className={`nav-item ${view === id ? 'active' : ''}`} onClick={() => onViewChange(id)}>
-              <Icon size={18} strokeWidth={1.9} />
-              <span>{label}</span>
-              {view === id && <span className="nav-active-dot" />}
-            </button>
-          ))}
+          {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+            const active = view === id;
+            return (
+              <button key={id} className={`nav-item ${active ? 'active' : ''}`} onClick={() => onViewChange(id)} aria-current={view === id ? 'page' : undefined}>
+                <Icon size={18} strokeWidth={1.9} />
+                <span>{label}</span>
+                {view === id && <span className="nav-active-dot" />}
+              </button>
+            );
+          })}
         </nav>
 
         <div className="sidebar-divider" />
@@ -40,7 +51,7 @@ function Sidebar({ view, mobileNavOpen, onViewChange, onClose, profile, apiReady
             <>
               <div className="path-card-title">{profile.level_label || profile.semester_label || 'Academic profile'}</div>
               <div className="path-card-copy">{profile.program_name || profile.board_short_name || profile.board_name}</div>
-              <button className="path-card-action" onClick={() => onViewChange('curriculum')}>{profile.education_system === 'SCHOOL' ? 'View profile' : 'View courses'} <ArrowUpRight size={13} /></button>
+              <button className="path-card-action" onClick={() => onViewChange(profileDestination)}>{profile.education_system === 'SCHOOL' ? 'View school curriculum' : 'View college courses'} <ArrowUpRight size={13} /></button>
             </>
           ) : (
             <>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronRight, Menu, X } from 'lucide-react';
+import { ArrowLeft, ChevronRight, House, Menu, X } from 'lucide-react';
 import { api } from './api.js';
 import Sidebar from './components/Sidebar.jsx';
 import ApiUnavailable from './components/ApiUnavailable.jsx';
@@ -10,7 +10,7 @@ import QuestionBank from './pages/QuestionBank.jsx';
 import Performance from './pages/Performance.jsx';
 
 const PROFILE_STORAGE_KEY = 'ecoquiz.student-profile.v1';
-const PAGE_LABELS = { overview: 'Overview', curriculum: 'My curriculum', 'question-bank': 'Question bank', quiz: 'Quiz studio', performance: 'Performance' };
+const PAGE_LABELS = { overview: 'Overview', curriculum: 'Academic profile', 'school-curriculum': 'School curriculum', 'college-curriculum': 'College curriculum', 'question-bank': 'Question bank', quiz: 'Quiz studio', performance: 'Performance' };
 
 function getOrCreateLearnerId(scope = 'general') {
   const safeScope = String(scope || 'general').replace(/[^A-Za-z0-9._-]/g, '-').slice(0, 36) || 'general';
@@ -37,6 +37,8 @@ function readSavedProfile() {
 
 function App() {
   const [view, setView] = useState('overview');
+  const [viewHistory, setViewHistory] = useState([]);
+  const [profileDraftSystem, setProfileDraftSystem] = useState(() => readSavedProfile()?.education_system || 'UNIVERSITY');
   const [profile, setProfile] = useState(readSavedProfile);
   const learnerScope = profile?.curriculum_code || profile?.program_code || 'general';
   const learnerId = useMemo(() => getOrCreateLearnerId(learnerScope), [learnerScope]);
@@ -82,23 +84,52 @@ function App() {
     return () => { active = false; };
   }, []);
 
-  function changeView(nextView) {
+  function changeView(nextView, options = {}) {
+    if (options.educationSystem) setProfileDraftSystem(options.educationSystem);
+    if (nextView !== view) setViewHistory((history) => [...history, view]);
     setView(nextView);
+    setMobileNavOpen(false);
+    setGlobalError('');
+  }
+
+  function goBack() {
+    const previousView = viewHistory.length ? viewHistory[viewHistory.length - 1] : 'overview';
+    setViewHistory((history) => history.slice(0, -1));
+    setView(previousView);
+    setMobileNavOpen(false);
+    setGlobalError('');
+  }
+
+  function goHome() {
+    setViewHistory([]);
+    setView('overview');
     setMobileNavOpen(false);
     setGlobalError('');
   }
 
   function handleProfileSaved(nextProfile, courses) {
     setProfile(nextProfile);
+    setProfileDraftSystem(nextProfile?.education_system || 'UNIVERSITY');
     setProfileCourses(courses || []);
-    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(nextProfile));
-    setView('overview');
+    let storageWarning = '';
+    try {
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(nextProfile));
+    } catch {
+      storageWarning = 'The profile is active for this session, but browser storage is unavailable. Keep this tab open to retain it.';
+    }
+    const destination = nextProfile?.education_system === 'SCHOOL' ? 'school-curriculum' : 'college-curriculum';
+    if (destination !== view) setViewHistory((history) => [...history, view]);
+    setView(destination);
+    setGlobalError(storageWarning);
   }
 
   function clearProfile() {
-    localStorage.removeItem(PROFILE_STORAGE_KEY);
+    try { localStorage.removeItem(PROFILE_STORAGE_KEY); } catch { /* Browser storage may be disabled. */ }
     setProfile(null);
     setProfileCourses([]);
+    setProfileDraftSystem(profile?.education_system || 'UNIVERSITY');
+    if (view !== 'curriculum') setViewHistory((history) => [...history, view]);
+    setView('curriculum');
   }
 
   const pageTitle = PAGE_LABELS[view] || 'Overview';
@@ -120,6 +151,10 @@ function App() {
           <div className="topbar-left">
             <button className="icon-button mobile-menu" onClick={() => setMobileNavOpen(true)} aria-label="Open navigation"><Menu size={20} /></button>
             <div className="breadcrumbs"><span>EcoQuiz AI</span><ChevronRight size={14} /><strong>{pageTitle}</strong></div>
+            <div className="topbar-page-actions">
+              <button className="topbar-action" type="button" onClick={goBack} aria-label="Go to previous page"><ArrowLeft size={15} /><span>Back</span></button>
+              <button className="topbar-action topbar-home-action" type="button" onClick={goHome} aria-label="Go to home page"><House size={15} /><span>Home</span></button>
+            </div>
           </div>
           <div className="topbar-right">
             <span className="build-tag"><span className="build-dot" /> DEVELOPMENT PREVIEW</span>
@@ -135,8 +170,8 @@ function App() {
             <ApiUnavailable onRetry={() => window.location.reload()} />
           ) : view === 'overview' ? (
             <Overview profile={profile} profileCourses={profileCourses} curriculum={curriculum} quizOptions={quizOptions} onNavigate={changeView} />
-          ) : view === 'curriculum' ? (
-            <CurriculumView curriculum={curriculum} educationOptions={educationOptions} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} />
+          ) : ['curriculum', 'school-curriculum', 'college-curriculum'].includes(view) ? (
+            <CurriculumView section={view} curriculum={curriculum} educationOptions={educationOptions} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} />
           ) : view === 'question-bank' ? (
             <QuestionBank options={questionBankOptions} profile={profile} learnerId={learnerId} onNavigate={changeView} />
           ) : view === 'performance' ? (
