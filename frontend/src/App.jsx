@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChevronRight, Menu, X } from 'lucide-react';
 import { api } from './api.js';
 import Sidebar from './components/Sidebar.jsx';
@@ -12,15 +12,17 @@ import Performance from './pages/Performance.jsx';
 const PROFILE_STORAGE_KEY = 'ecoquiz.student-profile.v1';
 const PAGE_LABELS = { overview: 'Overview', curriculum: 'My curriculum', 'question-bank': 'Question bank', quiz: 'Quiz studio', performance: 'Performance' };
 
-function getOrCreateLearnerId() {
+function getOrCreateLearnerId(scope = 'general') {
+  const safeScope = String(scope || 'general').replace(/[^A-Za-z0-9._-]/g, '-').slice(0, 36) || 'general';
+  const storageKey = `ecoquiz.learner-id.v2.${safeScope}`;
   try {
-    const existing = localStorage.getItem('ecoquiz.learner-id.v1');
+    const existing = localStorage.getItem(storageKey);
     if (existing && /^[A-Za-z0-9._:-]{3,80}$/.test(existing)) return existing;
     const generated = globalThis.crypto?.randomUUID?.() || `browser-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    localStorage.setItem('ecoquiz.learner-id.v1', generated);
+    localStorage.setItem(storageKey, generated);
     return generated;
   } catch {
-    return 'anonymous-browser';
+    return `anonymous-${safeScope}`.slice(0, 80);
   }
 }
 
@@ -35,12 +37,14 @@ function readSavedProfile() {
 
 function App() {
   const [view, setView] = useState('overview');
-  const [learnerId] = useState(getOrCreateLearnerId);
+  const [profile, setProfile] = useState(readSavedProfile);
+  const learnerScope = profile?.curriculum_code || profile?.program_code || 'general';
+  const learnerId = useMemo(() => getOrCreateLearnerId(learnerScope), [learnerScope]);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [curriculum, setCurriculum] = useState(null);
+  const [educationOptions, setEducationOptions] = useState(null);
   const [quizOptions, setQuizOptions] = useState(null);
   const [questionBankOptions, setQuestionBankOptions] = useState(null);
-  const [profile, setProfile] = useState(readSavedProfile);
   const [profileCourses, setProfileCourses] = useState([]);
   const [apiReady, setApiReady] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -50,11 +54,12 @@ function App() {
     let active = true;
     async function initialise() {
       try {
-        const [catalogue, options, questionBank] = await Promise.all([
-          api.curriculum(), api.quizOptions(), api.curriculumQuestionBankOptions(),
+        const [catalogue, options, questionBank, education] = await Promise.all([
+          api.curriculum(), api.quizOptions(), api.curriculumQuestionBankOptions(), api.educationOptions(),
         ]);
         if (!active) return;
         setCurriculum(catalogue);
+        setEducationOptions(education);
         setQuizOptions(options);
         setQuestionBankOptions(questionBank);
         setApiReady(true);
@@ -131,13 +136,13 @@ function App() {
           ) : view === 'overview' ? (
             <Overview profile={profile} profileCourses={profileCourses} curriculum={curriculum} quizOptions={quizOptions} onNavigate={changeView} />
           ) : view === 'curriculum' ? (
-            <CurriculumView curriculum={curriculum} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} />
+            <CurriculumView curriculum={curriculum} educationOptions={educationOptions} profile={profile} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} />
           ) : view === 'question-bank' ? (
             <QuestionBank options={questionBankOptions} profile={profile} learnerId={learnerId} onNavigate={changeView} />
           ) : view === 'performance' ? (
-            <Performance learnerId={learnerId} onNavigate={changeView} />
+            <Performance learnerId={learnerId} profile={profile} onNavigate={changeView} />
           ) : (
-            <QuizStudio options={quizOptions} learnerId={learnerId} onNavigate={changeView} />
+            <QuizStudio options={quizOptions} learnerId={learnerId} profile={profile} onNavigate={changeView} />
           )}
         </div>
       </main>

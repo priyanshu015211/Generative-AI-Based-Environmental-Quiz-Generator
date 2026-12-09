@@ -40,7 +40,7 @@ function StatusPill({ status, label }) {
   return <span className={`performance-status status-${String(status || '').toLowerCase()}`}>{label || status}</span>;
 }
 
-function Performance({ learnerId, onNavigate }) {
+function Performance({ learnerId, profile, onNavigate }) {
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -97,7 +97,7 @@ function Performance({ learnerId, onNavigate }) {
         <div>
           <div className="eyebrow">YOUR LEARNING / PROGRESS REPORT</div>
           <h1>Performance</h1>
-          <p className="page-lede">See how your practice is developing across courses, modules, and mapped concepts.</p>
+          <p className="page-lede">{profile?.education_system === 'SCHOOL' ? 'Review your general practice activity. Class- and board-specific performance will appear after verified school question banks are added.' : 'See how your practice is developing across courses, modules, and mapped concepts.'}</p>
         </div>
         <button className="button button-outline" onClick={() => loadSummary(true)} disabled={refreshing}>
           {refreshing ? <LoaderCircle className="spin" size={15} /> : <RefreshCw size={15} />} Refresh report
@@ -124,9 +124,9 @@ function Performance({ learnerId, onNavigate }) {
               <div className="performance-empty-icon"><BarChart3 size={25} /></div>
               <div className="eyebrow">YOUR FIRST REPORT</div>
               <h2>Complete a quiz to see your progress.</h2>
-              <p>Your scores, course performance, and concept-level review suggestions will appear here after you submit a quiz.</p>
+              <p>Your overall scores will appear after you submit a quiz. {profile?.education_system === 'SCHOOL' ? 'School subject and chapter reports will become available when verified board-specific questions are added.' : 'Course and concept reports require a mapped curriculum question-bank quiz.'}</p>
               <div className="performance-empty-actions">
-                <button className="button button-primary" onClick={() => onNavigate('question-bank')}>Open question bank <ArrowRight size={15} /></button>
+                {profile?.education_system !== 'SCHOOL' && <button className="button button-primary" onClick={() => onNavigate('question-bank')}>Open question bank <ArrowRight size={15} /></button>}
                 <button className="button button-outline" onClick={() => onNavigate('quiz')}>Environmental quiz</button>
               </div>
             </section>
@@ -174,7 +174,7 @@ function Performance({ learnerId, onNavigate }) {
                 ) : (
                   <div className="performance-inline-empty">
                     <BookOpenCheck size={19} />
-                    <div><strong>No curriculum-linked attempts yet.</strong><span>Environmental quizzes contribute to overall accuracy. Course, module, and concept reports appear after a mapped question-bank quiz.</span></div>
+                    <div><strong>No curriculum-linked attempts yet.</strong><span>{profile?.education_system === 'SCHOOL' ? 'School subject, chapter, and concept reports will appear after the selected board/class question bank is imported and mapped.' : 'Environmental quizzes contribute to overall accuracy. Course, module, and concept reports appear after a mapped question-bank quiz.'}</span></div>
                   </div>
                 )}
               </section>
@@ -217,7 +217,7 @@ function Performance({ learnerId, onNavigate }) {
                       ))}
                     </div>
                   ) : <p className="performance-muted">No completed attempts yet.</p>}
-                  <div className="performance-general-note"><TrendingUp size={15} /><span>{summary.general.questions_answered} environmental practice questions are included in overall metrics but are not assigned to VTU concepts.</span></div>
+                  <div className="performance-general-note"><TrendingUp size={15} /><span>{summary.general.questions_answered} environmental practice questions are included in overall metrics but are not assigned to {profile?.education_system === 'SCHOOL' ? 'school-board' : 'VTU'} curriculum concepts.</span></div>
                 </section>
               </div>
             </>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AlertCircle, ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock3, ClipboardCheck, Leaf, LoaderCircle, RotateCcw, Sparkles, X } from 'lucide-react';
 import { api } from '../api.js';
 
-function QuizStudio({ options, learnerId, onNavigate }) {
+function QuizStudio({ options, learnerId, profile, onNavigate }) {
   const [topic, setTopic] = useState(options.topics[0] || 'Climate Change');
   const [difficulty, setDifficulty] = useState('Easy');
   const [questionType, setQuestionType] = useState('MCQ');
@@ -51,6 +51,9 @@ function QuizStudio({ options, learnerId, onNavigate }) {
       </section>
 
       {error && <div className="alert alert-error"><AlertCircle size={17} />{error}<button onClick={() => setError('')}><X size={15} /></button></div>}
+      {profile?.education_system === 'SCHOOL' && (
+        <div className="school-open-practice-note"><AlertCircle size={16} /><span>This is a general environmental practice bank, not yet matched to {profile.board_short_name} {profile.level_label} or its prescribed syllabus. Board- and class-aligned assessments will be added after curriculum verification.</span></div>
+      )}
 
       {!quiz ? (
         <section className="quiz-setup-layout">

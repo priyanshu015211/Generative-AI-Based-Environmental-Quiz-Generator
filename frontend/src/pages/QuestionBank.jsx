@@ -96,6 +96,22 @@ function QuestionBank({ options, profile, learnerId, onNavigate }) {
     </section>
   );
 
+  if (profile?.education_system === 'SCHOOL') {
+    return (
+      <>
+        {pageHeading}
+        <section className="panel school-content-pending">
+          <div className="school-content-pending-icon"><BookMarked size={22} /></div>
+          <div className="eyebrow">SCHOOL QUESTION BANK / NOT IMPORTED</div>
+          <h2>{profile.board_short_name} · {profile.level_label}</h2>
+          <p>The current curriculum-linked question bank contains only VTU B.E. AIML Semester IV practice drafts. EcoQuiz AI will not display those engineering questions as school content.</p>
+          <p>Board-specific questions will be added after the corresponding class, subject, chapter and concept syllabus records have been verified.</p>
+          <button className="button button-primary" onClick={() => onNavigate('curriculum')}>Review school profile <ArrowRight size={15} /></button>
+        </section>
+      </>
+    );
+  }
+
   if (quiz && !result) {
     return (
       <>

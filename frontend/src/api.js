@@ -30,12 +30,15 @@ async function request(path, options = {}) {
 export const api = {
   health: () => request('/api/health'),
   curriculum: () => request('/api/curriculum'),
+  educationOptions: () => request('/api/education/options'),
   courses: (semester, pathway) =>
     request(`/api/curriculum/semesters/${semester}/courses?pathway_code=${encodeURIComponent(pathway)}`),
   courseSyllabus: (semester, pathway, courseCode) =>
     request(`/api/curriculum/semesters/${semester}/courses/${encodeURIComponent(courseCode)}/syllabus?pathway_code=${encodeURIComponent(pathway)}`),
   saveProfile: (profile) =>
     request('/api/profile', { method: 'POST', body: JSON.stringify(profile) }),
+  saveSchoolProfile: (profile) =>
+    request('/api/profile/school', { method: 'POST', body: JSON.stringify(profile) }),
   quizOptions: () => request('/api/quiz/options'),
   curriculumQuestionBankOptions: () => request('/api/question-bank/options'),
   createCurriculumQuiz: (configuration) =>

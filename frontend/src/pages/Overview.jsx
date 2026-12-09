@@ -4,6 +4,9 @@ function Overview({ profile, profileCourses, curriculum, quizOptions, onNavigate
   const firstName = profile?.student_name?.trim()?.split(/\s+/)[0];
   const todayLabel = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }).format(new Date()).toUpperCase();
   const courseCount = profile?.course_count || 0;
+  const profileLevel = profile?.level_label || profile?.semester_label || 'Academic profile';
+  const profileProgram = profile?.program_name || profile?.board_short_name || profile?.board_name || 'Learning pathway';
+  const isSchoolProfile = profile?.education_system === 'SCHOOL';
   const totalQuestions = Object.values(quizOptions.topic_format_counts || {}).reduce(
     (sum, formats) => sum + Object.values(formats).reduce((a, b) => a + b, 0), 0,
   );
@@ -24,10 +27,11 @@ function Overview({ profile, profileCourses, curriculum, quizOptions, onNavigate
         <div className="hero-copy">
           <div className="hero-kicker"><Sparkles size={14} /> YOUR LEARNING JOURNEY STARTS HERE</div>
           <h2>Small steps.<br /><em>Lasting impact.</em></h2>
-          <p>Turn environmental curiosity into clear understanding. Start with a quick practice quiz or explore your academic course catalogue.</p>
+          <p>Turn environmental curiosity into clear understanding. Start with a quick practice quiz or review your school or college learning pathway.</p>
           <div className="hero-actions">
             <button className="button button-light" onClick={() => onNavigate('quiz')}>Start a quiz <ArrowRight size={16} /></button>
             <button className="text-button text-button-light" onClick={() => onNavigate('curriculum')}>Explore curriculum <ArrowUpRight size={15} /></button>
+            <button className="text-button text-button-light" onClick={() => onNavigate('performance')}>View performance <ArrowUpRight size={15} /></button>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -40,9 +44,9 @@ function Overview({ profile, profileCourses, curriculum, quizOptions, onNavigate
       </section>
 
       <section className="stat-grid">
-        <StatCard icon={BookOpen} label="Verified course catalogue" value={curriculum.semesters.length.toString()} detail="Semester groups available" tone="mint" />
+        <StatCard icon={BookOpen} label="VTU semester groups" value={curriculum.semesters.length.toString()} detail="Current college catalogue" tone="mint" />
         <StatCard icon={CircleHelp} label="Practice questions" value={totalQuestions.toString()} detail="Prepared environmental bank" tone="peach" />
-        <StatCard icon={Target} label="Learning profile" value={profile ? 'Ready' : 'Not set'} detail={profile ? `${profile.semester_label} · ${profile.pathway_name}` : 'Set your academic pathway'} tone="lavender" />
+        <StatCard icon={Target} label="Learning profile" value={profile ? 'Ready' : 'Not set'} detail={profile ? `${profileLevel} · ${profile.pathway_name || profile.stage_label || ''}` : 'Set your school or college pathway'} tone="lavender" />
       </section>
 
       <section className="content-grid dashboard-grid">
@@ -55,29 +59,42 @@ function Overview({ profile, profileCourses, curriculum, quizOptions, onNavigate
             <>
               <div className="profile-summary">
                 <div className="profile-monogram"><GraduationCap size={25} /></div>
-                <div className="profile-main-copy"><strong>{profile.program_name}</strong><span>{profile.authority} · {profile.semester_label}</span></div>
-                <span className="verified-tag"><BadgeCheck size={14} /> VERIFIED CATALOGUE</span>
+                <div className="profile-main-copy"><strong>{profileProgram}</strong><span>{profile.authority} · {profileLevel}</span></div>
+                <span className="verified-tag">{isSchoolProfile ? 'PROFILE SAVED' : <><BadgeCheck size={14} /> VERIFIED CATALOGUE</>}</span>
               </div>
-              <div className="profile-detail-row">
-                <div><span>SCHEME</span><strong>{profile.scheme_code}</strong></div>
-                <div><span>PATHWAY</span><strong>{profile.pathway_name.split('—')[0].trim()}</strong></div>
-                <div><span>COURSE RECORDS</span><strong>{courseCount}</strong></div>
-              </div>
-              <div className="course-preview-list">
-                {profileCourses.slice(0, 3).map((course) => (
-                  <div className="course-preview-row" key={`${course.semester}-${course.course_code || course.slot_identifier}`}>
-                    <span className="course-code">{course.course_code || course.slot_identifier}</span>
-                    <span className="course-title">{course.course_title}</span>
-                    <span className="course-credits">{course.credit_points ?? course.credit_label ?? '—'} cr</span>
+              {isSchoolProfile ? (
+                <>
+                  <div className="profile-detail-row">
+                    <div><span>BOARD</span><strong>{profile.board_short_name}</strong></div>
+                    <div><span>ACADEMIC SESSION</span><strong>{profile.academic_session}</strong></div>
+                    <div><span>SUBJECT CATALOGUE</span><strong>Pending import</strong></div>
                   </div>
-                ))}
-              </div>
-              <button className="button button-outline button-full" onClick={() => onNavigate('curriculum')}>View full course list <ArrowRight size={15} /></button>
+                  <p className="panel-copy">Your school pathway is saved. Board-specific subjects and chapters will appear after curriculum verification.</p>
+                </>
+              ) : (
+                <>
+                  <div className="profile-detail-row">
+                    <div><span>SCHEME</span><strong>{profile.scheme_code}</strong></div>
+                    <div><span>PATHWAY</span><strong>{profile.pathway_name.split('—')[0].trim()}</strong></div>
+                    <div><span>COURSE RECORDS</span><strong>{courseCount}</strong></div>
+                  </div>
+                  <div className="course-preview-list">
+                    {profileCourses.slice(0, 3).map((course) => (
+                      <div className="course-preview-row" key={`${course.semester}-${course.course_code || course.slot_identifier}`}>
+                        <span className="course-code">{course.course_code || course.slot_identifier}</span>
+                        <span className="course-title">{course.course_title}</span>
+                        <span className="course-credits">{course.credit_points ?? course.credit_label ?? '—'} cr</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+              <button className="button button-outline button-full" onClick={() => onNavigate('curriculum')}>{isSchoolProfile ? 'View school profile' : 'View full course list'} <ArrowRight size={15} /></button>
             </>
           ) : (
             <div className="profile-empty">
               <div className="empty-illustration"><GraduationCap size={34} /></div>
-              <p>Choose your supported university, programme and semester. The course preview will follow the loaded VTU scheme.</p>
+              <p>Choose school education (CBSE, CISCE or Karnataka State Board) or the currently loaded VTU college pathway.</p>
               <button className="button button-primary" onClick={() => onNavigate('curriculum')}>Create academic profile <ArrowRight size={15} /></button>
             </div>
           )}
@@ -101,7 +118,7 @@ function Overview({ profile, profileCourses, curriculum, quizOptions, onNavigate
 
       <section className="bottom-note">
         <div className="note-icon"><AlertCircle size={17} /></div>
-        <div><strong>One thing to know about this build</strong><p>The VTU catalogue currently contains course-level information for semesters III–VIII. Practice questions are a separate environmental sample bank and are not yet mapped to those courses.</p></div>
+        <div><strong>One thing to know about this build</strong><p>School profiles and a VTU college profile can be created separately. School subject catalogues are not imported yet; the environmental practice bank remains available while board-specific content is prepared.</p></div>
       </section>
     </>
   );

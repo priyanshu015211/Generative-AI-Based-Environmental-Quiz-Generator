@@ -38,9 +38,9 @@ function Sidebar({ view, mobileNavOpen, onViewChange, onClose, profile, apiReady
           <div className="path-card-icon"><GraduationCap size={17} /></div>
           {profile ? (
             <>
-              <div className="path-card-title">{profile.semester_label}</div>
-              <div className="path-card-copy">{profile.program_name}</div>
-              <button className="path-card-action" onClick={() => onViewChange('curriculum')}>View courses <ArrowUpRight size={13} /></button>
+              <div className="path-card-title">{profile.level_label || profile.semester_label || 'Academic profile'}</div>
+              <div className="path-card-copy">{profile.program_name || profile.board_short_name || profile.board_name}</div>
+              <button className="path-card-action" onClick={() => onViewChange('curriculum')}>{profile.education_system === 'SCHOOL' ? 'View profile' : 'View courses'} <ArrowUpRight size={13} /></button>
             </>
           ) : (
             <>
