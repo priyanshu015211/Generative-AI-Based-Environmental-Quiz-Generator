@@ -22,7 +22,8 @@ export default function SchoolCurriculum({ profile, evsOptions, loading, error, 
         <section className="panel curriculum-empty-panel"><div className="empty-icon"><AlertCircle size={23} /></div><div className="eyebrow">EVS BANK NOT IMPORTED</div><h3>No EVS bank for this exact profile yet</h3><p>{evsOptions?.content_note || 'The current school EVS pilot is CBSE Class 6, 2026–27, English medium. Other selections remain profile-only until source-verified environmental content is imported.'}</p></section>
       ) : (
         <>
-          <div className="evs-catalogue-summary"><ShieldCheck size={16} /><span>{evsOptions.question_count} original practice drafts across {evsOptions.topics.length} EVS topics. Educator review is required before these are treated as approved assessment material.</span></div>
+          <div className="evs-catalogue-summary"><ShieldCheck size={16} /><span>{evsOptions.question_count} original practice drafts across {evsOptions.topics.length} EVS topics · {evsOptions.difficulty_guidance?.label || evsOptions.learner_stage} · Automated structure/mapping checks: {evsOptions.quality_report?.automated_status === 'AUTOMATED_QA_PASSED' ? 'passed' : 'review required'} · Human educator review: pending.</span></div>
+          {evsOptions.scope_notice && <div className="evs-scope-note"><BookOpen size={15} /><span>{evsOptions.scope_notice}</span></div>}
           <section className="evs-topic-grid">
             {evsOptions.topics.map((topic) => (
               <article className="panel evs-topic-card" key={topic.topic_id}>

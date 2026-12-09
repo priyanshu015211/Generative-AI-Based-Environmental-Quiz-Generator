@@ -31,6 +31,7 @@ export const api = {
       params.set('medium_of_instruction', profile.medium_of_instruction || '');
     } else {
       params.set('semester', String(profile.semester || ''));
+      params.set('scheme_code', profile.scheme_code || '2025');
       params.set('pathway_code', profile.pathway_code || '');
     }
     return request(`/api/evs/options?${params.toString()}`);

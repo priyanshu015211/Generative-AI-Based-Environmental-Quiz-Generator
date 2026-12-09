@@ -16,20 +16,27 @@ Academic profile pathways currently available:
 - CISCE: Classes 1–8 under the CISCE school pathway, Classes 9–10 under ICSE, and Classes 11–12 under ISC.
 - Karnataka State Board: Classes 1–10 and PUC I / PUC II.
 
-These are profile options, not proof that EVS content is available for every class. The only active school EVS pilot currently imported is:
+Profile availability is broader than curriculum/question-bank coverage. The following exact EVS-only scopes are currently loaded for 2026–27, English medium:
 
-- CBSE, Class 6, academic session 2026–27, English medium.
-- Six environment-focused topic groups from NCERT Grade 6 *Curiosity* references: biodiversity and habitats; endangered species and conservation; natural resources; water conservation; forests and soil; waste reduction and recycling.
-- 36 original EcoQuiz practice questions, marked `DRAFT_REVIEW_REQUIRED` and requiring educator review.
+| Board | Class | Topics | Practice questions | Source scope |
+|---|---:|---:|---:|---|
+| CBSE | 6 | 6 | 36 | NCERT Grade 6 environmental topic subset |
+| CBSE | 9 | 5 | 15 | Environmental subset within integrated Science |
+| CBSE | 10 | 4 | 12 | Natural Resources/environment subset within Science |
+| CISCE | 9 | 8 | 24 | April 2026 Environmental Science resource material |
+| CISCE | 10 | 7 | 21 | April 2026 Environmental Science resource material |
 
-The catalogue explicitly represents environmental education as an interdisciplinary subset. It does not claim that CBSE prescribes a standalone EVS subject in Class 6 or that the full Class 6 syllabus has been imported. Other school board/class combinations remain profile-only until their environmental content is independently verified and imported.
+All 108 school questions are original EcoQuiz practice drafts marked `DRAFT_REVIEW_REQUIRED`. They are not official board exam questions. The CBSE Class IX and X records are environmental subsets within integrated Science, not separate standalone EVS subjects. The CISCE IX–X records follow resource material; school adoption and later board updates must be checked by the institution.
+
+Other CBSE/CISCE classes and all Karnataka State Board classes/PUC remain profile-only until class-specific EVS material is verified and imported. The exact loaded and pending combinations are listed in `data/curricula/evs/school_evs_registry.json`.
 
 ### College learners
 
-- The current profile context uses the VTU B.E. AIML programme and semester/pathway selection.
-- The active college bank contains 105 general environmental practice questions across Climate Change, Biodiversity, Waste Management, Pollution, Renewable Energy, Water Conservation, and Sustainable Development.
-- This bank is **not mapped to a specific VTU course, university syllabus, semester, or examination**.
-- The VTU academic catalogue is retained only to provide profile context and identify clearly environmental course-title records. A course-title match is not a verified detailed syllabus or a claim that the general question bank is syllabus-aligned.
+- The VTU B.E. AIML 2025 profile remains available with semester/pathway context. Its 105-question bank is general college EVS practice and is **not mapped** to a specific VTU course or semester syllabus.
+- A separate verified EVS mapping is available for VTU B.E. AIML **2022 Scheme, Semester V**, course **BCS508 — Environmental Studies and E-Waste Management**.
+- The BCS508 mapping contains 77 draft practice questions across five official modules: Ecosystem and Sustainability (18), Natural Resources and Energy (25), Environmental Pollution (15), Waste Management (14), and E-Waste Management (5).
+- The 77 mapped records combine 65 questions selected from the general college bank and 12 additional original module-specific practice questions. They are not official VTU exam questions and require educator review.
+- The BCS508 2022 mapping must not be applied to the VTU AIML 2025 scheme. The 2022 profile catalogue is intentionally minimal and only represents its verified Semester V EVS course context.
 
 The active application does not expose or serve question banks for DAA, DBMS, Machine Learning, Mathematics, English, or other non-EVS subjects. Historical non-EVS catalogue and question-bank files are retained under `legacy/` for reference and are not loaded by active EVS APIs.
 
@@ -38,8 +45,8 @@ The active application does not expose or serve question banks for DAA, DBMS, Ma
 - Separate school and college academic profiles.
 - EVS-only topic catalogue and profile-specific question-bank availability.
 - School questions are served only for the exact imported board, class, academic session, and medium.
-- College learners can practise the general environmental bank, with a clear notice that it is not university-syllabus mapped.
-- Topic-specific quiz creation, difficulty selection, question formats, scoring, and answer explanations.
+- College learners can practise the general EVS bank under the 2025 profile or the explicitly mapped BCS508 module bank under the VTU AIML 2022 Scheme Semester V profile.
+- Age-stage-aware difficulty policies, automated question-bank structural QA, topic-specific quiz creation, question formats, scoring and answer explanations.
 - Correct answers and explanations are withheld until quiz submission.
 - EVS topic/concept performance reports and recent attempt history.
 - Independent navigation pages for Academic Profile, School EVS, College EVS, EVS Question Bank, EVS Quiz Studio, and Performance, with shared Back and Home controls.
@@ -48,40 +55,30 @@ The active application does not expose or serve question banks for DAA, DBMS, Ma
 
 ```text
 EcoQuiz-AI/
-├── backend/
-│   └── app/
-│       ├── main.py
-│       └── schemas.py
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── App.jsx
-│   │   ├── api.js
-│   │   └── styles.css
-│   ├── package.json
-│   └── vite.config.js
+├── backend/app/                 # FastAPI routes and request schemas
+├── frontend/src/                # React pages, shared components and API client
 ├── data/
 │   ├── curricula/
-│   │   ├── evs/cbse/class_06_2026_27_english.json
-│   │   ├── schools/board_catalog.json
-│   │   └── college/vtu/be_aiml_2025.json
+│   │   ├── schools/board_catalog.json # Profile choices, not syllabus imports
+│   │   ├── evs/
+│   │   │   ├── cbse/             # Class 6, 9 and 10 EVS-only scopes
+│   │   │   ├── cisce/            # Class 9 and 10 resource-material scopes
+│   │   │   └── school_evs_registry.json
+│   │   └── college/vtu/
+│   │       ├── be_aiml_2022_bcs508_evs.json
+│   │       ├── be_aiml_2022_evs_profile.json
+│   │       └── be_aiml_2025.json
 │   ├── question_banks/
-│   │   ├── schools/cbse_class_06_evs_2026_27_english.json
-│   │   └── college/general_evs_manifest.json
-│   └── questions.json
+│   │   ├── schools/              # 108 school EVS practice drafts
+│   │   └── college/              # General and BCS508-mapped EVS banks
+│   └── questions.json            # General college EVS practice source
 ├── src/
-│   ├── analytics/performance_service.py
-│   ├── curriculum/evs_service.py
-│   ├── student_profile/
-│   └── validator.py
+│   ├── analytics/                # EVS learner performance aggregation
+│   ├── curriculum/               # EVS catalogue, quality and mapping services
+│   └── student_profile/          # School and college profile validation
 ├── tests/
-├── docs/
-└── legacy/
-    ├── retired_curricula/
-    ├── retired_question_banks/
-    ├── retired_syllabi/
-    └── streamlit/
+├── docs/                         # Phase 9–12 implementation notes
+└── legacy/                       # Retired non-EVS material, not served by active APIs
 ```
 
 ## API overview
@@ -90,10 +87,10 @@ EcoQuiz-AI/
 |---|---|
 | `GET /api/health` | Backend health check |
 | `GET /api/education/options` | School-board and college-profile choices plus loaded EVS coverage |
-| `GET /api/curriculum` | College profile context only (programme, semesters and pathways) |
+| `GET /api/curriculum` | VTU AIML 2025 profile context (programme, semesters and pathways) |
 | `GET /api/evs/options` | EVS-only topics, question counts, source notes and profile-specific availability |
 | `POST /api/profile/school` | Validate and return a school profile and its EVS coverage status |
-| `POST /api/profile` | Validate and return the current VTU college profile |
+| `POST /api/profile` | Validate VTU AIML 2022/2025 profile context using `scheme_code` |
 | `POST /api/quiz/evs` | Create a school- or college-profile EVS quiz |
 | `POST /api/quiz/{quiz_id}/submit` | Submit a quiz and reveal review feedback |
 | `GET /api/analytics/summary` | Return learner-scoped EVS performance summary |
@@ -146,13 +143,13 @@ npm run build
 - School and college profiles are stored in browser `localStorage` for this database-free stage.
 - Quiz attempts and analytics are held in FastAPI process memory and are cleared when the backend restarts.
 - The browser-local learner identifier is not authentication. There are no user accounts or multi-device synchronisation yet.
-- School EVS questions are original practice drafts and require educator review; they are not official board examination questions.
-- College EVS questions are general practice and are not mapped to a specific university or semester syllabus.
+- All imported school EVS questions are original practice drafts and require educator review; they are not official board examination questions.
+- The college 2025 bank is general practice and is not syllabus-mapped. The separate 2022 BCS508 bank is module-mapped to the official syllabus but its original practice questions still require educator review.
 - Live LLM question generation, AI tutor/chatbot, YouTube recommendations, accounts, and SQL/MySQL persistence are not implemented yet.
-- No full syllabus has been imported for CBSE, CISCE, or Karnataka State Board. Only the exact CBSE Class 6 EVS pilot is active for school quizzes.
+- School quiz availability is currently limited to CBSE Classes 6, 9, 10 and CISCE Classes 9, 10 (English, 2026–27). Karnataka State Board remains profile-only because verified class-wise EVS content was not retrieved in this source review. Other grades are also not imported yet.
 
 ## Curriculum provenance
 
-The active CBSE Class 6 EVS subset records source identifiers and source URLs in `data/curricula/evs/cbse/class_06_2026_27_english.json`. It references Ministry of Education context on interdisciplinary environmental education, the NCERT CIET Grade 6 activity register, and the NCERT *Curiosity* Grade 6 environmental chapters. These references support the topic subset; the EcoQuiz questions themselves are original draft practice items.
+Every active school EVS catalogue records source identifiers and source URLs. CBSE/CISCE source-unit ordinals are catalogue identifiers only; they are not invented official chapter numbers. CBSE IX and X refer to the official 2026–27 CBSE Science curriculum environmental content; CISCE IX and X refer to the Council's April 2026 Environmental Science resource material; CBSE Class 6 retains its NCERT/CIET references. The VTU BCS508 catalogue links both the official AIML 2022 scheme and the detailed BCS508 syllabus. Source references support the scope and mapping, while EcoQuiz questions remain original practice drafts.
 
-See `docs/PHASE_9_EVS_ONLY_SCOPE.md` for the scope change and active/retired content separation, and `docs/PHASE_8_CBSE_CLASS_6_CURRICULUM.md` for the initial source import history.
+See `docs/PHASE_9_EVS_ONLY_SCOPE.md` for the EVS-only scope; `docs/PHASE_10_EVS_QUESTION_QUALITY_AND_AGE_ADAPTATION.md`, `docs/PHASE_11_SCHOOL_EVS_CURRICULUM_EXPANSION.md`, and `docs/PHASE_12_COLLEGE_EVS_SCHEME_MAPPING.md` for the latest expansion details.

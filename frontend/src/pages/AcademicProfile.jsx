@@ -7,6 +7,7 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
   const [educationSystem, setEducationSystem] = useState(initialEducationSystem || profile?.education_system || 'UNIVERSITY');
   const [studentName, setStudentName] = useState(profile?.student_name || '');
   const [institutionName, setInstitutionName] = useState(profile?.institution_name || '');
+  const [schemeCode, setSchemeCode] = useState(profile?.scheme_code || '2025');
   const [semester, setSemester] = useState(profile?.semester ? String(profile.semester) : '');
   const [pathway, setPathway] = useState(profile?.pathway_code || '');
   const [saving, setSaving] = useState(false);
@@ -16,13 +17,17 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
     setEducationSystem(initialEducationSystem || profile?.education_system || 'UNIVERSITY');
     setStudentName(profile?.student_name || '');
     setInstitutionName(profile?.institution_name || '');
+    setSchemeCode(profile?.scheme_code || '2025');
     setSemester(profile?.semester ? String(profile.semester) : '');
     setPathway(profile?.pathway_code || '');
-  }, [profile?.education_system, profile?.curriculum_code, profile?.grade_code, profile?.semester, profile?.pathway_code, initialEducationSystem]);
+  }, [profile?.education_system, profile?.curriculum_code, profile?.grade_code, profile?.semester, profile?.pathway_code, profile?.scheme_code, initialEducationSystem]);
 
+  const collegeSemesters = schemeCode === '2022'
+    ? [{ semester: 5, label: 'Semester 5 — BCS508 Environmental Studies and E-Waste Management', pathways: [{ pathway_code: 'COMMON', pathway_name: 'Common BCS508 course' }] }]
+    : curriculum.semesters;
   const semesterRecord = useMemo(
-    () => curriculum.semesters.find((item) => item.semester === Number(semester)),
-    [curriculum.semesters, semester],
+    () => collegeSemesters.find((item) => item.semester === Number(semester)),
+    [collegeSemesters, semester],
   );
   const pathways = semesterRecord?.pathways || [];
 
@@ -38,6 +43,7 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
     try {
       const response = await api.saveProfile({
         semester: Number(semester),
+        scheme_code: schemeCode,
         pathway_code: pathway || null,
         student_name: studentName.trim(),
         institution_name: institutionName.trim(),
@@ -80,7 +86,7 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
           aria-pressed={educationSystem === 'UNIVERSITY'}
         >
           <span className="education-type-icon college-tone"><GraduationCap size={21} /></span>
-          <span><strong>College student</strong><small>Currently loaded: VTU B.E. AIML 2025 scheme</small></span>
+          <span><strong>College student</strong><small>VTU B.E. AIML · 2025 general EVS / 2022 BCS508 mapped option</small></span>
         </button>
       </section>
 
@@ -96,9 +102,16 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
             <div><div className="eyebrow">COLLEGE SETUP / STEP 01</div><h3>Choose your university pathway</h3></div>
             <span className="panel-index">NO ACCOUNT REQUIRED</span>
           </div>
-          <p className="panel-copy">The current college catalogue contains VTU B.E. Artificial Intelligence and Machine Learning, 2025 scheme. Other universities and programmes can be added through the same versioned catalogue format.</p>
+          <p className="panel-copy">Choose the scheme that matches your university registration. The 2025 profile provides general college EVS practice. The 2022 profile has a verified BCS508 Environmental Studies and E-Waste Management mapping for Semester V only.</p>
           <form onSubmit={handleCollegeSubmit}>
             <div className="form-grid">
+              <label className="field">
+                <span>VTU scheme</span>
+                <select value={schemeCode} onChange={(event) => { setSchemeCode(event.target.value); setSemester(''); setPathway(''); }} required>
+                  <option value="2025">2025 Scheme — general college EVS</option>
+                  <option value="2022">2022 Scheme — BCS508 mapped EVS (Semester V)</option>
+                </select>
+              </label>
               <label className="field">
                 <span>Your name <small>OPTIONAL</small></span>
                 <input value={studentName} onChange={(event) => setStudentName(event.target.value)} placeholder="Enter your name" maxLength={100} />
@@ -111,9 +124,10 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
                 <span>Current semester</span>
                 <select value={semester} onChange={(event) => setSemester(event.target.value)} required>
                   <option value="">Select semester</option>
-                  {curriculum.semesters.map((item) => <option key={item.semester} value={item.semester}>{item.label}</option>)}
+                  {collegeSemesters.map((item) => <option key={item.semester} value={item.semester}>{item.label}</option>)}
                 </select>
               </label>
+              {schemeCode === '2022' && <div className="coverage-note"><CheckCircle2 size={15} /><span>2022 Scheme coverage is intentionally limited to Semester V BCS508. Other 2022 semesters are not currently imported into EcoQuiz AI.</span></div>}
               {pathways.length > 1 && (
                 <label className="field">
                   <span>Final-year pathway</span>
@@ -130,7 +144,7 @@ export default function AcademicProfile({ curriculum, educationOptions, profile,
             )}
             <div className="form-footer">
               <span><span className="secure-dot" /> Stored locally in this browser · No database</span>
-              <button className="button button-primary" type="submit" disabled={saving || !semester || (pathways.length > 1 && !pathway)}>
+              <button className="button button-primary" type="submit" disabled={saving || !semester || !pathway}>
                 {saving ? <><LoaderCircle className="spin" size={16} /> Saving</> : <>Save college profile <ArrowRight size={15} /></>}
               </button>
             </div>

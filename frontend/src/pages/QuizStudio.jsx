@@ -27,6 +27,8 @@ export default function QuizStudio({ profile, options, optionsLoading, learnerId
     setTopicId(selected.topic_id);
     const firstType = selected.question_types?.[0] || 'Mixed';
     setQuestionType(firstType);
+    const initialDifficulty = options.difficulties?.[0] || 'Easy';
+    setDifficulty(initialDifficulty);
     const topicCounts = options.topic_format_counts?.[selected.topic_id] || {};
     const firstCount = (options.question_counts || [3, 4, 5]).find((value) => value <= (topicCounts[firstType] || 0)) || 3;
     setCount(firstCount);
@@ -35,6 +37,7 @@ export default function QuizStudio({ profile, options, optionsLoading, learnerId
 
   useEffect(() => {
     if (!questionTypes.length) return;
+    if (options?.difficulties?.length && !options.difficulties.includes(difficulty)) setDifficulty(options.difficulties[0]);
     if (!questionTypes.includes(questionType)) {
       const nextType = questionTypes[0];
       setQuestionType(nextType);
@@ -42,7 +45,7 @@ export default function QuizStudio({ profile, options, optionsLoading, learnerId
       const nextCount = (options?.question_counts || [3, 4, 5]).find((value) => value <= (nextCounts[nextType] || 0));
       if (nextCount) setCount(nextCount);
     }
-  }, [topicId, options?.bank_id, questionTypes.join('|')]);
+  }, [topicId, options?.bank_id, questionTypes.join('|'), options?.difficulties?.join('|')]);
 
   useEffect(() => {
     if (!countChoices.includes(count) && countChoices.length) setCount(countChoices[0]);
@@ -67,6 +70,7 @@ export default function QuizStudio({ profile, options, optionsLoading, learnerId
       configuration.medium_of_instruction = profile.medium_of_instruction;
     } else {
       configuration.semester = profile.semester;
+      configuration.scheme_code = profile.scheme_code || '2025';
       configuration.pathway_code = profile.pathway_code;
     }
     try {
@@ -117,7 +121,7 @@ export default function QuizStudio({ profile, options, optionsLoading, learnerId
               <button className="button button-primary button-full quiz-start-button" type="submit" disabled={loading || !canCreate}>{loading ? <><LoaderCircle className="spin" size={16} /> Creating quiz</> : <>Create EVS quiz <ArrowRight size={16} /></>}</button>
             </form>
           </div>
-          <aside className="quiz-aside"><div className="quiz-aside-art"><Leaf size={76} strokeWidth={1.05} /><span>THINK<br />GREEN.</span></div><div className="quiz-aside-copy"><div className="eyebrow">YOUR LEARNING SPACE</div><h3>{isSchool ? `${profile.board_short_name} · ${profile.level_label}` : `${profile.program_name} · ${profile.semester_label}`}</h3><p>{isSchool ? 'School practice is matched to the currently imported class EVS catalogue. Draft questions require educator review.' : 'College practice uses a general environmental question bank. It is not mapped to your university semester syllabus.'}</p><div className="quiz-benefit"><ShieldCheck size={15} /> Answers revealed after submission</div><div className="quiz-benefit"><ShieldCheck size={15} /> Topic-specific EVS practice</div><div className="quiz-benefit"><ShieldCheck size={15} /> Instant explanations</div></div></aside>
+          <aside className="quiz-aside"><div className="quiz-aside-art"><Leaf size={76} strokeWidth={1.05} /><span>THINK<br />GREEN.</span></div><div className="quiz-aside-copy"><div className="eyebrow">YOUR LEARNING SPACE</div><h3>{isSchool ? `${profile.board_short_name} · ${profile.level_label}` : `${profile.program_name} · ${profile.semester_label}`}</h3><p>{isSchool ? 'School practice is matched to the currently imported class EVS catalogue. Draft questions require educator review.' : profile.scheme_code === '2022' ? 'College practice is mapped to the five BCS508 modules in the VTU AIML 2022 Scheme Semester V syllabus. Questions remain drafts for educator review.' : 'College practice uses a general environmental question bank. It is not mapped to your university semester syllabus.'}</p><div className="quiz-benefit"><ShieldCheck size={15} /> Answers revealed after submission</div><div className="quiz-benefit"><ShieldCheck size={15} /> Topic-specific EVS practice</div><div className="quiz-benefit"><ShieldCheck size={15} /> Instant explanations</div></div></aside>
         </section>
       ) : !result ? (
         <section className="panel quiz-taking-panel"><div className="quiz-session-top"><div><div className="eyebrow">{quiz.topic.toUpperCase()} / EVS PRACTICE</div><h3>{quiz.topic}</h3><div className="quiz-meta-pills"><span>{quiz.difficulty}</span><span>{quiz.question_type}</span><span>{quiz.question_count} questions</span></div></div><button className="text-button" onClick={resetQuiz}><X size={15} /> Exit quiz</button></div>

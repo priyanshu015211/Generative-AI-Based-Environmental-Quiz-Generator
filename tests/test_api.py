@@ -71,6 +71,8 @@ def test_profile_api_exposes_school_and_college_tracks(client):
     assert {item["code"] for item in payload["education_systems"]} == {"SCHOOL", "UNIVERSITY"}
     assert {item["board_code"] for item in payload["school"]["boards"]} == {"CBSE", "CISCE", "KARNATAKA_STATE"}
     assert payload["college"]["scope_note"].find("general college-level EVS") >= 0
+    assert {row["scheme_code"] for row in payload["college"]["available_schemes"]} == {"2022", "2025"}
+    assert len(payload["school"]["loaded_evs_catalogues"]) == 5
 
 
 def test_school_profile_marks_exact_cbse_class6_pilot_as_evs_available(client):
@@ -286,3 +288,95 @@ def test_evs_quiz_rejects_invalid_learner_identifier(client):
         "medium_of_instruction": "English",
     })
     assert response.status_code == 422
+
+
+def test_cbse_and_cisce_secondary_evs_catalogues_are_loaded_and_source_linked(client):
+    for board, grade, expected_count in [
+        ("CBSE", "CLASS_9", 15), ("CBSE", "CLASS_10", 12),
+        ("CISCE", "CLASS_9", 24), ("CISCE", "CLASS_10", 21),
+    ]:
+        response = client.get("/api/evs/options", params={
+            "education_system": "SCHOOL", "board_code": board, "grade_code": grade,
+            "academic_session": "2026-27", "medium_of_instruction": "English",
+        })
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["available"] is True
+        assert payload["question_count"] == expected_count
+        assert payload["learner_stage"] == "SECONDARY"
+        assert payload["difficulties"] == ["Medium", "Hard"]
+        assert payload["quality_report"]["automated_issue_count"] == 0
+        assert payload["quality_report"]["human_review_status"] == "PENDING"
+
+
+def test_secondary_school_quiz_uses_only_stage_appropriate_difficulty(client):
+    topic_id = "ORGANISMS_ECOSYSTEMS"
+    response = client.post("/api/quiz/evs", json={
+        "learner_id": "cbse9-learner", "education_system": "SCHOOL", "topic_id": topic_id,
+        "difficulty": "Medium", "question_type": "Mixed", "count": 3,
+        "board_code": "CBSE", "grade_code": "CLASS_9", "academic_session": "2026-27",
+        "medium_of_instruction": "English",
+    })
+    assert response.status_code == 200
+    assert all(question["difficulty"] in {"Medium", "Hard"} for question in response.json()["questions"])
+
+
+def test_college_2022_profile_exposes_only_bcs508_semester_five_mapping(client):
+    profile = client.post("/api/profile", json={"scheme_code": "2022", "semester": 5, "pathway_code": "COMMON"})
+    assert profile.status_code == 200
+    assert profile.json()["profile"]["scheme_code"] == "2022"
+    assert profile.json()["coverage"]["course_code"] == "BCS508"
+    options = client.get("/api/evs/options", params={
+        "education_system": "UNIVERSITY", "scheme_code": "2022", "semester": 5, "pathway_code": "COMMON",
+    })
+    assert options.status_code == 200
+    payload = options.json()
+    assert payload["available"] is True
+    assert payload["course"]["course_code"] == "BCS508"
+    assert payload["question_count"] == 77
+    assert [row["module_number"] for row in payload["topics"]] == [1, 2, 3, 4, 5]
+
+
+def test_vtu_2022_bcs508_module_quiz_is_created_and_answers_are_hidden(client):
+    options = client.get("/api/evs/options", params={
+        "education_system": "UNIVERSITY", "scheme_code": "2022", "semester": 5, "pathway_code": "COMMON",
+    }).json()
+    module = options["topics"][-1]
+    response = client.post("/api/quiz/evs", json={
+        "learner_id": "vtu-2022-student", "education_system": "UNIVERSITY", "scheme_code": "2022",
+        "semester": 5, "pathway_code": "COMMON", "topic_id": module["topic_id"],
+        "difficulty": "Medium", "question_type": "MCQ", "count": 3,
+    })
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["course_code"] == "BCS508"
+    assert payload["scheme_code"] == "2022"
+    assert payload["question_count"] == 3
+    assert all("answer" not in q and "explanation" not in q for q in payload["questions"])
+
+
+def test_2022_bcs508_mapping_is_not_reused_for_2025_scheme(client):
+    profile = client.post("/api/profile", json={"scheme_code": "2025", "semester": 5, "pathway_code": "COMMON"})
+    assert profile.status_code == 200
+    options = client.get("/api/evs/options", params={
+        "education_system": "UNIVERSITY", "scheme_code": "2025", "semester": 5, "pathway_code": "COMMON",
+    }).json()
+    assert options["bank_type"] != "UNIVERSITY_SYLLABUS_ALIGNED_EVS_PRACTICE"
+    assert options["question_count"] == 105
+
+
+def test_vtu_2022_course_profile_rejects_unimported_semester(client):
+    response = client.post("/api/profile", json={"scheme_code": "2022", "semester": 4, "pathway_code": "COMMON"})
+    assert response.status_code == 422
+
+
+def test_middle_school_api_rejects_hard_difficulty(client):
+    response = client.post("/api/quiz/evs", json={
+        "learner_id": "cbse6-hard-test", "education_system": "SCHOOL",
+        "topic_id": "BIODIVERSITY_HABITATS", "difficulty": "Hard",
+        "question_type": "Mixed", "count": 3, "board_code": "CBSE",
+        "grade_code": "CLASS_6", "academic_session": "2026-27",
+        "medium_of_instruction": "English",
+    })
+    assert response.status_code == 422
+    assert "Middle school" in response.json()["detail"]
