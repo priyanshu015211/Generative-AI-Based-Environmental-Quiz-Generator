@@ -1,6 +1,6 @@
 """Request models for the EcoQuiz AI API."""
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -118,3 +118,37 @@ class EVSTutorRequest(EVSProfileContextRequest):
 class ReviewGeneratedQuestionRequest(BaseModel):
     decision: Literal["APPROVED", "REJECTED"]
     reviewer_note: str = Field(default="", max_length=500)
+
+
+class AccountRegisterRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=12, max_length=128)
+    display_name: str = Field(min_length=1, max_length=100)
+    role: Literal["PARENT", "EDUCATOR"]
+
+
+class AccountLoginRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=1, max_length=128)
+
+
+class CreateManagedStudentRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    display_name: str = Field(min_length=1, max_length=80)
+    education_system: Literal["SCHOOL", "UNIVERSITY"]
+    profile: dict[str, Any]
+    development_attestation: bool = False
+
+
+class CreateClassroomRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    class_name: str = Field(min_length=1, max_length=100)
+    school_name: str = Field(default="", max_length=180)
+
+
+class GrantEducatorAccessRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    invite_code: str = Field(min_length=8, max_length=20)
+    consent_to_share: bool = False

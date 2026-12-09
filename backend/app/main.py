@@ -1,7 +1,8 @@
 """FastAPI application for EcoQuiz AI.
 
-The current version reads curriculum and quiz content from local JSON files.
-It intentionally has no SQL or persistent server-side student storage.
+Curriculum and question banks remain JSON-backed. Phase 17 adds SQL-backed
+parent/educator accounts, guardian-managed learner profiles and quiz analytics.
+Anonymous visitor progress and short-lived AI/video state remain process-local.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from dotenv import load_dotenv
 from src.analytics.performance_service import build_attempt_record, build_performance_summary
 from src.ai_generation.evs_ai_service import ai_is_configured, generate_questions
 from src.ai_generation.draft_store import QuestionDraftStore
-from src.chatbot.evs_tutor_service import ask_tutor
+from src.chatbot.evs_tutor_service import ask_tutor, clear_tutor_sessions_for_learner
 from src.video_recommendation.youtube_service import search_evs_videos, gemini_video_query_is_configured
 from src.curriculum.evs_service import (
     DEFAULT_SCHOOL_EVS_BANK_PATH,
@@ -67,10 +68,17 @@ from .schemas import (
     GenerateEVSQuestionsRequest,
     EVSTutorRequest,
     ReviewGeneratedQuestionRequest,
+    AccountRegisterRequest,
+    AccountLoginRequest,
+    CreateManagedStudentRequest,
+    CreateClassroomRequest,
+    GrantEducatorAccessRequest,
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(PROJECT_ROOT / ".env")
+
+from src.database import account_store
 
 APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
 SESSION_COOKIE_NAME = "ecoquiz_session"
@@ -108,8 +116,15 @@ COLLEGE_2022_PROFILE_PATH = PROJECT_ROOT / "data" / "curricula" / "college" / "v
 app = FastAPI(
     title="EcoQuiz AI API",
     version="1.0.0",
-    description="EVS-only learning and assessment API for school and college learners, with JSON curriculum context and session analytics.",
+    description="EVS-only learning and assessment API with parent-managed student profiles, educator access and persistent account progress.",
 )
+
+
+@app.on_event("startup")
+def initialize_persistent_storage() -> None:
+    """Initialize local development storage; production requires an applied MySQL schema."""
+    production = APP_ENV in {"production", "prod"}
+    account_store.initialize_database(create_schema=not production)
 
 _cors_setting = os.getenv(
     "ECOQUIZ_CORS_ORIGINS",
@@ -124,7 +139,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "X-Educator-Token"],
 )
 
@@ -133,9 +148,14 @@ app.add_middleware(
 async def reject_untrusted_browser_origins(request: Request, call_next):
     """Reject cross-origin browser mutations even if a request bypasses CORS preflight."""
     origin = request.headers.get("origin")
-    if request.method in {"POST", "PUT", "PATCH", "DELETE"} and origin and origin not in allowed_origins:
+    is_mutation = request.method in {"POST", "PUT", "PATCH", "DELETE"}
+    production = APP_ENV in {"production", "prod"}
+    # Browsers attach Origin to unsafe cross-origin requests. In production require it
+    # explicitly so a missing Origin cannot bypass this guard when SameSite=None is used.
+    if is_mutation and ((origin and origin not in allowed_origins) or (production and not origin)):
         from starlette.responses import JSONResponse
-        blocked = JSONResponse(status_code=403, content={"detail": "This browser origin is not allowed."})
+        detail = "This browser origin is not allowed." if origin else "A trusted browser origin is required for this request."
+        blocked = JSONResponse(status_code=403, content={"detail": detail})
         blocked.headers["X-Content-Type-Options"] = "nosniff"
         blocked.headers["X-Frame-Options"] = "DENY"
         blocked.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
@@ -205,12 +225,41 @@ def _read_signed_session(token: str | None) -> str | None:
     return session_id
 
 
+AUTH_COOKIE_NAME = account_store.AUTH_COOKIE_NAME
+AUTH_COOKIE_MAX_AGE = account_store.AUTH_SESSION_DAYS * 24 * 60 * 60
+
+
+def _current_account(request: Request) -> dict[str, Any] | None:
+    return account_store.get_auth_context(request.cookies.get(AUTH_COOKIE_NAME))
+
+
+def _require_account(request: Request, *roles: str) -> dict[str, Any]:
+    context = _current_account(request)
+    if context is None:
+        raise HTTPException(status_code=401, detail="Sign in to access this account feature.")
+    if roles and context["user"]["role"] not in roles:
+        raise HTTPException(status_code=403, detail="Your account role does not permit this action.")
+    return context
+
+
+def _set_auth_cookie(response: Response, raw_token: str) -> None:
+    response.set_cookie(
+        key=AUTH_COOKIE_NAME, value=raw_token, max_age=AUTH_COOKIE_MAX_AGE,
+        httponly=True, secure=COOKIE_SECURE, samesite=COOKIE_SAMESITE, path="/",
+    )
+    response.headers["Cache-Control"] = "no-store"
+
+
 def get_learner_id(request: Request, response: Response) -> str:
     """Resolve a pseudonymous learner ID from an HttpOnly, signed cookie.
 
     This is browser-session isolation, not user authentication. It prevents callers
     from selecting another learner's ID in query strings or JSON request bodies.
     """
+    account_context = _current_account(request)
+    if account_context and account_context.get("active_student_id"):
+        response.headers["Cache-Control"] = "no-store"
+        return str(account_context["active_student_id"])
     session_id = _read_signed_session(request.cookies.get(SESSION_COOKIE_NAME))
     if session_id is None:
         session_id = uuid.uuid4().hex
@@ -342,6 +391,185 @@ def _resolve_evs_ai_context(payload: EVSProfileContextRequest) -> dict[str, Any]
         "stage_policy": get_stage_policy("COLLEGE"),
         "scope_note": "General college-level EVS practice only. No specific university syllabus source is attached to this topic.",
     }
+
+
+@app.post("/api/auth/register")
+def register_account(payload: AccountRegisterRequest, request: Request) -> dict[str, Any]:
+    ip = _request_ip(request)
+    _enforce_ai_daily_limit(f"register:{ip}", ip, "account registration", learner_limit=5, ip_limit=5, global_limit=100)
+    try:
+        user = account_store.register_account(email=payload.email, password=payload.password,
+                                              display_name=payload.display_name, role=payload.role)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    message = ("Account created, but sign-in is disabled until a production email-verification provider is configured."
+               if APP_ENV in {"production", "prod"} else "Account created. Sign in to continue.")
+    return {"user": user, "message": message}
+
+
+@app.post("/api/auth/login")
+def login_account(payload: AccountLoginRequest, request: Request, response: Response) -> dict[str, Any]:
+    _enforce_ai_daily_limit(f"login:{_request_ip(request)}", _request_ip(request), "account login", learner_limit=12, ip_limit=12, global_limit=500)
+    try:
+        user, raw_token, _csrf_token = account_store.login_account(email=payload.email, password=payload.password)
+    except ValueError as exc:
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+    _set_auth_cookie(response, raw_token)
+    return {"authenticated": True, "user": user, "active_student": None}
+
+
+@app.get("/api/auth/me")
+def account_me(request: Request, response: Response) -> dict[str, Any]:
+    context = _current_account(request)
+    response.headers["Cache-Control"] = "no-store"
+    if context is None:
+        return {"authenticated": False, "user": None, "active_student": None, "children": [], "classrooms": []}
+    user = context["user"]
+    children = account_store.list_children(user["id"]) if user["role"] == "PARENT" else []
+    classrooms = account_store.list_classrooms(user["id"]) if user["role"] == "EDUCATOR" else []
+    return {"authenticated": True, "user": user, "active_student": context.get("active_student"),
+            "children": children, "classrooms": classrooms,
+            "consent_notice": "Development learner profiles use a non-verifiable test attestation. Production child profile creation remains disabled pending an approved parental-consent verification provider."}
+
+
+@app.post("/api/auth/logout")
+def logout_account(request: Request, response: Response) -> dict[str, bool]:
+    account_store.revoke_session(request.cookies.get(AUTH_COOKIE_NAME))
+    response.delete_cookie(AUTH_COOKIE_NAME, path="/", httponly=True, secure=COOKIE_SECURE, samesite=COOKIE_SAMESITE)
+    response.headers["Cache-Control"] = "no-store"
+    return {"authenticated": False}
+
+
+@app.post("/api/parent/children")
+def parent_create_child(payload: CreateManagedStudentRequest, request: Request) -> dict[str, Any]:
+    account = _require_account(request, "PARENT")
+    profile_payload = dict(payload.profile)
+    try:
+        if payload.education_system == "SCHOOL":
+            school_request = SchoolProfileRequest.model_validate(profile_payload)
+            built = create_school_student_profile(school_request)
+        else:
+            college_request = StudentProfileRequest.model_validate(profile_payload)
+            built = create_student_profile(college_request)
+        child = account_store.create_child_profile(
+            parent_user_id=account["user"]["id"], display_name=payload.display_name,
+            education_system=payload.education_system, profile_data=built["profile"],
+            development_attestation=payload.development_attestation,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return {"child": child, "coverage": built.get("coverage"), "notice": "Development-only consent attestation; not verified parental consent."}
+
+
+@app.get("/api/parent/children")
+def parent_list_children(request: Request) -> dict[str, Any]:
+    account = _require_account(request, "PARENT")
+    return {"children": account_store.list_children(account["user"]["id"])}
+
+
+@app.post("/api/parent/children/{student_profile_id}/select")
+def parent_select_child(student_profile_id: str, request: Request, response: Response) -> dict[str, Any]:
+    account = _require_account(request, "PARENT")
+    raw_token = request.cookies.get(AUTH_COOKIE_NAME)
+    try:
+        child = account_store.select_child(parent_user_id=account["user"]["id"], raw_token=raw_token or "", student_profile_id=student_profile_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    response.headers["Cache-Control"] = "no-store"
+    return {"active_student": child}
+
+
+@app.delete("/api/parent/children/{student_profile_id}")
+def parent_delete_child(student_profile_id: str, request: Request, response: Response) -> dict[str, bool]:
+    account = _require_account(request, "PARENT")
+    try:
+        account_store.delete_child(parent_user_id=account["user"]["id"], student_profile_id=student_profile_id)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    # Remove non-database material associated with this learner as part of erasure.
+    AI_DRAFT_STORE.delete_for_learner(student_profile_id)
+    clear_tutor_sessions_for_learner(student_profile_id)
+    for quiz_id, quiz_session in list(QUIZ_SESSIONS.items()):
+        if quiz_session.get("learner_id") == student_profile_id:
+            QUIZ_SESSIONS.pop(quiz_id, None)
+    QUIZ_ATTEMPTS[:] = [attempt for attempt in QUIZ_ATTEMPTS if attempt.get("learner_id") != student_profile_id]
+    response.headers["Cache-Control"] = "no-store"
+    return {"deleted": True}
+
+
+@app.get("/api/parent/children/{student_profile_id}/educator-access")
+def parent_list_educator_access(student_profile_id: str, request: Request) -> dict[str, Any]:
+    account = _require_account(request, "PARENT")
+    try:
+        access = account_store.list_child_educator_access(parent_user_id=account["user"]["id"], student_profile_id=student_profile_id)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return {"access": access}
+
+
+@app.post("/api/parent/children/{student_profile_id}/educator-access")
+def parent_grant_educator_access(student_profile_id: str, payload: GrantEducatorAccessRequest, request: Request) -> dict[str, Any]:
+    account = _require_account(request, "PARENT")
+    try:
+        result = account_store.grant_educator_access(parent_user_id=account["user"]["id"], student_profile_id=student_profile_id,
+                                                      invite_code=payload.invite_code, consent_to_share=payload.consent_to_share)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"access": result, "notice": "The parent/guardian granted this educator access to the learner profile and learning progress."
+    }
+
+
+@app.delete("/api/parent/children/{student_profile_id}/educator-access/{access_id}")
+def parent_revoke_educator_access(student_profile_id: str, access_id: str, request: Request) -> dict[str, bool]:
+    account = _require_account(request, "PARENT")
+    try:
+        account_store.revoke_educator_access(parent_user_id=account["user"]["id"], student_profile_id=student_profile_id, access_id=access_id)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return {"revoked": True}
+
+
+@app.post("/api/educator/classrooms")
+def educator_create_classroom(payload: CreateClassroomRequest, request: Request) -> dict[str, Any]:
+    account = _require_account(request, "EDUCATOR")
+    try:
+        classroom, invite_code = account_store.create_classroom(educator_user_id=account["user"]["id"], class_name=payload.class_name, school_name=payload.school_name)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    return {"classroom": classroom, "invite_code": invite_code, "notice": "Share this code with a parent/guardian. It is shown only once. Parents must explicitly grant access."
+    }
+
+
+@app.get("/api/educator/classrooms")
+def educator_list_classrooms(request: Request) -> dict[str, Any]:
+    account = _require_account(request, "EDUCATOR")
+    return {"classrooms": account_store.list_classrooms(account["user"]["id"])}
+
+
+@app.get("/api/educator/classrooms/{classroom_id}/students")
+def educator_list_students(classroom_id: str, request: Request) -> dict[str, Any]:
+    account = _require_account(request, "EDUCATOR")
+    try:
+        students = account_store.educator_classroom_students(educator_user_id=account["user"]["id"], classroom_id=classroom_id)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return {"students": students}
+
+
+@app.get("/api/educator/students/{student_profile_id}/progress")
+def educator_student_progress(student_profile_id: str, request: Request) -> dict[str, Any]:
+    account = _require_account(request, "EDUCATOR")
+    try:
+        attempts = account_store.educator_student_attempts(educator_user_id=account["user"]["id"], student_profile_id=student_profile_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    return {"student_profile_id": student_profile_id, "performance": build_performance_summary(attempts)}
 
 
 @app.get("/api/health")
@@ -749,20 +977,26 @@ def submit_quiz(quiz_id: str, payload: QuizSubmission, learner_id: str = Depends
         "results": results,
     }
     session["result"] = result
-    QUIZ_ATTEMPTS.append(
-        build_attempt_record(
-            learner_id=session.get("learner_id", "anonymous"),
-            quiz_id=quiz_id,
-            session=session,
-            result=result,
-        )
+    attempt_record = build_attempt_record(
+        learner_id=session.get("learner_id", "anonymous"),
+        quiz_id=quiz_id,
+        session=session,
+        result=result,
     )
-    return {**result, "attempt_recorded": True}
+    QUIZ_ATTEMPTS.append(attempt_record)
+    persisted = account_store.persist_quiz_attempt(student_profile_id=str(session.get("learner_id", "")), attempt_record=attempt_record)
+    return {**result, "attempt_recorded": True, "persisted_to_account": persisted}
 
 
 @app.get("/api/analytics/summary")
-def get_analytics_summary(learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
-    """Return progress for the signed anonymous browser session."""
+def get_analytics_summary(request: Request, learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
+    """Return persistent progress only when the authenticated parent selected this learner."""
+    account_context = _current_account(request)
+    if account_context and account_context.get("active_student_id") == learner_id:
+        summary = build_performance_summary(account_store.get_student_attempts(learner_id))
+        summary["storage_mode"] = "DATABASE"
+        summary["retention_note"] = "Quiz progress is stored in the account database for this parent-selected learner profile."
+        return summary
     learner_attempts = [attempt for attempt in QUIZ_ATTEMPTS if attempt.get("learner_id") == learner_id]
     return build_performance_summary(learner_attempts)
 
@@ -858,6 +1092,31 @@ def review_evs_question_draft(
     return {"draft": row, "active_bank_updated": False, "note": "Educator review is recorded. Approved questions remain separate from active quiz banks until a controlled manual export is performed."}
 
 
+@app.get("/api/educator/question-drafts/review-queue")
+def educator_question_draft_queue(request: Request, response: Response) -> dict[str, Any]:
+    _require_account(request, "EDUCATOR")
+    response.headers["Cache-Control"] = "no-store"
+    return {"drafts": AI_DRAFT_STORE.list_pending_for_review(), "storage_mode": "JSON_FILE"}
+
+
+@app.post("/api/educator/question-drafts/{draft_id}/{question_id}/review")
+def educator_review_question_draft(
+    draft_id: str, question_id: str, payload: ReviewGeneratedQuestionRequest,
+    request: Request, response: Response,
+) -> dict[str, Any]:
+    account = _require_account(request, "EDUCATOR")
+    response.headers["Cache-Control"] = "no-store"
+    row = AI_DRAFT_STORE.review_question(
+        draft_id=draft_id, question_id=question_id, decision=payload.decision,
+        reviewer_note=payload.reviewer_note,
+        reviewed_by=f"EDUCATOR_ACCOUNT:{account['user']['id']}",
+    )
+    if row is None:
+        raise HTTPException(status_code=404, detail="Draft question not found.")
+    return {"draft": row, "reviewed_by": account["user"]["id"], "active_bank_updated": False,
+            "note": "Educator review is recorded. Approved questions remain separate from active quiz banks until controlled manual export."}
+
+
 @app.post("/api/ai/tutor/chat")
 def chat_with_evs_tutor(payload: EVSTutorRequest, request: Request, learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
     if not ai_is_configured():
@@ -899,9 +1158,16 @@ def get_evs_video_recommendations(payload: EVSProfileContextRequest, request: Re
 
 @app.get("/api/learning/plan")
 def get_personalized_learning_plan(
+    request: Request,
     learner_stage: str | None = Query(default=None, pattern="^(EARLY_FOUNDATION|FOUNDATION|MIDDLE|SECONDARY|SENIOR_SECONDARY|COLLEGE)$"),
     learner_id: str = Depends(get_learner_id),
 ) -> dict[str, Any]:
     from src.analytics.learning_plan_service import build_personalized_learning_plan
+    account_context = _current_account(request)
+    if account_context and account_context.get("active_student_id") == learner_id:
+        attempts = account_store.get_student_attempts(learner_id)
+        result = build_personalized_learning_plan(attempts, learner_stage=learner_stage)
+        result["storage_mode"] = "DATABASE"
+        return result
     learner_attempts = [attempt for attempt in QUIZ_ATTEMPTS if attempt.get("learner_id") == learner_id]
     return build_personalized_learning_plan(learner_attempts, learner_stage=learner_stage)
