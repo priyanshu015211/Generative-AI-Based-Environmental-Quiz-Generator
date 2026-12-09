@@ -4,7 +4,8 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
-from src.ai_generation.evs_ai_service import build_tutor_prompt, call_openai_responses
+from src.ai_generation.evs_ai_service import build_tutor_prompt
+from src.ai_generation.gemini_client import call_gemini
 
 TUTOR_SESSIONS: dict[str, dict[str, Any]] = {}
 MAX_TUTOR_MESSAGES = 20
@@ -30,7 +31,7 @@ def ask_tutor(*, learner_id: str, session_id: str | None, context: dict[str, Any
     if len(session["messages"]) >= MAX_TUTOR_MESSAGES:
         raise ValueError("This tutor session has reached its 20-message limit. Start a new topic conversation.")
     prompt_messages = [*session["messages"], {"role": "user", "content": message.strip()}]
-    answer = call_openai_responses(build_tutor_prompt(context, prompt_messages))
+    answer = call_gemini(build_tutor_prompt(context, prompt_messages), temperature=0.35, max_output_tokens=2048)
     session["messages"] = [*prompt_messages, {"role": "assistant", "content": answer}][-20:]
     return {
         "session_id": key, "topic_id": topic_id,

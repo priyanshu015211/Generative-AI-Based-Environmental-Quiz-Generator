@@ -1,4 +1,4 @@
-"""Grounded EVS question generation using the OpenAI Responses API.
+"""Grounded EVS question generation using the Gemini API.
 
 Generated questions are drafts only. They are never injected into the active
 question banks automatically and require an explicit reviewer decision.
@@ -6,12 +6,10 @@ question banks automatically and require an explicit reviewer decision.
 from __future__ import annotations
 
 import json
-import os
 from typing import Any
 
-import httpx
+from src.ai_generation.gemini_client import call_gemini, gemini_is_configured
 
-RESPONSES_URL = "https://api.openai.com/v1/responses"
 QUESTION_SCHEMA: dict[str, Any] = {
     "type": "object",
     "additionalProperties": False,
@@ -40,54 +38,8 @@ QUESTION_SCHEMA: dict[str, Any] = {
 
 
 def ai_is_configured() -> bool:
-    return bool(os.getenv("OPENAI_API_KEY", "").strip())
-
-
-def _extract_output_text(payload: dict[str, Any]) -> str:
-    if isinstance(payload.get("output_text"), str) and payload["output_text"].strip():
-        return payload["output_text"].strip()
-    chunks: list[str] = []
-    for item in payload.get("output", []):
-        if not isinstance(item, dict):
-            continue
-        for content in item.get("content", []):
-            if isinstance(content, dict) and content.get("type") == "output_text":
-                chunks.append(str(content.get("text", "")))
-    text = "\n".join(chunk for chunk in chunks if chunk.strip()).strip()
-    if not text:
-        raise ValueError("The AI provider returned no text output.")
-    return text
-
-
-def call_openai_responses(prompt: str, *, json_schema: dict[str, Any] | None = None) -> str:
-    api_key = os.getenv("OPENAI_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("AI is not configured. Add OPENAI_API_KEY to your local .env file and restart the backend.")
-    model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
-    body: dict[str, Any] = {"model": model, "input": prompt, "store": False}
-    if json_schema:
-        body["text"] = {"format": {"type": "json_schema", "name": "ecoquiz_evs_questions", "strict": True, "schema": json_schema}}
-    try:
-        with httpx.Client(timeout=httpx.Timeout(45.0, connect=10.0)) as client:
-            response = client.post(
-                RESPONSES_URL,
-                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-                json=body,
-            )
-            response.raise_for_status()
-            data = response.json()
-    except httpx.TimeoutException as exc:
-        raise RuntimeError("The AI provider timed out. Try again with a smaller question count.") from exc
-    except httpx.HTTPStatusError as exc:
-        status = exc.response.status_code
-        if status == 401:
-            raise RuntimeError("The configured AI API key was rejected. Check OPENAI_API_KEY.") from exc
-        if status == 429:
-            raise RuntimeError("The AI provider rate limit or account quota was reached. Try again later.") from exc
-        raise RuntimeError(f"The AI provider returned HTTP {status}. Check the server logs and model configuration.") from exc
-    except httpx.HTTPError as exc:
-        raise RuntimeError("Could not connect to the AI provider. Check the backend network connection.") from exc
-    return _extract_output_text(data)
+    """Compatibility name used by API routes; all live AI features use Gemini."""
+    return gemini_is_configured()
 
 
 def build_question_prompt(context: dict[str, Any], *, difficulty: str, question_type: str, count: int) -> str:
@@ -190,7 +142,7 @@ def generate_questions(context: dict[str, Any], *, difficulty: str, question_typ
         raise ValueError(f"{difficulty} difficulty is not available for {policy['label']}.")
     allowed_types = [question_type] if question_type != "Mixed" else policy["recommended_question_types"]
     prompt = build_question_prompt(context, difficulty=difficulty, question_type=question_type, count=count)
-    raw = call_openai_responses(prompt, json_schema=QUESTION_SCHEMA)
+    raw = call_gemini(prompt, json_schema=QUESTION_SCHEMA, temperature=0.2, max_output_tokens=4096)
     try:
         parsed = json.loads(raw)
     except json.JSONDecodeError as exc:

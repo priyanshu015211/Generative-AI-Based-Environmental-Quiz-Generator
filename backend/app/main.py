@@ -24,6 +24,7 @@ from dotenv import load_dotenv
 
 from src.analytics.performance_service import build_attempt_record, build_performance_summary
 from src.ai_generation.evs_ai_service import ai_is_configured, generate_questions
+from src.ai_generation.gemini_client import get_gemini_model
 from src.ai_generation.draft_store import QuestionDraftStore
 from src.chatbot.evs_tutor_service import ask_tutor, clear_tutor_sessions_for_learner
 from src.video_recommendation.youtube_service import search_evs_videos, gemini_video_query_is_configured
@@ -1006,8 +1007,8 @@ def get_ai_status() -> dict[str, Any]:
     return {
         "question_generation_configured": ai_is_configured(),
         "tutor_configured": ai_is_configured(),
-        "provider": "OpenAI Responses API" if ai_is_configured() else None,
-        "model": os.getenv("OPENAI_MODEL", "gpt-4o-mini") if ai_is_configured() else None,
+        "provider": "Google Gemini API" if ai_is_configured() else None,
+        "model": os.getenv("GEMINI_MODEL", "gemini-3.8-flash") if ai_is_configured() else None,
         "gemini_video_query_configured": gemini_video_query_is_configured(),
         "gemini_video_query_model": os.getenv("GEMINI_MODEL", "gemini-3.8-flash") if gemini_video_query_is_configured() else None,
         "video_search_mode": "GEMINI_QUERY_TO_YOUTUBE_SEARCH",
@@ -1021,7 +1022,7 @@ def get_ai_status() -> dict[str, Any]:
 @app.post("/api/ai/questions/generate")
 def generate_evs_question_draft(payload: GenerateEVSQuestionsRequest, request: Request, learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
     if not ai_is_configured():
-        raise HTTPException(status_code=503, detail="AI is not configured. Add OPENAI_API_KEY to .env and restart the backend.")
+        raise HTTPException(status_code=503, detail="AI is not configured. Add GEMINI_API_KEY to .env and restart the backend.")
     context = _resolve_evs_ai_context(payload)
     policy = context["stage_policy"]
     if payload.difficulty not in policy["allowed_difficulties"]:
@@ -1042,7 +1043,7 @@ def generate_evs_question_draft(payload: GenerateEVSQuestionsRequest, request: R
     ]
     row = AI_DRAFT_STORE.add_set(
         draft_id=draft_id, learner_id=learner_id, context=context,
-        questions=questions, generation={"difficulty": payload.difficulty, "question_type": payload.question_type, "count": payload.count, "provider": os.getenv("OPENAI_MODEL", "gpt-4o-mini")},
+        questions=questions, generation={"difficulty": payload.difficulty, "question_type": payload.question_type, "count": payload.count, "provider": "Google Gemini API", "model": get_gemini_model()},
     )
     return {"draft": row, "review_notice": "AI-generated questions are unapproved drafts. They have not been added to the active EVS question bank."}
 
@@ -1120,7 +1121,7 @@ def educator_review_question_draft(
 @app.post("/api/ai/tutor/chat")
 def chat_with_evs_tutor(payload: EVSTutorRequest, request: Request, learner_id: str = Depends(get_learner_id)) -> dict[str, Any]:
     if not ai_is_configured():
-        raise HTTPException(status_code=503, detail="AI tutor is not configured. Add OPENAI_API_KEY to .env and restart the backend.")
+        raise HTTPException(status_code=503, detail="AI tutor is not configured. Add GEMINI_API_KEY to .env and restart the backend.")
     context = _resolve_evs_ai_context(payload)
     _enforce_ai_daily_limit(learner_id, _request_ip(request), "tutor messages", learner_limit=50, ip_limit=AI_TUTOR_IP_DAILY_LIMIT, global_limit=AI_TUTOR_GLOBAL_DAILY_LIMIT)
     try:

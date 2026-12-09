@@ -7,15 +7,12 @@ Without Gemini credentials, a deterministic query keeps the feature usable.
 """
 from __future__ import annotations
 
-import os
 import re
 from urllib.parse import quote, quote_plus
 from typing import Any
 
-import httpx
+from src.ai_generation.gemini_client import call_gemini, gemini_is_configured
 
-GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
 MAX_QUERY_LENGTH = 180
 
 STAGE_GUIDANCE = {
@@ -29,7 +26,7 @@ STAGE_GUIDANCE = {
 
 
 def gemini_video_query_is_configured() -> bool:
-    return bool(os.getenv("GEMINI_API_KEY", "").strip())
+    return gemini_is_configured()
 
 
 def _fallback_query(topic: str, learner_stage: str, profile_scope: dict[str, Any] | None) -> str:
@@ -49,19 +46,6 @@ def _fallback_query(topic: str, learner_stage: str, profile_scope: dict[str, Any
     return " ".join(part for part in [topic, "environmental studies", audience, profile, "educational video India"] if part).strip()[:MAX_QUERY_LENGTH]
 
 
-def _extract_gemini_text(payload: dict[str, Any]) -> str:
-    candidates = payload.get("candidates")
-    if not isinstance(candidates, list) or not candidates:
-        raise ValueError("Gemini did not return a text candidate.")
-    content = candidates[0].get("content", {}) if isinstance(candidates[0], dict) else {}
-    parts = content.get("parts", []) if isinstance(content, dict) else []
-    text_parts = [part.get("text", "") for part in parts if isinstance(part, dict) and isinstance(part.get("text"), str)]
-    text = " ".join(part.strip() for part in text_parts if part.strip()).strip()
-    if not text:
-        raise ValueError("Gemini returned an empty search phrase.")
-    return text
-
-
 def _sanitize_search_phrase(raw_text: str) -> str:
     """Accept one short search phrase, never a model-supplied URL or video ID."""
     text = raw_text.strip().splitlines()[0].strip()
@@ -76,13 +60,6 @@ def _sanitize_search_phrase(raw_text: str) -> str:
 
 
 def _generate_with_gemini(topic: str, learner_stage: str, profile_scope: dict[str, Any] | None) -> str:
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("Gemini is not configured.")
-    model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
-    if not re.fullmatch(r"[A-Za-z0-9._-]{3,100}", model):
-        raise ValueError("GEMINI_MODEL contains unsupported characters.")
-
     stage_guidance = STAGE_GUIDANCE.get(learner_stage, "learners; use clear educational language")
     safe_profile = profile_scope or {}
     prompt = f"""Create one concise YouTube search phrase for an Environmental Studies learning resource.
@@ -99,30 +76,13 @@ Requirements:
 - Do not invent video titles, channel names, video IDs, URLs or claim that you checked a specific video.
 - Return ONLY one plain-text search phrase, no quotes, bullets or explanation. Maximum 18 words.
 """
-    url = f"{GEMINI_MODELS_URL}/{quote(model, safe='')}:generateContent"
     try:
-        response = httpx.post(
-            url,
-            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-            json={
-                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 64},
-            },
-            timeout=httpx.Timeout(20.0, connect=5.0),
-        )
-        response.raise_for_status()
-        payload = response.json()
-    except httpx.TimeoutException as exc:
-        raise RuntimeError("Gemini search-phrase generation timed out.") from exc
-    except httpx.HTTPStatusError as exc:
-        if exc.response.status_code == 401 or exc.response.status_code == 403:
-            raise RuntimeError("Gemini rejected the configured API key or its access permissions.") from exc
-        if exc.response.status_code == 429:
-            raise RuntimeError("Gemini's current rate limit or free-tier quota was reached.") from exc
-        raise RuntimeError(f"Gemini returned HTTP {exc.response.status_code} while creating the search phrase.") from exc
-    except httpx.HTTPError as exc:
-        raise RuntimeError("Could not connect to Gemini. Check the backend network connection.") from exc
-    return _sanitize_search_phrase(_extract_gemini_text(payload))
+        text = call_gemini(prompt, temperature=0.2, max_output_tokens=64)
+        return _sanitize_search_phrase(text)
+    except RuntimeError:
+        raise
+    except ValueError as exc:
+        raise RuntimeError("Gemini returned an invalid search phrase.") from exc
 
 
 def search_evs_videos(
