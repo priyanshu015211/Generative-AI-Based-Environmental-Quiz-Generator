@@ -4,10 +4,13 @@ EcoQuiz AI is being developed as a curriculum-aware environmental learning platf
 
 ## Current implementation
 
-- React/Vite web interface with Overview, My Curriculum, Question Bank, Quiz Studio, and Performance areas.
-- FastAPI endpoints for health checks, curriculum discovery, course lookup, student profile validation, quiz creation/submission, and in-memory performance analytics.
+- React/Vite web interface with Overview, My Curriculum, Question Bank, Quiz Studio, and Performance areas; the curriculum profile now offers separate School and College tracks.
+- FastAPI endpoints for health checks, school/college education options, school profile validation, VTU curriculum discovery, course lookup, quiz creation/submission, and in-memory performance analytics.
 - VTU B.E. Artificial Intelligence and Machine Learning — 2025 scheme catalogue for semesters III–VIII, with common and final-year Scheme A/B pathways represented separately.
-- Student academic profile stored locally in the user's browser using `localStorage` (no account or database).
+- Student academic profile stored locally in the user's browser using `localStorage` (no account or database); profile options cover CBSE, CISCE (ICSE/ISC), Karnataka State Board, and the existing VTU B.E. AIML college pathway.
+- School pathway setup supports board, class/PUC year, academic session, medium of instruction, and an optional broad senior-secondary stream label.
+- School subject catalogues are explicitly marked `NOT_IMPORTED`; no unverified school subjects, chapters, or questions are shown.
+- School learners are prevented from seeing the VTU engineering question bank; the environmental practice bank is clearly labelled as general, not board/class-aligned.
 - Subject and module explorer with course search, category filters, detailed-syllabus availability labels, and verified module accordions.
 - Dedicated curriculum-linked question bank with 60 original practice drafts mapped to exact Semester IV syllabus topics across four verified courses and 20 modules.
 - Strict question mapping checks against both the verified detailed syllabus and the course-level scheme catalogue; unmapped or mismatched records are filtered.
@@ -24,14 +27,14 @@ EcoQuiz AI is being developed as a curriculum-aware environmental learning platf
 
 ## Important scope boundaries
 
-- The original 105-question environmental practice bank remains separate and is **not mapped** to VTU AIML course codes, semesters, subjects, modules, or concepts. A separate 60-item curriculum practice bank is mapped to four verified Semester IV courses.
+- The original 105-question environmental practice bank remains separate and is **not mapped** to VTU AIML or school board course codes, semesters/classes, subjects, modules, or concepts. A separate 60-item curriculum practice bank is mapped to four verified Semester IV courses.
 - Curriculum-mapped questions are original EcoQuiz practice drafts, not official VTU examination questions. Every item is marked `DRAFT_REVIEW_REQUIRED` and needs educator review before it is used as exam-ready assessment content.
 - The VTU seed contains course-level scheme metadata for semesters III–VIII; first-year semesters I–II are not loaded.
 - Detailed syllabus topics are currently imported only for four verified Semester IV courses. The detailed pages for `1BAI401` and `1BAIL405` conflict with the catalogue semester and are withheld; Semester III source PDF carries a draft watermark; Semesters V–VIII detailed pages have not yet been imported.
-- Only the VTU B.E. AIML 2025 catalogue is currently loaded. Other universities, branches, school boards, and classes are not selectable yet.
+- The VTU B.E. AIML 2025 catalogue remains the only imported college syllabus. School profile selection is now available for CBSE Classes 1–12, CISCE Classes 1–12 (CISCE school curriculum, ICSE, and ISC stages), and Karnataka State Board Classes 1–10 plus PUC I–II; school subjects, chapters, and question banks are not imported yet.
 - Quiz attempts and analytics are held in FastAPI process memory and are cleared when the backend restarts. The browser-local learner identifier is not authentication; there are no accounts, and progress is not persisted across backend restarts.
 - Live LLM question generation, an AI tutor, YouTube recommendations, accounts, and SQL/MySQL integration are not implemented yet.
-- The SQL schema and migration files are retained as future design material but are not connected to the running application.
+- The school board catalogue contains profile options and official source references only; it is not a syllabus catalogue. The SQL schema and migration files are retained as future design material but are not connected to the running application.
 
 ## Project layout
 
@@ -58,6 +61,7 @@ EcoQuiz-AI/
 │   ├── package.json
 │   └── vite.config.js
 ├── data/
+│   ├── curricula/schools/board_catalog.json
 │   ├── questions.json
 │   ├── question_banks/vtu_be_aiml_2025_sem4.json
 │   ├── curricula/college/vtu/be_aiml_2025.json
@@ -70,6 +74,8 @@ EcoQuiz-AI/
 │   │   ├── syllabus_service.py
 │   │   └── question_bank_service.py
 │   ├── student_profile/
+│   │   ├── profile_service.py
+│   │   └── school_profile_service.py
 │   ├── question_bank.py
 │   └── validator.py
 ├── tests/
@@ -120,8 +126,8 @@ npm run build
 
 ## Curriculum source and provenance
 
-The VTU AIML catalogue lives at `data/curricula/college/vtu/be_aiml_2025.json`. It records the source URL, catalogue URL, retrieval date, verification status, and known scope limitations. See `docs/PHASE_1_2_VTU_AIML_CATALOG.md`, `docs/PHASE_3_REACT_FASTAPI_MIGRATION.md`, `docs/PHASE_4_SUBJECT_MODULE_EXPLORER.md`, `docs/PHASE_5_CURRICULUM_LINKED_QUESTION_BANK.md`, and `docs/PHASE_6_PERFORMANCE_ANALYTICS.md` for implementation details.
+The VTU AIML catalogue lives at `data/curricula/college/vtu/be_aiml_2025.json`. It records the source URL, catalogue URL, retrieval date, verification status, and known scope limitations. See `docs/PHASE_7_SCHOOL_AND_COLLEGE_PATHWAYS.md`, `docs/PHASE_1_2_VTU_AIML_CATALOG.md`, `docs/PHASE_3_REACT_FASTAPI_MIGRATION.md`, `docs/PHASE_4_SUBJECT_MODULE_EXPLORER.md`, `docs/PHASE_5_CURRICULUM_LINKED_QUESTION_BANK.md`, and `docs/PHASE_6_PERFORMANCE_ANALYTICS.md` for implementation details.
 
 ## Next development stage
 
-Expand detailed syllabus coverage to additional semesters only after verifying the official source documents. Next, add reviewable learning resources for concepts needing attention, such as vetted topic videos and focused practice sets. Do not treat draft question mappings as formal assessment content until reviewed.
+Import a small verified school curriculum pilot (recommended: CBSE Class 6) with subjects, chapters, concepts, learning outcomes, and source references. Then add comparable content for CISCE and Karnataka State Board. Keep school and college question banks separated, and do not generate board-aligned questions until mappings point to verified class/subject/chapter/concept records.
