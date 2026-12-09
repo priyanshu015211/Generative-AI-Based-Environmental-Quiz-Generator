@@ -25,7 +25,7 @@ from src.analytics.performance_service import build_attempt_record, build_perfor
 from src.ai_generation.evs_ai_service import ai_is_configured, generate_questions
 from src.ai_generation.draft_store import QuestionDraftStore
 from src.chatbot.evs_tutor_service import ask_tutor
-from src.video_recommendation.youtube_service import search_evs_videos, youtube_is_configured
+from src.video_recommendation.youtube_service import search_evs_videos, gemini_video_query_is_configured
 from src.curriculum.evs_service import (
     DEFAULT_SCHOOL_EVS_BANK_PATH,
     DEFAULT_SCHOOL_EVS_CATALOG_PATH,
@@ -173,14 +173,12 @@ AI_DRAFT_STORE = QuestionDraftStore()
 AI_USAGE: dict[tuple[str, str, str], int] = {}
 AI_IP_USAGE: dict[tuple[str, str, str], int] = {}
 AI_GLOBAL_USAGE: dict[tuple[str, str], int] = {}
-YOUTUBE_PROJECT_USAGE: dict[str, int] = {}
-YOUTUBE_PROJECT_DAILY_LIMIT = 80  # Leave headroom below the default 100 search.list calls/day.
+VIDEO_QUERY_GLOBAL_DAILY_LIMIT = 80
 AI_GENERATION_IP_DAILY_LIMIT = 50
 AI_GENERATION_GLOBAL_DAILY_LIMIT = 100
 AI_TUTOR_IP_DAILY_LIMIT = 200
 AI_TUTOR_GLOBAL_DAILY_LIMIT = 1000
 _USAGE_LOCK = threading.Lock()
-_YOUTUBE_LOCK = threading.Lock()
 
 
 def _session_signature(session_id: str, issued_at: str) -> str:
@@ -269,17 +267,12 @@ def _enforce_ai_daily_limit(
         AI_GLOBAL_USAGE[global_key] = AI_GLOBAL_USAGE.get(global_key, 0) + 1
 
 
-def _enforce_youtube_daily_limits(learner_id: str, client_ip: str) -> None:
-    day_key = datetime.now(timezone.utc).date().isoformat()
-    with _YOUTUBE_LOCK:
-        project_used = YOUTUBE_PROJECT_USAGE.get(day_key, 0)
-        if project_used >= YOUTUBE_PROJECT_DAILY_LIMIT:
-            raise HTTPException(status_code=429, detail="The EcoQuiz daily YouTube search budget has been reached. Try again tomorrow.")
-        _enforce_ai_daily_limit(
-            learner_id, client_ip, "YouTube video searches",
-            learner_limit=8, ip_limit=20, global_limit=YOUTUBE_PROJECT_DAILY_LIMIT,
-        )
-        YOUTUBE_PROJECT_USAGE[day_key] = project_used + 1
+def _enforce_video_query_daily_limits(learner_id: str, client_ip: str) -> None:
+    """Limit Gemini phrase generation; YouTube itself is opened as a normal search URL."""
+    _enforce_ai_daily_limit(
+        learner_id, client_ip, "video search phrase generation",
+        learner_limit=8, ip_limit=20, global_limit=VIDEO_QUERY_GLOBAL_DAILY_LIMIT,
+    )
 
 
 def _resolve_evs_ai_context(payload: EVSProfileContextRequest) -> dict[str, Any]:
@@ -781,7 +774,10 @@ def get_ai_status() -> dict[str, Any]:
         "tutor_configured": ai_is_configured(),
         "provider": "OpenAI Responses API" if ai_is_configured() else None,
         "model": os.getenv("OPENAI_MODEL", "gpt-4o-mini") if ai_is_configured() else None,
-        "youtube_configured": youtube_is_configured(),
+        "gemini_video_query_configured": gemini_video_query_is_configured(),
+        "gemini_video_query_model": os.getenv("GEMINI_MODEL", "gemini-3.8-flash") if gemini_video_query_is_configured() else None,
+        "video_search_mode": "GEMINI_QUERY_TO_YOUTUBE_SEARCH",
+        "youtube_data_api_required": False,
         "draft_storage": "JSON_FILE",
         "educator_review_configured": bool(os.getenv("EDUCATOR_REVIEW_TOKEN", "").strip()),
         "note": "AI output is draft-only and requires educator/reviewer approval before manual export into an active question bank.",
@@ -887,12 +883,15 @@ def get_evs_video_recommendations(payload: EVSProfileContextRequest, request: Re
     concepts = [item.get("concept_name") for item in topic.get("concepts", []) if item.get("concept_name")]
     query_topic = f"{topic_name} {' '.join(concepts[:3])}".strip()
     stage = context["stage_policy"]["learner_stage"]
-    if youtube_is_configured():
-        # Local prototype guardrail. A real deployment needs shared rate limiting
-        # and quota accounting across all application instances.
-        _enforce_youtube_daily_limits(learner_id, _request_ip(request))
+    _enforce_video_query_daily_limits(learner_id, _request_ip(request))
     try:
-        result = search_evs_videos(query_topic, learner_stage=stage)
+        result = search_evs_videos(
+            query_topic,
+            learner_stage=stage,
+            profile_scope=context.get("profile_scope", {}),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     return {**result, "topic_id": payload.topic_id, "learner_stage": stage, "profile_scope": context["profile_scope"]}

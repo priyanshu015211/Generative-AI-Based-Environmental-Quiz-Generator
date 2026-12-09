@@ -3,7 +3,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app.main import AI_USAGE, AI_IP_USAGE, AI_GLOBAL_USAGE, YOUTUBE_PROJECT_USAGE, QUIZ_ATTEMPTS, QUIZ_SESSIONS, app
+from backend.app.main import AI_USAGE, AI_IP_USAGE, AI_GLOBAL_USAGE, QUIZ_ATTEMPTS, QUIZ_SESSIONS, app
 from src.chatbot.evs_tutor_service import TUTOR_SESSIONS
 
 
@@ -14,7 +14,6 @@ def client():
     AI_USAGE.clear()
     AI_IP_USAGE.clear()
     AI_GLOBAL_USAGE.clear()
-    YOUTUBE_PROJECT_USAGE.clear()
     TUTOR_SESSIONS.clear()
     with TestClient(app) as test_client:
         yield test_client
@@ -23,7 +22,6 @@ def client():
     AI_USAGE.clear()
     AI_IP_USAGE.clear()
     AI_GLOBAL_USAGE.clear()
-    YOUTUBE_PROJECT_USAGE.clear()
     TUTOR_SESSIONS.clear()
 
 
@@ -419,11 +417,16 @@ def test_middle_school_api_rejects_hard_difficulty(client):
 
 def test_ai_status_reports_missing_provider_keys(client, monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("EDUCATOR_REVIEW_TOKEN", raising=False)
     response = client.get("/api/ai/status")
     assert response.status_code == 200
     assert response.json()["question_generation_configured"] is False
     assert response.json()["tutor_configured"] is False
+    assert response.json()["gemini_video_query_configured"] is False
+    assert response.json()["gemini_video_query_model"] is None
+    assert response.json()["youtube_data_api_required"] is False
+    assert response.json()["video_search_mode"] == "GEMINI_QUERY_TO_YOUTUBE_SEARCH"
     assert response.json()["educator_review_configured"] is False
 
 
@@ -499,22 +502,30 @@ def test_tutor_requires_api_key(client, monkeypatch):
     assert response.status_code == 503
 
 
-def test_youtube_endpoint_returns_manual_search_fallback_without_key(client, monkeypatch):
-    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+def test_youtube_endpoint_returns_template_search_without_gemini_key(client, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     response = client.post("/api/videos/recommendations", json={
         "learner_id": "school-learner", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
         "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
         "medium_of_instruction": "English",
     })
     assert response.status_code == 200
-    assert response.json()["configured"] is False
-    assert "youtube.com/results" in response.json()["fallback_search_url"]
+    payload = response.json()
+    assert payload["query_source"] == "TEMPLATE_FALLBACK"
+    assert payload["youtube_data_api_required"] is False
+    assert "youtube.com/results" in payload["search_url"]
+    assert "CLASS 6" in payload["search_query"]
+    assert payload["videos"] == []
 
 
-def test_youtube_recommendations_are_rate_limited_when_api_is_configured(client, monkeypatch):
+def test_youtube_recommendations_are_rate_limited_per_signed_session(client, monkeypatch):
     from backend.app import main
-    monkeypatch.setattr(main, "youtube_is_configured", lambda: True)
-    monkeypatch.setattr(main, "search_evs_videos", lambda *args, **kwargs: {"configured": True, "videos": []})
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(main, "search_evs_videos", lambda *args, **kwargs: {
+        "query_source": "TEMPLATE_FALLBACK", "search_query": "Water conservation educational video",
+        "search_url": "https://www.youtube.com/results?search_query=water", "videos": [],
+        "youtube_data_api_required": False,
+    })
     payload = {
         "learner_id": "video-learner", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
         "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
@@ -526,20 +537,23 @@ def test_youtube_recommendations_are_rate_limited_when_api_is_configured(client,
     assert response.status_code == 429
 
 
-def test_youtube_recommendations_obey_project_daily_budget(client, monkeypatch):
+def test_video_search_obeys_global_daily_budget(client, monkeypatch):
     from backend.app import main
-    monkeypatch.setattr(main, "youtube_is_configured", lambda: True)
-    monkeypatch.setattr(main, "YOUTUBE_PROJECT_DAILY_LIMIT", 2)
-    monkeypatch.setattr(main, "search_evs_videos", lambda *args, **kwargs: {"configured": True, "videos": []})
+    monkeypatch.setattr(main, "VIDEO_QUERY_GLOBAL_DAILY_LIMIT", 2)
+    monkeypatch.setattr(main, "search_evs_videos", lambda *args, **kwargs: {
+        "query_source": "TEMPLATE_FALLBACK", "search_query": "Water conservation educational video",
+        "search_url": "https://www.youtube.com/results?search_query=water", "videos": [],
+        "youtube_data_api_required": False,
+    })
     payload = {
-        "learner_id": "project-budget-student", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
+        "learner_id": "first-student", "education_system": "SCHOOL", "topic_id": "BIODIVERSITY_HABITATS",
         "board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026-27",
         "medium_of_instruction": "English",
     }
     assert client.post("/api/videos/recommendations", json=payload).status_code == 200
-    assert client.post("/api/videos/recommendations", json={**payload, "learner_id": "different-student"}).status_code == 200
-    response = client.post("/api/videos/recommendations", json={**payload, "learner_id": "third-student"})
-    assert response.status_code == 429
+    assert client.post("/api/videos/recommendations", json=payload).status_code == 200
+    response = client.post("/api/videos/recommendations", json=payload).status_code
+    assert response == 429
 
 
 def test_learning_plan_endpoint_returns_empty_plan_for_new_learner(client):

@@ -945,3 +945,9 @@ h1 { margin: 11px 0 8px; color: #1d3c2e; font: 800 clamp(27px, 3vw, 35px)/1.18 '
 @media (max-width: 760px) { .learning-concept-row { align-items: flex-start; flex-direction: column; } }
 
 .draft-review-note { color: #8b6a2e; font-size: 10px; font-weight: 700; }
+
+.video-query-result { margin: 16px 0 24px; padding: 22px; }
+.video-query-source { display: inline-flex; align-items: center; gap: 7px; color: #4f8058; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.video-query-result h3 { margin: 13px 0 8px; color: var(--ink, #18372c); font-size: 20px; line-height: 1.45; }
+.video-query-result > p { max-width: 760px; color: var(--muted, #718078); font-size: 11px; line-height: 1.7; }
+.video-query-disclaimer { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line, #e5ebe5); color: var(--muted, #718078); font-size: 9px; line-height: 1.65; }

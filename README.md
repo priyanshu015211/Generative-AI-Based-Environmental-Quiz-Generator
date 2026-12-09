@@ -51,7 +51,7 @@ The active application does not expose or serve question banks for DAA, DBMS, Ma
 - EVS topic/concept performance reports, recent attempt history and a rule-based personalised learning plan.
 - AI EVS question generation through the OpenAI Responses API using structured JSON output. Generated questions are saved separately as review-required drafts and never enter the active question bank automatically.
 - Topic- and learner-stage-scoped EVS tutor conversations through the OpenAI Responses API.
-- YouTube Data API v3 EVS video search with strict safe-search, India region and a six-hour in-memory result cache. Videos still require adult/educator review before recommending them to children.
+- Gemini-assisted, age-aware YouTube search phrases with direct YouTube search links. No YouTube Data API key is required; external results still require adult/educator review before recommending them to children.
 - Independent navigation pages for Academic Profile, School EVS, College EVS, EVS Question Bank, EVS Quiz Studio, AI Question Generator, EVS Tutor, Learning Videos, Personalised Learning Path and Performance, with shared Back and Home controls.
 
 ## Current active data files
@@ -81,7 +81,7 @@ EcoQuiz-AI/
 │   ├── chatbot/                  # Topic-scoped EVS tutor sessions
 │   ├── curriculum/               # EVS catalogue, quality and mapping services
 │   ├── student_profile/          # School and college profile validation
-│   └── video_recommendation/     # YouTube Data API search/cache
+│   └── video_recommendation/     # Gemini search-phrase generation + YouTube links
 ├── tests/
 ├── docs/                         # Phase 9–12 implementation notes
 └── legacy/                       # Retired non-EVS material, not served by active APIs
@@ -159,7 +159,7 @@ npm run build
 Copy `.env.example` to `.env` in the project root. Keep real credentials out of Git and out of frontend environment variables.
 
 - `OPENAI_API_KEY`: enables AI EVS question generation and the EVS tutor. The backend calls the OpenAI Responses API. `OPENAI_MODEL` defaults to `gpt-4o-mini` and can be changed to another model available to your API account.
-- `YOUTUBE_API_KEY`: enables YouTube Data API v3 search. Without it, the app offers a normal YouTube search link instead of pretending live recommendations were retrieved.
+- `GEMINI_API_KEY`: optionally enables Gemini-generated, age-aware YouTube search phrases. `GEMINI_MODEL` defaults to `gemini-3.8-flash`. The app opens a normal YouTube search results page; no YouTube Data API key or Google Cloud YouTube project is required. Without a Gemini key, a deterministic age-aware search phrase is used.
 - `EDUCATOR_REVIEW_TOKEN`: protects the educator-only draft review endpoints. Use a long random secret. Never put this value in the React app or expose it to students.
 - `ECOQUIZ_DRAFTS_PATH`: optional path override for the local JSON question-draft store.
 
@@ -175,7 +175,7 @@ The tutor is scoped to one imported EVS topic and uses the learner-stage prompt 
 
 ### YouTube recommendations
 
-The backend uses `search.list` with `type=video`, `safeSearch=strict`, India region, English relevance and embeddable-video filtering. Search results are cached in API memory for six hours. The app applies a prototype cap of eight searches per browser learner identifier per day and 80 search attempts per API process per day. YouTube documents a default quota of 100 `search.list` calls per day, with each call costing one quota unit; actual project limits must be checked in Google Cloud Console. Strict safe-search is a filter, not a guarantee that a result is suitable for a child. Adult/educator review remains necessary. See the [YouTube search.list reference](https://developers.google.com/youtube/data/reference/rest/v3/search) and [YouTube quota calculator](https://developers.google.com/youtube/data/determine_quota_cost).
+The backend optionally asks Gemini to create one concise, age-aware search phrase from the selected EVS topic and the learner's academic context. EcoQuiz then opens an ordinary YouTube search URL. It does not call the YouTube Data API, retrieve video metadata, create thumbnails, rank individual videos or claim to verify video content. No `YOUTUBE_API_KEY` or Google Cloud YouTube project is required. If `GEMINI_API_KEY` is unavailable or Gemini cannot respond, the service uses a deterministic search phrase instead. Video-query generation is limited to eight requests per signed browser session, 20 per client IP and 80 per API process per UTC day. YouTube search results can include inaccurate, promotional or unsuitable material; parent/educator review is required before recommending videos to children.
 
 ### Personalised learning
 
@@ -184,7 +184,7 @@ The learning plan is deterministic and rule-based, not a trained AI prediction m
 ## Storage, privacy and production limitations
 
 - School and college profiles are stored in browser `localStorage` for this database-free stage.
-- Quiz attempts, analytics, AI usage counters, tutor sessions, YouTube cache and YouTube quota counters are held in FastAPI process memory and are cleared when the backend restarts. The generated-question draft store is a local JSON file.
+- Quiz attempts, analytics, AI usage counters, tutor sessions and video-query rate-limit counters are held in FastAPI process memory and are cleared when the backend restarts. The generated-question draft store is a local JSON file.
 - The browser-local learner identifier is not authentication and can be changed or spoofed. Per-learner limits are therefore prototype guardrails, not secure billing, abuse or privacy controls.
 - There are no student/parent/teacher accounts, no multi-device synchronisation and no permanent quiz analytics yet. Do not expose this current prototype publicly for children or production classroom use until proper authentication, consent, access controls, content moderation, privacy review, shared rate limiting and deployment controls are implemented.
 - All imported school EVS questions and college practice questions are original EcoQuiz practice drafts. They require educator review and are not official board/university exam questions.

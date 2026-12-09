@@ -159,34 +159,66 @@ def test_tutor_rejects_session_from_another_learner(monkeypatch):
         evs_tutor_service.ask_tutor(learner_id="student-2", session_id=created["session_id"], context=_context(), message="Continue")
 
 
-def test_youtube_without_key_returns_search_fallback(monkeypatch):
-    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
-    result = youtube_service.search_evs_videos("Water conservation", learner_stage="MIDDLE")
-    assert result["configured"] is False
-    assert "youtube.com/results" in result["fallback_search_url"]
+def test_youtube_without_gemini_key_returns_template_search(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    result = youtube_service.search_evs_videos(
+        "Water conservation", learner_stage="MIDDLE",
+        profile_scope={"board_code": "CBSE", "grade_code": "CLASS_6"},
+    )
+    assert result["gemini_configured"] is False
+    assert result["query_source"] == "TEMPLATE_FALLBACK"
+    assert "youtube.com/results" in result["search_url"]
+    assert "CLASS 6" in result["search_query"]
     assert result["videos"] == []
+    assert result["youtube_data_api_required"] is False
 
 
-def test_youtube_search_uses_strict_safe_search_and_caches(monkeypatch):
-    monkeypatch.setenv("YOUTUBE_API_KEY", "test-key")
-    youtube_service._CACHE.clear()
+def test_gemini_generates_age_appropriate_youtube_search_phrase(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "unit-test-gemini-key")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.8-flash")
     calls = []
+
     class FakeResponse:
         def raise_for_status(self):
             return None
+
         def json(self):
-            return {"items": [{"id": {"videoId": "abc123"}, "snippet": {"title": "Water cycle", "channelTitle": "School channel", "thumbnails": {"medium": {"url": "https://img.example/thumb.jpg"}}}}]}
-    def fake_get(url, params, timeout):
-        calls.append(params)
+            return {"candidates": [{"content": {"parts": [{"text": "Water conservation explained for CBSE Class 6 students animation India"}]}}]}
+
+    def fake_post(url, *, headers, json, timeout):
+        calls.append({"url": url, "headers": headers, "json": json})
         return FakeResponse()
-    monkeypatch.setattr(youtube_service.httpx, "get", fake_get)
-    first = youtube_service.search_evs_videos("Water conservation", learner_stage="MIDDLE")
-    second = youtube_service.search_evs_videos("Water conservation", learner_stage="MIDDLE")
-    assert calls[0]["safeSearch"] == "strict"
-    assert calls[0]["regionCode"] == "IN"
-    assert first["videos"][0]["video_id"] == "abc123"
-    assert second["cached"] is True
-    assert len(calls) == 1
+
+    monkeypatch.setattr(youtube_service.httpx, "post", fake_post)
+    result = youtube_service.search_evs_videos(
+        "Water conservation", learner_stage="MIDDLE",
+        profile_scope={"education_system": "SCHOOL", "board_code": "CBSE", "grade_code": "CLASS_6"},
+    )
+
+    assert result["query_source"] == "GEMINI"
+    assert result["gemini_configured"] is True
+    assert result["search_query"].startswith("Water conservation")
+    assert "youtube.com/results?search_query=" in result["search_url"]
+    assert calls[0]["url"].endswith("/gemini-3.8-flash:generateContent")
+    assert calls[0]["headers"]["x-goog-api-key"] == "unit-test-gemini-key"
+    assert "middle-school learners" in calls[0]["json"]["contents"][0]["parts"][0]["text"]
+
+
+def test_gemini_invalid_or_failed_response_uses_template_fallback(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "unit-test-gemini-key")
+
+    class FakeResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"candidates": [{"content": {"parts": [{"text": "https://youtube.com/watch?v=made-up"}]}}]}
+
+    monkeypatch.setattr(youtube_service.httpx, "post", lambda *args, **kwargs: FakeResponse())
+    result = youtube_service.search_evs_videos("Water conservation", learner_stage="MIDDLE")
+    assert result["query_source"] == "TEMPLATE_FALLBACK"
+    assert "youtube.com/results?search_query=" in result["search_url"]
+    assert "Gemini could not create" in result["message"]
 
 
 def test_learning_plan_suggests_harder_difficulty_after_consistent_high_performance():
