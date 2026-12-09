@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AlertCircle, ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock3, ClipboardCheck, Leaf, LoaderCircle, RotateCcw, Sparkles, X } from 'lucide-react';
 import { api } from '../api.js';
 
-function QuizStudio({ options }) {
+function QuizStudio({ options, learnerId, onNavigate }) {
   const [topic, setTopic] = useState(options.topics[0] || 'Climate Change');
   const [difficulty, setDifficulty] = useState('Easy');
   const [questionType, setQuestionType] = useState('MCQ');
@@ -20,7 +20,7 @@ function QuizStudio({ options }) {
     event?.preventDefault();
     setError(''); setLoading(true); setResult(null); setAnswers({});
     try {
-      const created = await api.createQuiz({ topic, difficulty, question_type: questionType, count });
+      const created = await api.createQuiz({ learner_id: learnerId, topic, difficulty, question_type: questionType, count });
       setQuiz(created);
     } catch (createError) {
       setError(createError.message || 'Could not create quiz.');
@@ -91,14 +91,14 @@ function QuizStudio({ options }) {
           </form>
         </section>
       ) : (
-        <QuizResult result={result} onRestart={resetQuiz} />
+        <QuizResult result={result} onRestart={resetQuiz} onViewPerformance={() => onNavigate('performance')} />
       )}
       <div className="coverage-note"><AlertCircle size={16} /><span>{options.content_note}</span></div>
     </>
   );
 }
 
-function QuizResult({ result, onRestart }) {
+function QuizResult({ result, onRestart, onViewPerformance }) {
   const percentage = Math.round(result.accuracy * 100);
   const heading = percentage >= 80 ? 'Excellent work.' : percentage >= 50 ? 'Good progress.' : 'Keep exploring.';
   const subheading = percentage >= 80 ? 'You have a strong grasp of this set.' : percentage >= 50 ? 'Review the explanations to strengthen your understanding.' : 'Use the answer review to build your understanding, one concept at a time.';
@@ -122,7 +122,7 @@ function QuizResult({ result, onRestart }) {
           </article>
         ))}
       </div>
-      <div className="result-bottom"><span>Attempt complete · Results are available for this active session only.</span><button className="button button-primary" onClick={onRestart}>Build another quiz <ArrowRight size={15} /></button></div>
+      <div className="result-bottom"><span>Attempt complete · Added to your in-memory overall practice report.</span><div className="performance-result-actions"><button className="button button-outline" onClick={onViewPerformance}>View performance <ArrowRight size={15} /></button><button className="button button-primary" onClick={onRestart}>Build another quiz</button></div></div>
     </section>
   );
 }

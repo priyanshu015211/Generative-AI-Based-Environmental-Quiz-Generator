@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { api } from '../api.js';
 
-function QuestionBank({ options, profile, onNavigate }) {
+function QuestionBank({ options, profile, learnerId, onNavigate }) {
   const [courseCode, setCourseCode] = useState(options.courses[0]?.course_code || '');
   const [moduleNumber, setModuleNumber] = useState('all');
   const [difficulty, setDifficulty] = useState('Easy');
@@ -49,6 +49,7 @@ function QuestionBank({ options, profile, onNavigate }) {
     setResult(null);
     try {
       const created = await api.createCurriculumQuiz({
+        learner_id: learnerId,
         course_code: courseCode,
         module_number: moduleNumber === 'all' ? null : Number(moduleNumber),
         difficulty,
@@ -191,8 +192,11 @@ function QuestionBank({ options, profile, onNavigate }) {
             ))}
           </div>
           <div className="qb-result-footer">
-            <p><ShieldCheck size={14} /> Results are available in this active session only; persistent progress will be added later.</p>
-            <button className="button button-primary" onClick={resetQuiz}>Build another quiz <ArrowRight size={15} /></button>
+            <p><ShieldCheck size={14} /> This attempt has been added to your in-memory course and concept report.</p>
+            <div className="performance-result-actions">
+              <button className="button button-outline" onClick={() => onNavigate('performance')}>View performance <ArrowRight size={15} /></button>
+              <button className="button button-primary" onClick={resetQuiz}>Build another quiz</button>
+            </div>
           </div>
           <div className="qb-draft-warning">Question content is draft practice material and should be educator-reviewed before use as formal assessment.</div>
         </section>
