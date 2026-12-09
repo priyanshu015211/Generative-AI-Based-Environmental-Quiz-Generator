@@ -1,6 +1,7 @@
 import { AlertCircle, ArrowDownRight, ArrowRight, ArrowUpRight, BadgeCheck, BookOpen, CircleHelp, ClipboardCheck, Clock3, GraduationCap, Leaf, Sparkles, Sprout, Target } from 'lucide-react';
 
 function Overview({ profile, profileCourses, curriculum, quizOptions, onNavigate }) {
+  const curriculumTarget = profile?.education_system === 'SCHOOL' ? 'school-curriculum' : profile?.education_system === 'UNIVERSITY' ? 'college-curriculum' : 'curriculum';
   const firstName = profile?.student_name?.trim()?.split(/\s+/)[0];
   const todayLabel = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }).format(new Date()).toUpperCase();
   const courseCount = profile?.course_count || 0;
@@ -30,7 +31,7 @@ function Overview({ profile, profileCourses, curriculum, quizOptions, onNavigate
           <p>Turn environmental curiosity into clear understanding. Start with a quick practice quiz or review your school or college learning pathway.</p>
           <div className="hero-actions">
             <button className="button button-light" onClick={() => onNavigate('quiz')}>Start a quiz <ArrowRight size={16} /></button>
-            <button className="text-button text-button-light" onClick={() => onNavigate('curriculum')}>Explore curriculum <ArrowUpRight size={15} /></button>
+            <button className="text-button text-button-light" onClick={() => onNavigate(curriculumTarget)}>Explore curriculum <ArrowUpRight size={15} /></button>
             <button className="text-button text-button-light" onClick={() => onNavigate('performance')}>View performance <ArrowUpRight size={15} /></button>
           </div>
         </div>
@@ -89,13 +90,13 @@ function Overview({ profile, profileCourses, curriculum, quizOptions, onNavigate
                   </div>
                 </>
               )}
-              <button className="button button-outline button-full" onClick={() => onNavigate('curriculum')}>{isSchoolProfile ? 'View school profile' : 'View full course list'} <ArrowRight size={15} /></button>
+              <button className="button button-outline button-full" onClick={() => onNavigate(curriculumTarget)}>{isSchoolProfile ? 'View school profile' : 'View full course list'} <ArrowRight size={15} /></button>
             </>
           ) : (
             <div className="profile-empty">
               <div className="empty-illustration"><GraduationCap size={34} /></div>
               <p>Choose school education (CBSE, CISCE or Karnataka State Board) or the currently loaded VTU college pathway.</p>
-              <button className="button button-primary" onClick={() => onNavigate('curriculum')}>Create academic profile <ArrowRight size={15} /></button>
+              <button className="button button-primary" onClick={() => onNavigate(curriculumTarget)}>Create academic profile <ArrowRight size={15} /></button>
             </div>
           )}
         </div>

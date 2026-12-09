@@ -739,3 +739,42 @@ h1 { margin: 11px 0 8px; color: #1d3c2e; font: 800 clamp(27px, 3vw, 35px)/1.18 '
   .school-catalogue-stats { grid-template-columns: 1fr 1fr 1fr; }
   .school-framework-components { grid-template-columns: 1fr; }
 }
+
+/* Clear, independent navigation for profile and education curricula. */
+.topbar-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.topbar-page-actions { display: flex; align-items: center; gap: 7px; margin-left: 12px; }
+.topbar-action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid #e1e8df; border-radius: 9px; color: #5a7460; background: #fff; font-size: 9px; font-weight: 700; transition: .15s ease; }
+.topbar-action:hover { border-color: #bdd0b7; color: #315b3c; background: #f6faf3; }
+.topbar-action:focus-visible, .curriculum-tab:focus-visible { outline: 3px solid rgba(105, 150, 93, .2); outline-offset: 2px; }
+.curriculum-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 27px; padding: 6px; border: 1px solid #e5ebe1; border-radius: 13px; background: #f4f7f1; }
+.curriculum-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 39px; padding: 0 14px; border: 1px solid transparent; border-radius: 9px; color: #809084; background: transparent; font-size: 10px; font-weight: 700; transition: .15s ease; }
+.curriculum-tab:hover { color: #42664a; background: #fff; }
+.curriculum-tab.active { border-color: #e0e9dc; color: #315a3e; background: #fff; box-shadow: 0 2px 7px rgba(36, 66, 39, .04); }
+.curriculum-empty-panel { max-width: 650px; padding: 32px; text-align: left; }
+.curriculum-empty-panel .empty-icon { margin-bottom: 15px; }
+.curriculum-empty-panel h3 { margin-bottom: 8px; color: #294b35; font: 750 17px 'Manrope', sans-serif; }
+.curriculum-empty-panel p { max-width: 470px; margin-bottom: 18px; color: #7e8d81; font-size: 11px; line-height: 1.7; }
+
+@media (max-width: 900px) {
+  .topbar { padding: 0 22px; }
+  .page-content { padding-right: 22px; padding-left: 22px; }
+}
+@media (max-width: 680px) {
+  .topbar { padding: 0 13px; }
+  .topbar-left { gap: 7px; }
+  .topbar-page-actions { gap: 5px; margin-left: 2px; }
+  .topbar-action { min-height: 30px; padding: 0 8px; font-size: 8px; }
+  .topbar-right .build-tag { display: none; }
+  .curriculum-tabs { display: grid; grid-template-columns: 1fr; gap: 5px; padding: 5px; }
+  .curriculum-tab { justify-content: flex-start; }
+  .curriculum-empty-panel { padding: 20px; }
+}
+
+.college-curriculum-actions { display: flex; align-items: center; gap: 15px; }
+@media (max-width: 440px) {
+  .topbar-left { gap: 5px; }
+  .breadcrumbs span, .breadcrumbs > svg { display: none; }
+  .topbar-page-actions { margin-left: 0; }
+  .topbar-action { width: 30px; padding: 0; }
+  .topbar-action span { display: none; }
+}
