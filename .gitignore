@@ -25,3 +25,6 @@ frontend/.vite/
 
 # Legacy Streamlit
 .streamlit/secrets.toml
+
+# Locally generated AI review queue (JSON draft store)
+data/ai_generated/question_drafts.json

@@ -87,3 +87,34 @@ class CreateEVSQuizRequest(BaseModel):
         if value not in {3, 4, 5}:
             raise ValueError("Question count must be 3, 4, or 5.")
         return value
+
+
+class EVSProfileContextRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
+    education_system: Literal["SCHOOL", "UNIVERSITY"]
+    topic_id: str = Field(min_length=2, max_length=100)
+    board_code: str | None = Field(default=None, max_length=30)
+    grade_code: str | None = Field(default=None, max_length=20)
+    academic_session: str | None = Field(default=None, max_length=7)
+    medium_of_instruction: str | None = Field(default=None, max_length=60)
+    semester: int | None = Field(default=None, ge=1, le=8)
+    scheme_code: Literal["2022", "2025"] = "2025"
+    pathway_code: str | None = Field(default=None, max_length=10)
+
+
+class GenerateEVSQuestionsRequest(EVSProfileContextRequest):
+    difficulty: Literal["Easy", "Medium", "Hard"] = "Easy"
+    question_type: Literal["Mixed", "MCQ", "True/False", "Scenario-based"] = "Mixed"
+    count: int = Field(default=3, ge=3, le=5)
+
+
+class EVSTutorRequest(EVSProfileContextRequest):
+    session_id: str | None = Field(default=None, max_length=80)
+    message: str = Field(min_length=2, max_length=1200)
+
+
+class ReviewGeneratedQuestionRequest(BaseModel):
+    decision: Literal["APPROVED", "REJECTED"]
+    reviewer_note: str = Field(default="", max_length=500)

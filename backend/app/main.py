@@ -9,13 +9,20 @@ from __future__ import annotations
 import os
 import re
 import uuid
+import secrets
+from datetime import date
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
 
 from src.analytics.performance_service import build_attempt_record, build_performance_summary
+from src.ai_generation.evs_ai_service import ai_is_configured, generate_questions
+from src.ai_generation.draft_store import QuestionDraftStore
+from src.chatbot.evs_tutor_service import ask_tutor
+from src.video_recommendation.youtube_service import search_evs_videos, youtube_is_configured
 from src.curriculum.evs_service import (
     DEFAULT_SCHOOL_EVS_BANK_PATH,
     DEFAULT_SCHOOL_EVS_CATALOG_PATH,
@@ -36,7 +43,7 @@ from src.curriculum.evs_service import (
     select_evs_questions,
     validate_school_evs_question_bank,
 )
-from src.curriculum.evs_quality_service import derive_learner_stage
+from src.curriculum.evs_quality_service import derive_learner_stage, get_stage_policy
 from src.curriculum.college_evs_mapping_service import load_vtu_bcs508_bundle, build_vtu_bcs508_options
 from src.student_profile import (
     build_student_profile,
@@ -53,9 +60,14 @@ from .schemas import (
     QuizSubmission,
     StudentProfileRequest,
     SchoolProfileRequest,
+    EVSProfileContextRequest,
+    GenerateEVSQuestionsRequest,
+    EVSTutorRequest,
+    ReviewGeneratedQuestionRequest,
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / ".env")
 CATALOG_PATH = (
     PROJECT_ROOT / "data" / "curricula" / "college" / "vtu" / "be_aiml_2025.json"
 )
@@ -111,6 +123,97 @@ VTU_BCS508_OPTIONS = build_vtu_bcs508_options(VTU_BCS508_BUNDLE)
 # Restarting the API clears active attempts; progress is not persisted.
 QUIZ_SESSIONS: dict[str, dict[str, Any]] = {}
 QUIZ_ATTEMPTS: list[dict[str, Any]] = []
+AI_DRAFT_STORE = QuestionDraftStore()
+AI_USAGE: dict[tuple[str, str, str], int] = {}
+YOUTUBE_PROJECT_USAGE: dict[str, int] = {}
+YOUTUBE_PROJECT_DAILY_LIMIT = 80  # Leave headroom below the default 100 search.list calls/day.
+
+
+def _enforce_ai_daily_limit(learner_id: str, action: str, limit: int) -> None:
+    day_key = date.today().isoformat()
+    key = (learner_id, action, day_key)
+    used = AI_USAGE.get(key, 0)
+    if used >= limit:
+        raise HTTPException(status_code=429, detail=f"Daily {action} limit reached ({limit}). Try again tomorrow.")
+    AI_USAGE[key] = used + 1
+
+
+def _enforce_youtube_daily_limits(learner_id: str) -> None:
+    day_key = date.today().isoformat()
+    project_used = YOUTUBE_PROJECT_USAGE.get(day_key, 0)
+    if project_used >= YOUTUBE_PROJECT_DAILY_LIMIT:
+        raise HTTPException(status_code=429, detail="The EcoQuiz daily YouTube search budget has been reached. Try again tomorrow.")
+    _enforce_ai_daily_limit(learner_id, "YouTube video searches", 8)
+    YOUTUBE_PROJECT_USAGE[day_key] = project_used + 1
+
+
+def _resolve_evs_ai_context(payload: EVSProfileContextRequest) -> dict[str, Any]:
+    """Resolve only the exact profile/topic currently supported by the EVS catalogues."""
+    if payload.education_system == "SCHOOL":
+        bundle = find_school_evs_bundle(
+            SCHOOL_EVS_BUNDLES, payload.board_code, payload.grade_code,
+            payload.academic_session, payload.medium_of_instruction,
+        )
+        if not bundle or bundle["validation_issues"]:
+            raise HTTPException(status_code=404, detail="No verified EVS catalogue is available for this exact school profile.")
+        catalogue = bundle["catalogue"]
+        topic = next((item for item in catalogue.get("topics", []) if item.get("topic_id") == payload.topic_id), None)
+        if topic is None:
+            raise HTTPException(status_code=404, detail="That EVS topic is not in the selected school catalogue.")
+        grade_number = int(catalogue.get("curriculum", {}).get("grade_number"))
+        stage = derive_learner_stage("SCHOOL", grade_number)
+        source_ids = set(topic.get("source_ids", []))
+        sources = [item for item in catalogue.get("sources", []) if not source_ids or item.get("source_id") in source_ids]
+        profile_scope = {
+            "education_system": "SCHOOL", "board_code": payload.board_code,
+            "grade_code": payload.grade_code, "academic_session": payload.academic_session,
+            "medium_of_instruction": payload.medium_of_instruction,
+        }
+        return {
+            "topic": topic, "sources": sources, "profile_scope": profile_scope,
+            "stage_policy": get_stage_policy(stage),
+            "scope_note": catalogue.get("scope_notice", "Source-linked EVS school curriculum subset."),
+        }
+
+    if payload.semester is None or not payload.pathway_code:
+        raise HTTPException(status_code=422, detail="A college profile with semester and pathway is required.")
+    if payload.scheme_code == "2022":
+        if payload.semester != 5 or payload.pathway_code != "COMMON":
+            raise HTTPException(status_code=404, detail="The imported VTU EVS syllabus mapping is limited to 2022 Scheme Semester V BCS508.")
+        options = VTU_BCS508_OPTIONS
+        topic = next((item for item in options.get("topics", []) if item.get("topic_id") == payload.topic_id), None)
+        if topic is None:
+            raise HTTPException(status_code=404, detail="That topic is not in the BCS508 environmental syllabus.")
+        catalogue = VTU_BCS508_BUNDLE["catalogue"]
+        return {
+            "topic": topic, "sources": catalogue.get("sources", []),
+            "profile_scope": {"education_system": "UNIVERSITY", "scheme_code": "2022", "semester": 5, "course_code": "BCS508"},
+            "stage_policy": get_stage_policy("COLLEGE"),
+            "scope_note": "Direct topic mapping to the official VTU B.E. AIML 2022 Scheme BCS508 Environmental Studies and E-Waste Management course. Generated questions remain draft practice material, not official VTU questions.",
+        }
+
+    if payload.semester not in get_available_semesters(CATALOG):
+        raise HTTPException(status_code=422, detail="The selected VTU 2025 semester is not available in the loaded profile catalogue.")
+    pathways = {item["pathway_code"] for item in get_pathway_options_for_semester(CATALOG, payload.semester)}
+    if payload.pathway_code not in pathways:
+        raise HTTPException(status_code=422, detail="The selected pathway does not belong to that semester.")
+    questions = []
+    for raw in COLLEGE_EVS_VALID_QUESTIONS:
+        row = raw.copy()
+        row["topic_id"] = re.sub(r"[^a-z0-9]+", "-", str(row.get("topic", "")).casefold()).strip("-")
+        row["concept"] = row.get("topic")
+        row["concept_id"] = row["topic_id"]
+        questions.append(row)
+    options = get_college_evs_options(questions, COLLEGE_EVS_MANIFEST, semester=payload.semester)
+    topic = next((item for item in options.get("topics", []) if item.get("topic_id") == payload.topic_id), None)
+    if topic is None:
+        raise HTTPException(status_code=404, detail="That general EVS topic is not available.")
+    return {
+        "topic": topic, "sources": [],
+        "profile_scope": {"education_system": "UNIVERSITY", "scheme_code": "2025", "semester": payload.semester, "pathway_code": payload.pathway_code},
+        "stage_policy": get_stage_policy("COLLEGE"),
+        "scope_note": "General college-level EVS practice only. No specific university syllabus source is attached to this topic.",
+    }
 
 
 @app.get("/api/health")
@@ -428,6 +531,7 @@ def create_evs_quiz(payload: CreateEVSQuizRequest) -> dict[str, Any]:
         "mode": "EVS", "bank_id": bank_id, "topic_id": payload.topic_id,
         "topic": topic.get("topic_name") or topic.get("topic"),
         "difficulty": payload.difficulty,
+        "learner_stage": learner_stage,
         "question_type": "Mixed formats" if payload.question_type == "Mixed" else payload.question_type,
         "content_notice": content_notice, **profile_context,
     }
@@ -508,6 +612,7 @@ def submit_quiz(quiz_id: str, payload: QuizSubmission) -> dict[str, Any]:
         "module_number": session.get("module_number"),
         "module_title": session.get("module_title"),
         "content_notice": session.get("content_notice"),
+        "learner_stage": session.get("learner_stage"),
         "score": score,
         "total": total,
         "accuracy": round(score / total, 4) if total else 0,
@@ -540,3 +645,131 @@ def get_analytics_summary(
         if attempt.get("learner_id") == learner_id
     ]
     return build_performance_summary(learner_attempts)
+
+
+@app.get("/api/ai/status")
+def get_ai_status() -> dict[str, Any]:
+    return {
+        "question_generation_configured": ai_is_configured(),
+        "tutor_configured": ai_is_configured(),
+        "provider": "OpenAI Responses API" if ai_is_configured() else None,
+        "model": os.getenv("OPENAI_MODEL", "gpt-4o-mini") if ai_is_configured() else None,
+        "youtube_configured": youtube_is_configured(),
+        "draft_storage": "JSON_FILE",
+        "educator_review_configured": bool(os.getenv("EDUCATOR_REVIEW_TOKEN", "").strip()),
+        "note": "AI output is draft-only and requires educator/reviewer approval before manual export into an active question bank.",
+    }
+
+
+@app.post("/api/ai/questions/generate")
+def generate_evs_question_draft(payload: GenerateEVSQuestionsRequest) -> dict[str, Any]:
+    if not ai_is_configured():
+        raise HTTPException(status_code=503, detail="AI is not configured. Add OPENAI_API_KEY to .env and restart the backend.")
+    context = _resolve_evs_ai_context(payload)
+    policy = context["stage_policy"]
+    if payload.difficulty not in policy["allowed_difficulties"]:
+        raise HTTPException(status_code=422, detail=f"{payload.difficulty} difficulty is not available for {policy['label']}.")
+    _enforce_ai_daily_limit(payload.learner_id, "question generation", 10)
+    try:
+        questions = generate_questions(context, difficulty=payload.difficulty, question_type=payload.question_type, count=payload.count)
+    except ValueError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    draft_id = str(uuid.uuid4())
+    source_ids = [item.get("source_id") for item in context.get("sources", []) if item.get("source_id")]
+    questions = [
+        {**question, "source_ids": source_ids, "content_origin": "AI_GENERATED_EVS_DRAFT",
+         "alignment_note": "AI-generated practice content derived from the selected EVS topic context; educator review required."}
+        for question in questions
+    ]
+    row = AI_DRAFT_STORE.add_set(
+        draft_id=draft_id, learner_id=payload.learner_id, context=context,
+        questions=questions, generation={"difficulty": payload.difficulty, "question_type": payload.question_type, "count": payload.count, "provider": os.getenv("OPENAI_MODEL", "gpt-4o-mini")},
+    )
+    return {"draft": row, "review_notice": "AI-generated questions are unapproved drafts. They have not been added to the active EVS question bank."}
+
+
+@app.get("/api/ai/question-drafts")
+def list_evs_question_drafts(
+    learner_id: str = Query(min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$"),
+    status: str | None = Query(default=None, pattern="^(PENDING_REVIEW|PARTIALLY_REVIEWED|REVIEWED|APPROVED_FOR_MANUAL_EXPORT)$"),
+) -> dict[str, Any]:
+    return {"drafts": AI_DRAFT_STORE.list_for_learner(learner_id, status=status), "storage_mode": "JSON_FILE"}
+
+
+def _require_educator_reviewer(token: str | None) -> None:
+    expected = os.getenv("EDUCATOR_REVIEW_TOKEN", "").strip()
+    if not expected:
+        raise HTTPException(status_code=503, detail="Educator review is not configured. Set EDUCATOR_REVIEW_TOKEN on the backend.")
+    if not token or not secrets.compare_digest(token, expected):
+        raise HTTPException(status_code=403, detail="A valid educator review token is required.")
+
+
+@app.get("/api/ai/question-drafts/review-queue")
+def get_educator_review_queue(x_educator_token: str | None = Header(default=None)) -> dict[str, Any]:
+    _require_educator_reviewer(x_educator_token)
+    return {"drafts": AI_DRAFT_STORE.list_pending_for_review(), "storage_mode": "JSON_FILE"}
+
+
+@app.post("/api/ai/question-drafts/{draft_id}/{question_id}/review")
+def review_evs_question_draft(
+    draft_id: str,
+    question_id: str,
+    payload: ReviewGeneratedQuestionRequest,
+    x_educator_token: str | None = Header(default=None),
+) -> dict[str, Any]:
+    _require_educator_reviewer(x_educator_token)
+    row = AI_DRAFT_STORE.review_question(
+        draft_id=draft_id, question_id=question_id,
+        decision=payload.decision, reviewer_note=payload.reviewer_note,
+    )
+    if row is None:
+        raise HTTPException(status_code=404, detail="Draft question not found.")
+    return {"draft": row, "active_bank_updated": False, "note": "Educator review is recorded. Approved questions remain separate from active quiz banks until a controlled manual export is performed."}
+
+
+@app.post("/api/ai/tutor/chat")
+def chat_with_evs_tutor(payload: EVSTutorRequest) -> dict[str, Any]:
+    if not ai_is_configured():
+        raise HTTPException(status_code=503, detail="AI tutor is not configured. Add OPENAI_API_KEY to .env and restart the backend.")
+    context = _resolve_evs_ai_context(payload)
+    _enforce_ai_daily_limit(payload.learner_id, "tutor messages", 50)
+    try:
+        return ask_tutor(
+            learner_id=payload.learner_id, session_id=payload.session_id,
+            context=context, message=payload.message,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.post("/api/videos/recommendations")
+def get_evs_video_recommendations(payload: EVSProfileContextRequest) -> dict[str, Any]:
+    context = _resolve_evs_ai_context(payload)
+    topic = context["topic"]
+    topic_name = topic.get("topic_name") or topic.get("topic") or "Environmental Studies"
+    concepts = [item.get("concept_name") for item in topic.get("concepts", []) if item.get("concept_name")]
+    query_topic = f"{topic_name} {' '.join(concepts[:3])}".strip()
+    stage = context["stage_policy"]["learner_stage"]
+    if youtube_is_configured():
+        # Local prototype guardrail. A real deployment needs shared rate limiting
+        # and quota accounting across all application instances.
+        _enforce_youtube_daily_limits(payload.learner_id)
+    try:
+        result = search_evs_videos(query_topic, learner_stage=stage)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return {**result, "topic_id": payload.topic_id, "learner_stage": stage, "profile_scope": context["profile_scope"]}
+
+
+@app.get("/api/learning/plan")
+def get_personalized_learning_plan(
+    learner_id: str = Query(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$"),
+    learner_stage: str | None = Query(default=None, pattern="^(EARLY_FOUNDATION|FOUNDATION|MIDDLE|SECONDARY|SENIOR_SECONDARY|COLLEGE)$"),
+) -> dict[str, Any]:
+    from src.analytics.learning_plan_service import build_personalized_learning_plan
+    learner_attempts = [attempt for attempt in QUIZ_ATTEMPTS if attempt.get("learner_id") == learner_id]
+    return build_personalized_learning_plan(learner_attempts, learner_stage=learner_stage)

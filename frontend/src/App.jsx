@@ -8,12 +8,18 @@ import CurriculumView from './pages/CurriculumView.jsx';
 import QuizStudio from './pages/QuizStudio.jsx';
 import QuestionBank from './pages/QuestionBank.jsx';
 import Performance from './pages/Performance.jsx';
+import AIQuestionGenerator from './pages/AIQuestionGenerator.jsx';
+import EVSTutor from './pages/EVSTutor.jsx';
+import LearningVideos from './pages/LearningVideos.jsx';
+import LearningPath from './pages/LearningPath.jsx';
 
 const PROFILE_STORAGE_KEY = 'ecoquiz.student-profile.v1';
 const PAGE_LABELS = {
   overview: 'Overview', curriculum: 'Academic profile',
   'school-curriculum': 'School EVS', 'college-curriculum': 'College EVS',
   'question-bank': 'EVS question bank', quiz: 'EVS quiz studio', performance: 'Performance',
+  'ai-generator': 'AI question generator', 'ai-tutor': 'EVS learning tutor',
+  'learning-videos': 'EVS learning videos', 'learning-path': 'Personalised learning path',
 };
 
 function getOrCreateLearnerId(scope = 'general') {
@@ -53,6 +59,8 @@ function App() {
   const [evsOptionsLoading, setEvsOptionsLoading] = useState(false);
   const [evsOptionsError, setEvsOptionsError] = useState('');
   const [activeEvsTopicId, setActiveEvsTopicId] = useState('');
+  const [activeDifficulty, setActiveDifficulty] = useState('');
+  const [aiStatus, setAiStatus] = useState(null);
   const [apiReady, setApiReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [globalError, setGlobalError] = useState('');
@@ -61,10 +69,11 @@ function App() {
     let active = true;
     async function initialise() {
       try {
-        const [catalogue, education] = await Promise.all([api.curriculum(), api.educationOptions()]);
+        const [catalogue, education, ai] = await Promise.all([api.curriculum(), api.educationOptions(), api.aiStatus()]);
         if (!active) return;
         setCurriculum(catalogue);
         setEducationOptions(education);
+        setAiStatus(ai);
         setApiReady(true);
       } catch (error) {
         if (active) setGlobalError(error.message || 'Could not connect to the EcoQuiz API.');
@@ -93,6 +102,8 @@ function App() {
 
   function changeView(nextView, options = {}) {
     if (options.educationSystem) setProfileDraftSystem(options.educationSystem);
+    if (options.topicId) setActiveEvsTopicId(options.topicId);
+    if (options.difficulty) setActiveDifficulty(options.difficulty);
     if (nextView !== view) setViewHistory((history) => [...history, view]);
     setView(nextView);
     setMobileNavOpen(false);
@@ -132,9 +143,10 @@ function App() {
     setView('curriculum');
   }
 
-  function startTopicQuiz(topicId) {
+  function startTopicQuiz(topicId, difficulty = '') {
     setActiveEvsTopicId(topicId);
-    changeView('quiz');
+    if (difficulty) setActiveDifficulty(difficulty);
+    changeView('quiz', { topicId, difficulty });
   }
 
   const pageTitle = PAGE_LABELS[view] || 'Overview';
@@ -162,8 +174,12 @@ function App() {
               {view === 'school-curriculum' && <CurriculumView section="school-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}
               {view === 'college-curriculum' && <CurriculumView section="college-curriculum" curriculum={curriculum} educationOptions={educationOptions} profile={profile} evsOptions={evsOptions} evsOptionsLoading={evsOptionsLoading} evsOptionsError={evsOptionsError} onProfileSaved={handleProfileSaved} onClearProfile={clearProfile} onNavigate={changeView} initialEducationSystem={profileDraftSystem} onStartTopic={startTopicQuiz} />}
               {view === 'question-bank' && <QuestionBank evsOptions={evsOptions} profile={profile} loading={evsOptionsLoading} error={evsOptionsError} onNavigate={changeView} onStartTopic={startTopicQuiz} />}
-              {view === 'quiz' && <QuizStudio options={evsOptions} optionsLoading={evsOptionsLoading} learnerId={learnerId} profile={profile} initialTopicId={activeEvsTopicId} onNavigate={changeView} />}
+              {view === 'quiz' && <QuizStudio options={evsOptions} optionsLoading={evsOptionsLoading} learnerId={learnerId} profile={profile} initialTopicId={activeEvsTopicId} initialDifficulty={activeDifficulty} onNavigate={changeView} />}
               {view === 'performance' && <Performance learnerId={learnerId} profile={profile} onNavigate={changeView} />}
+              {view === 'ai-generator' && <AIQuestionGenerator profile={profile} evsOptions={evsOptions} learnerId={learnerId} aiStatus={aiStatus} onNavigate={changeView} />}
+              {view === 'ai-tutor' && <EVSTutor profile={profile} evsOptions={evsOptions} learnerId={learnerId} aiStatus={aiStatus} initialTopicId={activeEvsTopicId} onNavigate={changeView} />}
+              {view === 'learning-videos' && <LearningVideos profile={profile} evsOptions={evsOptions} learnerId={learnerId} initialTopicId={activeEvsTopicId} onNavigate={changeView} />}
+              {view === 'learning-path' && <LearningPath learnerId={learnerId} profile={profile} onNavigate={changeView} />}
             </>
           )}
         </div>

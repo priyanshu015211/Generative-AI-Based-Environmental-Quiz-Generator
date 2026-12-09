@@ -1,4 +1,4 @@
-import { BookMarked, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, ArrowUpRight, X, BarChart3, School, UserRound } from 'lucide-react';
+import { BookMarked, ClipboardCheck, LayoutDashboard, Leaf, GraduationCap, ArrowUpRight, X, BarChart3, School, UserRound, Sparkles, Bot, Youtube, Route } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -8,6 +8,10 @@ const NAV_ITEMS = [
   { id: 'question-bank', label: 'EVS question bank', icon: BookMarked },
   { id: 'quiz', label: 'EVS quiz studio', icon: ClipboardCheck },
   { id: 'performance', label: 'Performance', icon: BarChart3 },
+  { id: 'learning-path', label: 'Learning path', icon: Route },
+  { id: 'ai-generator', label: 'AI question generator', icon: Sparkles },
+  { id: 'ai-tutor', label: 'EVS learning tutor', icon: Bot },
+  { id: 'learning-videos', label: 'Learning videos', icon: Youtube },
 ];
 
 function Sidebar({ view, mobileNavOpen, onViewChange, onClose, profile, apiReady, loading }) {

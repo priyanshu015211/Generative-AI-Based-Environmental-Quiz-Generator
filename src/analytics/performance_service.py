@@ -41,6 +41,8 @@ def build_attempt_record(
                 "board_code": item.get("board_code") or session.get("board_code"),
                 "grade_code": item.get("grade_code") or session.get("grade_code"),
                 "is_correct": bool(item.get("is_correct")),
+                "difficulty": session.get("difficulty"),
+                "question_type": session.get("question_type"),
             }
         )
 
@@ -62,6 +64,7 @@ def build_attempt_record(
         "academic_session": session.get("academic_session"),
         "medium_of_instruction": session.get("medium_of_instruction"),
         "difficulty": session.get("difficulty"),
+        "learner_stage": session.get("learner_stage"),
         "score": result.get("score", 0),
         "total": result.get("total", len(question_results)),
         "accuracy_percent": round(float(result.get("accuracy", 0)) * 100, 1),
@@ -346,6 +349,9 @@ def build_performance_summary(attempts: Iterable[dict[str, Any]]) -> dict[str, A
         for attempt in recent_attempts
     ]
 
+    from src.analytics.learning_plan_service import build_personalized_learning_plan
+    learning_plan = build_personalized_learning_plan(attempt_list)
+
     return {
         "storage_mode": "IN_MEMORY",
         "retention_note": (
@@ -362,6 +368,7 @@ def build_performance_summary(attempts: Iterable[dict[str, Any]]) -> dict[str, A
             "provisional_concepts": provisional_concepts,
         },
         "general": _metrics(general_attempts, general_rows),
+        "learning_plan": learning_plan,
         "evs": {
             **_metrics(evs_attempts, evs_question_rows),
             "topics": evs_topics,

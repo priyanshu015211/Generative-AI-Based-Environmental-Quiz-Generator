@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, ArrowRight, BookOpen, CheckCircle2, ClipboardCheck, Leaf, LoaderCircle, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { api } from '../api.js';
 
-export default function QuizStudio({ profile, options, optionsLoading, learnerId, initialTopicId, onNavigate }) {
+export default function QuizStudio({ profile, options, optionsLoading, learnerId, initialTopicId, initialDifficulty, onNavigate }) {
   const [topicId, setTopicId] = useState(initialTopicId || '');
-  const [difficulty, setDifficulty] = useState('Easy');
+  const [difficulty, setDifficulty] = useState(initialDifficulty || 'Easy');
   const [questionType, setQuestionType] = useState('Mixed');
   const [count, setCount] = useState(3);
   const [quiz, setQuiz] = useState(null);
@@ -27,13 +27,13 @@ export default function QuizStudio({ profile, options, optionsLoading, learnerId
     setTopicId(selected.topic_id);
     const firstType = selected.question_types?.[0] || 'Mixed';
     setQuestionType(firstType);
-    const initialDifficulty = options.difficulties?.[0] || 'Easy';
-    setDifficulty(initialDifficulty);
+    const requestedDifficulty = initialDifficulty && options.difficulties?.includes(initialDifficulty) ? initialDifficulty : (options.difficulties?.[0] || 'Easy');
+    setDifficulty(requestedDifficulty);
     const topicCounts = options.topic_format_counts?.[selected.topic_id] || {};
     const firstCount = (options.question_counts || [3, 4, 5]).find((value) => value <= (topicCounts[firstType] || 0)) || 3;
     setCount(firstCount);
     setQuiz(null); setResult(null); setAnswers({});
-  }, [options?.bank_id, initialTopicId]);
+  }, [options?.bank_id, initialTopicId, initialDifficulty]);
 
   useEffect(() => {
     if (!questionTypes.length) return;
