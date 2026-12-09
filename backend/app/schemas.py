@@ -14,6 +14,18 @@ class StudentProfileRequest(BaseModel):
     institution_name: str = Field(default="", max_length=180)
 
 
+class SchoolProfileRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    board_code: Literal["CBSE", "CISCE", "KARNATAKA_STATE"]
+    grade_code: str = Field(min_length=1, max_length=20)
+    academic_session: str = Field(default="2026-27", min_length=7, max_length=7)
+    medium_of_instruction: str = Field(default="English", min_length=1, max_length=60)
+    study_stream: Literal["SCIENCE", "COMMERCE", "HUMANITIES", "VOCATIONAL", "NOT_SPECIFIED"] | None = None
+    student_name: str = Field(default="", max_length=100)
+    institution_name: str = Field(default="", max_length=180)
+
+
 class CreateQuizRequest(BaseModel):
     learner_id: str = Field(default="anonymous", min_length=3, max_length=80, pattern=r"^[A-Za-z0-9._:-]+$")
     topic: str = Field(min_length=1, max_length=100)

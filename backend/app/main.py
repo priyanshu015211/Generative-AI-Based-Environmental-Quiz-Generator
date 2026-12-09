@@ -30,6 +30,9 @@ from src.curriculum.syllabus_service import (
 )
 from src.student_profile import (
     build_student_profile,
+    build_school_student_profile,
+    get_school_profile_options,
+    load_school_board_catalog,
     get_available_semesters,
     get_courses_for_profile,
     get_pathway_options_for_semester,
@@ -42,6 +45,7 @@ from .schemas import (
     CreateQuizRequest,
     QuizSubmission,
     StudentProfileRequest,
+    SchoolProfileRequest,
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -51,14 +55,17 @@ CATALOG_PATH = (
 SYLLABUS_PATH = (
     PROJECT_ROOT / "data" / "syllabi" / "college" / "vtu" / "be_aiml_2025_semester_4.json"
 )
+SCHOOL_BOARD_CATALOG_PATH = (
+    PROJECT_ROOT / "data" / "curricula" / "schools" / "board_catalog.json"
+)
 CURRICULUM_QUESTION_BANK_PATH = (
     PROJECT_ROOT / "data" / "question_banks" / "vtu_be_aiml_2025_sem4.json"
 )
 
 app = FastAPI(
     title="EcoQuiz AI API",
-    version="0.6.0",
-    description="API for curriculum discovery, mapped practice questions, student profiles, quizzes, and session analytics.",
+    version="0.7.0",
+    description="API for school and college pathway profiles, VTU curriculum discovery, mapped practice questions, quizzes, and session analytics.",
 )
 
 allowed_origins = [
@@ -79,6 +86,7 @@ app.add_middleware(
 
 # Read-only content is loaded from the versioned project JSON files.
 CATALOG: dict[str, Any] = load_curriculum_catalog(CATALOG_PATH)
+SCHOOL_BOARD_CATALOG: dict[str, Any] = load_school_board_catalog(SCHOOL_BOARD_CATALOG_PATH)
 SYLLABUS_CATALOG: dict[str, Any] = load_syllabus_catalog(SYLLABUS_PATH)
 CURRICULUM_QUESTION_BANK: dict[str, Any] = load_curriculum_question_bank(
     CURRICULUM_QUESTION_BANK_PATH
@@ -248,6 +256,55 @@ def get_course_syllabus_endpoint(
         "course": selected_course,
         "syllabus": syllabus,
         "source": SYLLABUS_CATALOG.get("source", {}),
+    }
+
+
+@app.get("/api/education/options")
+def get_education_options() -> dict[str, Any]:
+    """Return school board profile options alongside the existing college track."""
+    return {
+        "education_systems": [
+            {"code": "SCHOOL", "label": "School education"},
+            {"code": "UNIVERSITY", "label": "College / university"},
+        ],
+        "school": get_school_profile_options(SCHOOL_BOARD_CATALOG),
+        "college": {
+            "currently_loaded_programmes": [
+                {
+                    "program_code": CATALOG.get("program", {}).get("program_code"),
+                    "program_name": CATALOG.get("program", {}).get("program_name"),
+                    "authority": CATALOG.get("source", {}).get("authority"),
+                    "curriculum_code": CATALOG.get("curriculum", {}).get("curriculum_code"),
+                    "coverage_status": "LOADED",
+                }
+            ],
+            "scope_note": "The college catalogue currently contains VTU B.E. AIML course-level data for semesters III-VIII.",
+        },
+    }
+
+
+@app.post("/api/profile/school")
+def create_school_student_profile(payload: SchoolProfileRequest) -> dict[str, Any]:
+    profile, errors = build_school_student_profile(
+        SCHOOL_BOARD_CATALOG,
+        board_code=payload.board_code,
+        grade_code=payload.grade_code,
+        academic_session=payload.academic_session,
+        medium_of_instruction=payload.medium_of_instruction,
+        study_stream=payload.study_stream,
+        student_name=payload.student_name,
+        institution_name=payload.institution_name,
+    )
+    if errors or profile is None:
+        raise HTTPException(status_code=422, detail=errors or ["Could not create school profile."])
+    return {
+        "profile": profile,
+        "subjects": [],
+        "coverage": {
+            "status": "NOT_IMPORTED",
+            "subject_count": 0,
+            "message": "Your school profile is saved, but this board/class subject catalogue has not been imported yet.",
+        },
     }
 
 
