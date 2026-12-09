@@ -1,0 +1,331 @@
+{
+  "catalog_schema_version": 1,
+  "catalog_type": "SCHOOL_BOARD_OPTIONS",
+  "default_academic_session": "2026-27",
+  "scope_note": "This file defines supported school education pathways for profile selection only. It does not contain imported subject, chapter, concept, or question data.",
+  "stream_options": [
+    {
+      "code": "SCIENCE",
+      "label": "Science"
+    },
+    {
+      "code": "COMMERCE",
+      "label": "Commerce"
+    },
+    {
+      "code": "HUMANITIES",
+      "label": "Humanities / Arts"
+    },
+    {
+      "code": "VOCATIONAL",
+      "label": "Vocational"
+    },
+    {
+      "code": "NOT_SPECIFIED",
+      "label": "Not specified"
+    }
+  ],
+  "boards": [
+    {
+      "board_code": "CBSE",
+      "board_name": "Central Board of Secondary Education",
+      "short_name": "CBSE",
+      "authority": "Central Board of Secondary Education",
+      "source_urls": [
+        "https://cbseacademic.nic.in/curriculum_2027.html",
+        "https://cbseacademic.nic.in/web_material/Circulars/2026/14_Circular_2026.pdf"
+      ],
+      "source_note": "The official 2026-27 curriculum page publishes subject curriculum for Classes IX-XII. This profile selector supports Classes I-XII, but the complete class-wise subject catalogue has not yet been imported into EcoQuiz AI.",
+      "levels": [
+        {
+          "grade_code": "CLASS_1",
+          "grade_number": 1,
+          "level_label": "Class 1",
+          "stage_code": "PRIMARY",
+          "stage_label": "Primary"
+        },
+        {
+          "grade_code": "CLASS_2",
+          "grade_number": 2,
+          "level_label": "Class 2",
+          "stage_code": "PRIMARY",
+          "stage_label": "Primary"
+        },
+        {
+          "grade_code": "CLASS_3",
+          "grade_number": 3,
+          "level_label": "Class 3",
+          "stage_code": "PRIMARY",
+          "stage_label": "Primary"
+        },
+        {
+          "grade_code": "CLASS_4",
+          "grade_number": 4,
+          "level_label": "Class 4",
+          "stage_code": "PRIMARY",
+          "stage_label": "Primary"
+        },
+        {
+          "grade_code": "CLASS_5",
+          "grade_number": 5,
+          "level_label": "Class 5",
+          "stage_code": "PRIMARY",
+          "stage_label": "Primary"
+        },
+        {
+          "grade_code": "CLASS_6",
+          "grade_number": 6,
+          "level_label": "Class 6",
+          "stage_code": "MIDDLE",
+          "stage_label": "Middle"
+        },
+        {
+          "grade_code": "CLASS_7",
+          "grade_number": 7,
+          "level_label": "Class 7",
+          "stage_code": "MIDDLE",
+          "stage_label": "Middle"
+        },
+        {
+          "grade_code": "CLASS_8",
+          "grade_number": 8,
+          "level_label": "Class 8",
+          "stage_code": "MIDDLE",
+          "stage_label": "Middle"
+        },
+        {
+          "grade_code": "CLASS_9",
+          "grade_number": 9,
+          "level_label": "Class 9",
+          "stage_code": "SECONDARY",
+          "stage_label": "Secondary"
+        },
+        {
+          "grade_code": "CLASS_10",
+          "grade_number": 10,
+          "level_label": "Class 10",
+          "stage_code": "SECONDARY",
+          "stage_label": "Secondary"
+        },
+        {
+          "grade_code": "CLASS_11",
+          "grade_number": 11,
+          "level_label": "Class 11",
+          "stage_code": "SENIOR_SECONDARY",
+          "stage_label": "Senior Secondary"
+        },
+        {
+          "grade_code": "CLASS_12",
+          "grade_number": 12,
+          "level_label": "Class 12",
+          "stage_code": "SENIOR_SECONDARY",
+          "stage_label": "Senior Secondary"
+        }
+      ],
+      "sources_retrieved_on": "2026-12-09",
+      "profile_options_status": "SOURCE_REFERENCES_CHECKED",
+      "subject_catalogue_status": "NOT_IMPORTED"
+    },
+    {
+      "board_code": "CISCE",
+      "board_name": "Council for the Indian School Certificate Examinations",
+      "short_name": "CISCE (ICSE / ISC)",
+      "authority": "Council for the Indian School Certificate Examinations",
+      "source_urls": [
+        "https://cisce.org/wp-content/uploads/2025/08/AffiliationGuidelines.pdf",
+        "https://cisce.org/icse-regulations-and-syllabuses-2027/",
+        "https://cisce.org/isc-regulations-and-syllabuses-2027/"
+      ],
+      "source_note": "CISCE prescribes curriculum through Class VIII, ICSE examination syllabus for Classes IX-X, and ISC examination syllabus for Classes XI-XII. The EcoQuiz school subject catalogue has not yet been imported.",
+      "levels": [
+        {
+          "grade_code": "CLASS_1",
+          "grade_number": 1,
+          "level_label": "Class 1",
+          "stage_code": "CISCE_SCHOOL",
+          "stage_label": "CISCE School Curriculum"
+        },
+        {
+          "grade_code": "CLASS_2",
+          "grade_number": 2,
+          "level_label": "Class 2",
+          "stage_code": "CISCE_SCHOOL",
+          "stage_label": "CISCE School Curriculum"
+        },
+        {
+          "grade_code": "CLASS_3",
+          "grade_number": 3,
+          "level_label": "Class 3",
+          "stage_code": "CISCE_SCHOOL",
+          "stage_label": "CISCE School Curriculum"
+        },
+        {
+          "grade_code": "CLASS_4",
+          "grade_number": 4,
+          "level_label": "Class 4",
+          "stage_code": "CISCE_SCHOOL",
+          "stage_label": "CISCE School Curriculum"
+        },
+        {
+          "grade_code": "CLASS_5",
+          "grade_number": 5,
+          "level_label": "Class 5",
+          "stage_code": "CISCE_SCHOOL",
+          "stage_label": "CISCE School Curriculum"
+        },
+        {
+          "grade_code": "CLASS_6",
+          "grade_number": 6,
+          "level_label": "Class 6",
+          "stage_code": "CISCE_SCHOOL",
+          "stage_label": "CISCE School Curriculum"
+        },
+        {
+          "grade_code": "CLASS_7",
+          "grade_number": 7,
+          "level_label": "Class 7",
+          "stage_code": "CISCE_SCHOOL",
+          "stage_label": "CISCE School Curriculum"
+        },
+        {
+          "grade_code": "CLASS_8",
+          "grade_number": 8,
+          "level_label": "Class 8",
+          "stage_code": "CISCE_SCHOOL",
+          "stage_label": "CISCE School Curriculum"
+        },
+        {
+          "grade_code": "CLASS_9",
+          "grade_number": 9,
+          "level_label": "Class 9",
+          "stage_code": "ICSE",
+          "stage_label": "ICSE"
+        },
+        {
+          "grade_code": "CLASS_10",
+          "grade_number": 10,
+          "level_label": "Class 10",
+          "stage_code": "ICSE",
+          "stage_label": "ICSE"
+        },
+        {
+          "grade_code": "CLASS_11",
+          "grade_number": 11,
+          "level_label": "Class 11",
+          "stage_code": "ISC",
+          "stage_label": "ISC"
+        },
+        {
+          "grade_code": "CLASS_12",
+          "grade_number": 12,
+          "level_label": "Class 12",
+          "stage_code": "ISC",
+          "stage_label": "ISC"
+        }
+      ],
+      "sources_retrieved_on": "2026-12-09",
+      "profile_options_status": "SOURCE_REFERENCES_CHECKED",
+      "subject_catalogue_status": "NOT_IMPORTED"
+    },
+    {
+      "board_code": "KARNATAKA_STATE",
+      "board_name": "Karnataka State Board",
+      "short_name": "Karnataka State Board",
+      "authority": "Department of School Education and Literacy, Government of Karnataka",
+      "source_urls": [
+        "https://diksha.gov.in/ka/",
+        "https://indiacode.ecourtsindia.com/rules/the-karnataka-department-of-school-education-pre-university-academic-9b53cea2/"
+      ],
+      "source_note": "The Karnataka state-curriculum pathway is represented separately from Pre-University education. Karnataka Pre-University rules describe Ist and IInd PUC as higher-secondary education (Classes XI-XII). Detailed class-wise subject data has not yet been imported.",
+      "levels": [
+        {
+          "grade_code": "CLASS_1",
+          "grade_number": 1,
+          "level_label": "Class 1",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "CLASS_2",
+          "grade_number": 2,
+          "level_label": "Class 2",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "CLASS_3",
+          "grade_number": 3,
+          "level_label": "Class 3",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "CLASS_4",
+          "grade_number": 4,
+          "level_label": "Class 4",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "CLASS_5",
+          "grade_number": 5,
+          "level_label": "Class 5",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "CLASS_6",
+          "grade_number": 6,
+          "level_label": "Class 6",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "CLASS_7",
+          "grade_number": 7,
+          "level_label": "Class 7",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "CLASS_8",
+          "grade_number": 8,
+          "level_label": "Class 8",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "CLASS_9",
+          "grade_number": 9,
+          "level_label": "Class 9",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "CLASS_10",
+          "grade_number": 10,
+          "level_label": "Class 10",
+          "stage_code": "KARNATAKA_SCHOOL",
+          "stage_label": "Karnataka State School"
+        },
+        {
+          "grade_code": "PUC_I",
+          "grade_number": 11,
+          "level_label": "PUC I (Class 11 equivalent)",
+          "stage_code": "KARNATAKA_PUC",
+          "stage_label": "Pre-University"
+        },
+        {
+          "grade_code": "PUC_II",
+          "grade_number": 12,
+          "level_label": "PUC II (Class 12 equivalent)",
+          "stage_code": "KARNATAKA_PUC",
+          "stage_label": "Pre-University"
+        }
+      ],
+      "sources_retrieved_on": "2026-12-09",
+      "profile_options_status": "SOURCE_REFERENCES_CHECKED",
+      "subject_catalogue_status": "NOT_IMPORTED"
+    }
+  ]
+}
