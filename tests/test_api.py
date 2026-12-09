@@ -465,3 +465,76 @@ def test_quiz_create_rejects_invalid_learner_identifier(client):
         },
     )
     assert response.status_code == 422
+
+
+def test_education_options_exposes_school_and_college_tracks(client):
+    response = client.get("/api/education/options")
+    assert response.status_code == 200
+    payload = response.json()
+    assert {item["code"] for item in payload["education_systems"]} == {"SCHOOL", "UNIVERSITY"}
+    assert {item["board_code"] for item in payload["school"]["boards"]} == {
+        "CBSE", "CISCE", "KARNATAKA_STATE"
+    }
+    assert payload["college"]["currently_loaded_programmes"][0]["program_code"] == "VTU-BE-AIML"
+
+
+def test_school_profile_endpoint_saves_cbse_class_six_profile(client):
+    response = client.post(
+        "/api/profile/school",
+        json={
+            "board_code": "CBSE",
+            "grade_code": "CLASS_6",
+            "academic_session": "2026-27",
+            "medium_of_instruction": "English",
+            "student_name": "Learner",
+            "institution_name": "Example School",
+        },
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["profile"]["education_system"] == "SCHOOL"
+    assert payload["profile"]["board_short_name"] == "CBSE"
+    assert payload["profile"]["level_label"] == "Class 6"
+    assert payload["coverage"]["status"] == "NOT_IMPORTED"
+    assert payload["subjects"] == []
+
+
+def test_school_profile_endpoint_saves_cisce_isc_stream(client):
+    response = client.post(
+        "/api/profile/school",
+        json={
+            "board_code": "CISCE",
+            "grade_code": "CLASS_11",
+            "study_stream": "SCIENCE",
+        },
+    )
+    assert response.status_code == 200
+    assert response.json()["profile"]["stage_code"] == "ISC"
+    assert response.json()["profile"]["study_stream"] == "SCIENCE"
+
+
+def test_school_profile_endpoint_saves_karnataka_puc(client):
+    response = client.post(
+        "/api/profile/school",
+        json={"board_code": "KARNATAKA_STATE", "grade_code": "PUC_I"},
+    )
+    assert response.status_code == 200
+    profile = response.json()["profile"]
+    assert profile["grade_number"] == 11
+    assert profile["level_label"].startswith("PUC I")
+
+
+def test_school_profile_endpoint_rejects_grade_mismatch(client):
+    response = client.post(
+        "/api/profile/school",
+        json={"board_code": "CBSE", "grade_code": "PUC_I"},
+    )
+    assert response.status_code == 422
+
+
+def test_school_profile_endpoint_rejects_invalid_session(client):
+    response = client.post(
+        "/api/profile/school",
+        json={"board_code": "CBSE", "grade_code": "CLASS_6", "academic_session": "2026"},
+    )
+    assert response.status_code == 422
