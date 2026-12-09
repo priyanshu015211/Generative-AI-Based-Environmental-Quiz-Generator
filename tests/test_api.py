@@ -416,8 +416,8 @@ def test_middle_school_api_rejects_hard_difficulty(client):
 
 
 def test_ai_status_reports_missing_provider_keys(client, monkeypatch):
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("EDUCATOR_REVIEW_TOKEN", raising=False)
     response = client.get("/api/ai/status")
     assert response.status_code == 200
@@ -428,6 +428,21 @@ def test_ai_status_reports_missing_provider_keys(client, monkeypatch):
     assert response.json()["youtube_data_api_required"] is False
     assert response.json()["video_search_mode"] == "GEMINI_QUERY_TO_YOUTUBE_SEARCH"
     assert response.json()["educator_review_configured"] is False
+
+
+def test_ai_status_uses_gemini_for_generator_tutor_and_youtube(client, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "unit-test-gemini-key")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.8-flash")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    response = client.get("/api/ai/status")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["question_generation_configured"] is True
+    assert payload["tutor_configured"] is True
+    assert payload["provider"] == "Google Gemini API"
+    assert payload["model"] == "gemini-3.8-flash"
+    assert payload["gemini_video_query_configured"] is True
+    assert payload["gemini_video_query_model"] == "gemini-3.8-flash"
 
 
 def test_educator_review_is_disabled_until_server_token_is_configured(client, monkeypatch):
@@ -444,7 +459,7 @@ def test_ai_generation_explains_missing_api_key(client, monkeypatch):
         "medium_of_instruction": "English", "difficulty": "Easy", "question_type": "Mixed", "count": 3,
     })
     assert response.status_code == 503
-    assert "OPENAI_API_KEY" in response.json()["detail"]
+    assert "GEMINI_API_KEY" in response.json()["detail"]
 
 
 def test_ai_generation_creates_separate_reviewable_draft_without_activating_bank(client, monkeypatch, tmp_path):

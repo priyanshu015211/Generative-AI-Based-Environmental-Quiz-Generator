@@ -67,36 +67,50 @@ def test_question_validator_rejects_answer_not_in_options():
         )
 
 
-def test_openai_responses_client_uses_structured_output_and_disables_response_storage(monkeypatch):
-    monkeypatch.setenv("OPENAI_API_KEY", "unit-test-key")
-    monkeypatch.setenv("OPENAI_MODEL", "gpt-4o-mini")
+def test_gemini_client_uses_server_key_and_structured_json_schema(monkeypatch):
+    from src.ai_generation import gemini_client
+
+    monkeypatch.setenv("GEMINI_API_KEY", "unit-test-gemini-key")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.8-flash")
     captured = {}
 
     class FakeResponse:
         def raise_for_status(self):
             return None
+
         def json(self):
-            return {"output_text": "{\"questions\": []}"}
+            return {"candidates": [{"content": {"parts": [{"text": "{\"questions\": []}"}]}}]}
 
-    class FakeClient:
-        def __init__(self, timeout):
-            captured["timeout"] = timeout
-        def __enter__(self):
-            return self
-        def __exit__(self, exc_type, exc, tb):
-            return False
-        def post(self, url, headers, json):
-            captured.update({"url": url, "headers": headers, "body": json})
-            return FakeResponse()
+    def fake_post(url, *, headers, json, timeout):
+        captured.update({"url": url, "headers": headers, "body": json})
+        return FakeResponse()
 
-    monkeypatch.setattr(evs_ai_service.httpx, "Client", FakeClient)
-    result = evs_ai_service.call_openai_responses("Create EVS questions", json_schema=evs_ai_service.QUESTION_SCHEMA)
-    assert result == "{\"questions\": []}"
-    assert captured["url"] == evs_ai_service.RESPONSES_URL
-    assert captured["headers"]["Authorization"] == "Bearer unit-test-key"
-    assert captured["body"]["store"] is False
-    assert captured["body"]["text"]["format"]["type"] == "json_schema"
-    assert captured["body"]["text"]["format"]["strict"] is True
+    monkeypatch.setattr(gemini_client.httpx, "post", fake_post)
+    result = gemini_client.call_gemini("Create EVS questions", json_schema=evs_ai_service.QUESTION_SCHEMA)
+
+    assert result == '{"questions": []}'
+    assert captured["url"].endswith("/models/gemini-3.8-flash:generateContent")
+    assert captured["headers"]["x-goog-api-key"] == "unit-test-gemini-key"
+    assert captured["body"]["generationConfig"]["responseMimeType"] == "application/json"
+    schema = captured["body"]["generationConfig"]["responseSchema"]
+    assert schema["type"] == "OBJECT"
+    assert schema["properties"]["questions"]["type"] == "ARRAY"
+    assert "additionalProperties" not in schema
+
+
+def test_gemini_client_requires_gemini_key(monkeypatch):
+    from src.ai_generation.gemini_client import call_gemini
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "this-is-not-a-gemini-key")
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
+        call_gemini("Explain habitats")
+
+
+def test_gemini_is_the_configured_provider_for_all_ai_features(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "unit-test-gemini-key")
+    assert evs_ai_service.ai_is_configured() is True
 
 
 def test_prompt_includes_selected_topic_sources_and_stage_guidance():
@@ -130,10 +144,10 @@ def test_draft_store_lists_pending_review_queue(tmp_path):
 def test_tutor_context_scopes_to_topic_and_keeps_short_history(monkeypatch):
     evs_tutor_service.TUTOR_SESSIONS.clear()
     captured = {}
-    def fake_call(prompt, json_schema=None):
+    def fake_call(prompt, json_schema=None, **kwargs):
         captured["prompt"] = prompt
         return "Habitats provide organisms with resources they need to survive."
-    monkeypatch.setattr(evs_tutor_service, "call_openai_responses", fake_call)
+    monkeypatch.setattr(evs_tutor_service, "call_gemini", fake_call)
     result = evs_tutor_service.ask_tutor(learner_id="student-1", session_id=None, context=_context(), message="What is a habitat?")
     assert "Biodiversity and Habitats" in captured["prompt"]
     assert result["answer"].startswith("Habitats")
@@ -143,7 +157,7 @@ def test_tutor_context_scopes_to_topic_and_keeps_short_history(monkeypatch):
 def test_tutor_bounds_number_of_in_memory_sessions(monkeypatch):
     evs_tutor_service.TUTOR_SESSIONS.clear()
     monkeypatch.setattr(evs_tutor_service, "MAX_TUTOR_SESSIONS", 2)
-    monkeypatch.setattr(evs_tutor_service, "call_openai_responses", lambda prompt, json_schema=None: "An ecosystem contains living and non-living components.")
+    monkeypatch.setattr(evs_tutor_service, "call_gemini", lambda prompt, json_schema=None, **kwargs: "An ecosystem contains living and non-living components.")
     first = evs_tutor_service.ask_tutor(learner_id="student-1", session_id="s1", context=_context(), message="Explain ecosystems")
     evs_tutor_service.ask_tutor(learner_id="student-1", session_id="s2", context=_context(), message="Explain habitats")
     evs_tutor_service.ask_tutor(learner_id="student-1", session_id="s3", context=_context(), message="Explain biodiversity")
@@ -153,7 +167,7 @@ def test_tutor_bounds_number_of_in_memory_sessions(monkeypatch):
 
 def test_tutor_rejects_session_from_another_learner(monkeypatch):
     evs_tutor_service.TUTOR_SESSIONS.clear()
-    monkeypatch.setattr(evs_tutor_service, "call_openai_responses", lambda prompt, json_schema=None: "Okay")
+    monkeypatch.setattr(evs_tutor_service, "call_gemini", lambda prompt, json_schema=None, **kwargs: "Okay")
     created = evs_tutor_service.ask_tutor(learner_id="student-1", session_id=None, context=_context(), message="Explain habitats")
     with pytest.raises(ValueError, match="does not belong"):
         evs_tutor_service.ask_tutor(learner_id="student-2", session_id=created["session_id"], context=_context(), message="Continue")
@@ -189,7 +203,7 @@ def test_gemini_generates_age_appropriate_youtube_search_phrase(monkeypatch):
         calls.append({"url": url, "headers": headers, "json": json})
         return FakeResponse()
 
-    monkeypatch.setattr(youtube_service.httpx, "post", fake_post)
+    monkeypatch.setattr(youtube_service, "call_gemini", lambda prompt, **kwargs: (calls.append({"url": "gemini-test", "headers": {"x-goog-api-key": "unit-test-gemini-key"}, "json": {"contents": [{"parts": [{"text": prompt}]}]}}) or "Water conservation explained for CBSE Class 6 students animation India"))
     result = youtube_service.search_evs_videos(
         "Water conservation", learner_stage="MIDDLE",
         profile_scope={"education_system": "SCHOOL", "board_code": "CBSE", "grade_code": "CLASS_6"},
@@ -199,7 +213,7 @@ def test_gemini_generates_age_appropriate_youtube_search_phrase(monkeypatch):
     assert result["gemini_configured"] is True
     assert result["search_query"].startswith("Water conservation")
     assert "youtube.com/results?search_query=" in result["search_url"]
-    assert calls[0]["url"].endswith("/gemini-3.8-flash:generateContent")
+    assert calls[0]["url"] == "gemini-test"
     assert calls[0]["headers"]["x-goog-api-key"] == "unit-test-gemini-key"
     assert "middle-school learners" in calls[0]["json"]["contents"][0]["parts"][0]["text"]
 
@@ -214,7 +228,7 @@ def test_gemini_invalid_or_failed_response_uses_template_fallback(monkeypatch):
         def json(self):
             return {"candidates": [{"content": {"parts": [{"text": "https://youtube.com/watch?v=made-up"}]}}]}
 
-    monkeypatch.setattr(youtube_service.httpx, "post", lambda *args, **kwargs: FakeResponse())
+    monkeypatch.setattr(youtube_service, "call_gemini", lambda prompt, **kwargs: "https://youtube.com/watch?v=made-up")
     result = youtube_service.search_evs_videos("Water conservation", learner_stage="MIDDLE")
     assert result["query_source"] == "TEMPLATE_FALLBACK"
     assert "youtube.com/results?search_query=" in result["search_url"]
